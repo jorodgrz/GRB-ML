@@ -1,25 +1,154 @@
 # grb-hidden-mergers
 
-Search the Swift/BAT (and later Fermi/GBM) GRB catalogs for merger-driven long GRBs
-hidden among ordinary (collapsar) long bursts, using an unsupervised light-curve encoder.
-Known merger/collapsar bursts in `anchors/anchors.csv` are used **only for evaluation**.
+A search for long gamma-ray bursts (GRBs) that come from compact-object mergers but are
+hidden among ordinary long bursts from massive-star collapse ("collapsars").
+
+GRB 211211A and GRB 230307A lasted tens of seconds, which is normally the signature of a
+collapsar, yet both were followed by a kilonova, which points to a merger (Rastinejad et al.
+2022; Levan et al. 2023). This project asks
+how many similar bursts sit unrecognized in the Swift/BAT catalog (and later the Fermi/GBM
+catalog).
+
+## Method (planned)
+1. Build light curves for all Swift/BAT long GRBs from the BAT pipeline products.
+2. Train an unsupervised encoder on the light curves to map each burst to a vector in a
+   high-dimensional "latent space". No labels are used in training.
+3. Rank bursts by their latent-space distance to known merger-origin bursts.
+4. Compare the number of merger-like candidates with a population-synthesis prediction.
+
+Rules that keep the result honest:
+- **Known bursts (`anchors/anchors.csv`) are used for evaluation only**, never for training,
+  tuning or model selection. The six `compare_only` candidates from Zhu et al. (2025) are
+  never used as labels.
+- Ranking uses distances in the full latent space. 2D t-SNE/UMAP maps are for display only
+  and are run with several random seeds to show their stability.
+- Training augmentations are limited to Poisson resampling, time shifts and brightness
+  scaling. Time stretching is not used because burst duration carries physical information.
+- Brightness is normalized per burst. Candidate lists are checked for bias toward the
+  brightest bursts and toward bursts with T90 near 2 s (the conventional short/long
+  boundary; Kouveliotou et al. 1993).
+- Random seeds are fixed throughout.
+
+## Status
+| Step | State |
+|---|---|
+| Environment, repository layout, anchor table | Done |
+| Smoke test (one BAT light curve, one GBM trigger lookup) | Done, reproduces from a fresh clone |
+| BAT catalog download and preprocessing | Not started |
+| Encoder, ranking, evaluation | Not started |
+| Fermi/GBM extension | Not started |
 
 ## Setup
+Requires [uv](https://docs.astral.sh/uv/). Tested on macOS (Apple silicon) only.
 ```bash
-uv venv --python 3.11 .venv && source .venv/bin/activate
-uv pip install -r requirements.txt
-gdt-data init
+git clone <repo-url> grb-hidden-mergers
+cd grb-hidden-mergers
+uv venv --python 3.11 .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/gdt-data init
 ```
+Commands below call `.venv/bin/python` directly so they work even if another environment
+(for example conda `base`) is active.
 
-## Layout
-- `data/raw/`: cached downloads (gitignored, never deleted); `failed_downloads.log` lives here
-- `data/processed/`: derived arrays (gitignored)
-- `anchors/anchors.csv`: evaluation anchors with instrument coverage
-- `src/`: code
-  - `plotstyle.py`: shared figure style and provenance writer (all figures go through it)
-  - `smoke_test.py`: BAT light-curve fetch and plot for GRB 211211A, GBM trigger check.
-    Run: `python src/smoke_test.py`
-- `results/`: figures (PDF + PNG), each with a `.json` provenance file and a `_data.csv`
-- `notebooks/`: exploration only; results that matter are produced by scripts in `src/`
+Main packages (exact versions of all 134 packages are in `requirements.txt`):
+Python 3.11.15, numpy 2.4.6, scipy 1.17.1, pandas 3.1.0, astropy 8.0.2, matplotlib 3.11.2,
+scikit-learn 1.9.1, umap-learn 0.5.12, openTSNE 1.0.4, torch 2.15.0 (CPU),
+astro-gdt 2.1.0, astro-gdt-fermi 2.1.1, astro-gdt-swift 1.0.1.
 
-See `CLAUDE.md` for project rules.
+## Reproduce
+```bash
+.venv/bin/python src/smoke_test.py             # full smoke test
+.venv/bin/python src/smoke_test.py --skip-gbm  # skip the GBM trigger lookup
+```
+The first run downloads 0.7 MB. With the data cached, a run took 2.8 s on the test machine.
+Expected output includes:
+```
+T90 = 50.75 s, [2.964, 53.716] s since trigger
+GBM trigger bn230307656 found: 130 files
+```
+The smoke test downloads the Swift/BAT pipeline light curve (`sw01088940000bevms.lc.gz`) and
+burst-interval file (`sw01088940000bevbu.gti.gz`) for GRB 211211A (BAT trigger 1088940,
+obsID 01088940000), plots the four energy bands with the pipeline T90 interval, and checks
+that the GBM trigger for GRB 230307A can be found. GBM data are not downloaded.
+
+## Repository layout
+```
+anchors/anchors.csv    known bursts for evaluation, with instruments and trigger IDs
+src/plotstyle.py       figure style and provenance writer used by every figure
+src/smoke_test.py      smoke test described above
+results/               figures and their provenance files
+notebooks/             exploration only; results come from scripts in src/
+data/raw/              cached downloads (not in git, created on first run)
+data/processed/        derived arrays (not in git)
+requirements.txt       pinned package versions
+```
+Downloads are cached in `data/raw/` and never deleted. Failed downloads are written to
+`data/raw/failed_downloads.log`.
+
+## Anchors
+`anchors/anchors.csv` lists 19 bursts. Columns: `grb`, `role`, `notes`, `instruments`,
+`swift_bat_trigger`, `fermi_gbm_trigger`, `instrument_check` (how each entry was verified).
+
+| Role | Bursts |
+|---|---|
+| merger_long | 060614, 211211A, 211227A (tentative), 230307A (GBM only) |
+| merger_short_kn | 130603B, 160821B |
+| collapsar_sn | 060218, 100316D, 130427A, 161219B, 171205A, 190829A |
+| short_collapsar | 200826A (GBM only) |
+| compare_only | 090831, 170228A, 180605A, 200311A, 200914A, 211019A (Zhu et al. 2025; GBM) |
+
+Instrument coverage was checked against the Swift GRB table
+(https://swift.gsfc.nasa.gov/archive/grb_table/), the HEASARC Fermi GBM burst catalog
+(`fermigbrst`), and GCN circulars, matching BAT and GBM triggers by time and position.
+GBM trigger IDs for 090831, 180605A, 200311A and 211019A are matched by date only and are
+marked "unverified".
+
+For GRB 230307A, GBM data in these intervals after the trigger must be excluded:
+NaI detector na (n10) 2.5 to 7.5 s, BGO detector b1 2.5 to 11.0 s (GCN 33551).
+
+## Data notes
+- Swift obsID = BAT trigger number zero-padded to 8 digits, followed by `000`.
+- `bevms.lc` has 64 ms bins in four bands (15 to 25, 25 to 50, 50 to 100, 100 to 350 keV).
+  Rates are mask-weighted and background-subtracted (header: FLUXMETH = WEIGHTED,
+  HDUCLAS2 = NET), in count/s (TUNIT). TIME marks the start of each bin (TIMEPIXR = 0.0).
+  Whether the rates are also per fully illuminated detector is not stated in the BAT tool
+  documentation and is treated as unverified.
+- `bevbu.gti` holds the pipeline burst intervals (extensions `GTI_T90`, `GTI_T50`, `GTI_TOT`,
+  and others). For GRB 211211A the T90 interval begins at 2.964 s, after the precursor
+  near 0 s.
+- astro-gdt-swift 1.0.1 (latest on PyPI) differs from its online documentation, which
+  describes unreleased code. This project uses `BatDataProductsFtp`. It downloads over FTP,
+  which HEASARC reports as unreliable under load.
+
+## Figures and provenance
+Figures follow the AAS Graphics Guide (https://journals.aas.org/graphics-guide): vector PDF
+plus 300 dpi PNG, text of 9 pt, a color-blind-safe palette (Okabe and Ito; Wong 2011), no
+reliance on color alone, units taken from the data files, uncertainties shown where
+available, and no titles inside figures.
+
+Each figure `results/<name>` comes with:
+- `<name>.json`: caption, input files with SHA-256 checksums, script, git commit, every
+  parameter used, software versions, and known caveats.
+- `<name>_data.csv`: the exact numbers plotted.
+
+The git commit in the JSON is the one checked out when the figure was made, with
+`+uncommitted-changes` added if any file outside `results/` had uncommitted edits. PDFs
+are saved without a creation date, so rerunning unchanged code gives identical files.
+For clean provenance, commit code changes first, then rerun the script, then commit
+the results.
+
+## References
+- Rastinejad et al. 2022, "A kilonova following a long-duration gamma-ray burst at 350 Mpc",
+  Nature, doi:10.1038/s41586-022-05390-w, arXiv:2204.10864.
+- Levan et al. 2023, "JWST detection of heavy neutron capture elements in a compact object
+  merger", Nature, doi:10.1038/s41586-023-06759-1, arXiv:2307.02098.
+- Kouveliotou et al. 1993, ApJ 413, L101, doi:10.1086/186969.
+- Zhu et al. 2025, "Identifying Merger-Driven Long Gamma-Ray Bursts based on Machine
+  Learning", arXiv:2506.08675 (source of the `compare_only` candidates).
+- Dalessi et al. (Fermi GBM team) 2023, GCN Circular 33551, "GRB 230307A: Bad Time
+  Intervals for Fermi GBM data".
+- AAS Journals Graphics Guide, https://journals.aas.org/graphics-guide.
+- Rougier, Droettboom & Bourne 2014, PLoS Comput. Biol. 10, e1003833,
+  doi:10.1371/journal.pcbi.1003833.
+- Wong 2011, Nature Methods 8, 441, doi:10.1038/nmeth.1618.
+- Gamma-ray Data Tools: https://github.com/USRA-STI/gdt-swift and astro-gdt-fermi on PyPI.

@@ -101,12 +101,14 @@ def sha256(path):
 
 
 def _git_commit():
-    """Read-only lookup of the current commit; marks uncommitted changes."""
+    """Read-only lookup of the current commit; marks uncommitted changes outside results/."""
     try:
         rev = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
                              text=True, check=True).stdout.strip()
-        dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True,
-                               text=True, check=True).stdout.strip()
+        # Outputs in results/ are being regenerated, so they do not count as code changes.
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", ".", ":!results"],
+                               cwd=ROOT, capture_output=True, text=True,
+                               check=True).stdout.strip()
         return rev + ("+uncommitted-changes" if dirty else "")
     except Exception:
         return "unknown"
@@ -133,7 +135,7 @@ def save_figure(fig, name, caption, inputs, script, parameters=None, data=None, 
     RESULTS.mkdir(exist_ok=True)
     paths = {"pdf": RESULTS / f"{name}.pdf", "png": RESULTS / f"{name}.png",
              "json": RESULTS / f"{name}.json"}
-    fig.savefig(paths["pdf"])
+    fig.savefig(paths["pdf"], metadata={"CreationDate": None})  # identical bytes on rerun
     fig.savefig(paths["png"], dpi=300)
     if data is not None:
         paths["csv"] = RESULTS / f"{name}_data.csv"

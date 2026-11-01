@@ -2,7 +2,7 @@ grb,role,notes,instruments,swift_bat_trigger,fermi_gbm_trigger,instrument_check
 060614,merger_long,,Swift/BAT; Konus-Wind,214805,,BAT: Swift GRB table; Konus: HEASARC swiftgrb other_obs; pre-Fermi (no GBM)
 211211A,merger_long,,Swift/BAT; Fermi/GBM,1088940,bn211211549,BAT: Swift GRB table + GCN notice; GBM: fermigbrst time+position match
 211227A,merger_long,tentative,Swift/BAT,1091101,,BAT: Swift GRB table; GBM: no trigger in fermigbrst on 211227
-230307A,merger_long,"GBM only, no BAT data; GBM bad time interval 2.5–7.5 s on NaI must be masked",Fermi/GBM,,bn230307656,GBM: fermigbrst + Swift GRB table lists Fermi as trigger; no BAT trigger
+230307A,merger_long,"GBM only, no BAT data; GBM bad time intervals must be masked: NaI na (n10) 2.5–7.5 s and BGO b1 2.5–11.0 s after trigger (GCN 33551)",Fermi/GBM,,bn230307656,GBM: fermigbrst + Swift GRB table lists Fermi as trigger; no BAT trigger
 130603B,merger_short_kn,,Swift/BAT,557310,,BAT: Swift GRB table; GBM: no trigger in fermigbrst on 130603
 160821B,merger_short_kn,,Swift/BAT; Fermi/GBM,709357,bn160821937,BAT: Swift GRB table; GBM: fermigbrst time+position match (not bn160821857)
 060218,collapsar_sn,,Swift/BAT,191157,,BAT: Swift GRB table; pre-Fermi (no GBM)

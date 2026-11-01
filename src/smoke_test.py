@@ -79,7 +79,7 @@ def read_lightcurve(path):
             "timesys": hdr.get("TIMESYS"),
             "creator": hdr.get("CREATOR"),
         }
-        bands = list(zip(eb["E_MIN"].astype(float), eb["E_MAX"].astype(float)))
+        bands = [(float(lo), float(hi)) for lo, hi in zip(eb["E_MIN"], eb["E_MAX"])]
         return start, start + dtbin, np.array(d["RATE"]), np.array(d["ERROR"]), bands, info
 
 
@@ -96,8 +96,9 @@ def plot(paths):
     t90 = t90_stop - t90_start
     xlim = (-20.0, 100.0)  # display window, s since trigger
     sel = (t_hi > xlim[0]) & (t_lo < xlim[1])
+    band_str = ", ".join(f"{lo:g}–{hi:g}" for lo, hi in bands)
     print(f"LC: {len(t_lo)} bins, TIMEDEL={info['timedel_s']*1e3:.0f} ms, "
-          f"TIMEPIXR={info['timepixr']}, unit={info['rate_unit']}, bands={bands}")
+          f"TIMEPIXR={info['timepixr']}, unit={info['rate_unit']}, bands: {band_str} keV")
     print(f"T90 = {t90:.2f} s, [{t90_start:.3f}, {t90_stop:.3f}] s since trigger")
 
     apply_style()
@@ -143,7 +144,7 @@ def plot(paths):
     out = save_figure(
         fig, "smoke_211211A", caption,
         inputs=[paths["lc"], paths["gti"]], script=__file__,
-        parameters={"display_window_s": xlim, **info, "t90_start_s": t90_start,
+        parameters={"display_window_s": xlim, "energy_bands_keV": bands, **info, "t90_start_s": t90_start,
                     "t90_stop_s": t90_stop, "t90_s": t90},
         data=data,
         notes=[
