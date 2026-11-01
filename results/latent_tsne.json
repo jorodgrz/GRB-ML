@@ -1,9 +1,9 @@
 {
   "figure": "latent_tsne",
   "caption": "t-SNE maps (t-SNE seed 0) of the 64-dimensional contrastive encoder representation of the 1497 Swift/BAT training bursts, one row per independently trained encoder. Representations are l2-normalized before t-SNE (perplexity 30, same settings as the Jespersen et al. 2020 baseline). Axes have no physical meaning; ranking uses the 64-d representation, not these maps. Left: color is BAT GRB Catalog T90. Right: Jespersen et al. (2020) Table 1 classification. Large markers: anchors (anchors/anchors.csv; no anchor was used in training; anchor roles from decision D12), numbered: 1 = 050724, 2 = 060614, 3 = 191019A, 4 = 211211A, 5 = 211227A, 6 = 050219A, 7 = 051109B, 8 = 060428B, 9 = 061021, 10 = 111005A, 11 = 200716C, 12 = 130603B, 13 = 160821B, 14 = 070809, 15 = 200522A, 16 = 050525A, 17 = 081007, 18 = 091127, 19 = 100316D, 20 = 101219B, 21 = 120422A, 22 = 120714B, 23 = 130215A, 24 = 130427A, 25 = 130831A, 26 = 150818A, 27 = 161219B, 28 = 171205A, 29 = 180728A, 30 = 190829A, 31 = 201015A, 32 = 240825A. Neighbor agreement with J20 labels (k = 15) for t-SNE seeds 0/1/2: encoder seed 0: 64-d S 0.78, L 1.00, maps S 0.77/0.77/0.77, L 1.00/1.00/1.00; encoder seed 1: 64-d S 0.77, L 1.00, maps S 0.76/0.77/0.77, L 1.00/1.00/1.00. Encoder seed 2 not shown: its training was stopped before completion.",
-  "created_utc": "2026-11-01T19:39:01+00:00",
+  "created_utc": "2026-11-01T20:03:25+00:00",
   "script": "src/fig_latent_tsne.py",
-  "git_commit": "91862db0b4712828a87d959c9c00ead6d7fe8bbd",
+  "git_commit": "7986c6a37241ab9d4fe28777ad70c3f1690bceef",
   "inputs": [
     {
       "path": "data/processed/encoder/embeddings_seed0.npz",

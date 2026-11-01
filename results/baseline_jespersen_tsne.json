@@ -1,9 +1,9 @@
 {
   "figure": "baseline_jespersen_tsne",
   "caption": "t-SNE map (seed 0) of the 1497 Swift/BAT bursts after quality cuts, reproducing the method of Jespersen et al. (2020): catalog T100 windows, four bands, normalized by total counts, zero-padded, concatenated, and Fourier amplitudes (30094 features). Perplexity 30. Axes have no physical meaning. (a) Color: BAT GRB Catalog T90. (b) Jespersen et al. (2020) Table 1 classification (J20; marker shape and color). Neighbor agreement with J20 labels (k = 15): seed 0: S 0.82, L 1.00; seed 1: S 0.84, L 1.00; seed 2: S 0.82, L 1.00; seed 3: S 0.82, L 1.00; seed 4: S 0.82, L 1.00. In the full Fourier feature space: S 0.84, L 1.00.",
-  "created_utc": "2026-11-01T05:13:00+00:00",
+  "created_utc": "2026-11-01T20:00:26+00:00",
   "script": "src/baseline_jespersen.py",
-  "git_commit": "d50d60cedc91a3a1b9b8d0acf4cf2198aa308d5a+uncommitted-changes",
+  "git_commit": "7986c6a37241ab9d4fe28777ad70c3f1690bceef",
   "inputs": [
     {
       "path": "data/processed/bat_t100.npz",
@@ -19,7 +19,7 @@
     },
     {
       "path": "anchors/anchors.csv",
-      "sha256": "7d0bfb42e54f5c541213541a93907e0f9c8d59637ce26a7eed5304f9f16b3ef7"
+      "sha256": "56ad8a9fd4a36c42b9f4bbe24bcdb0f89cf4edfbe4ebf24673dd9c3015b1c4d4"
     }
   ],
   "parameters": {
@@ -89,6 +89,54 @@
         "feature_knn_majority": "L"
       },
       {
+        "grb": "050724",
+        "role": "merger_long",
+        "j20_label": "S",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "191019A",
+        "role": "merger_long",
+        "j20_label": "-",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "050219A",
+        "role": "merger_long_disputed",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "061021",
+        "role": "merger_long_disputed",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "060428B",
+        "role": "merger_long_disputed",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "200716C",
+        "role": "merger_long_disputed",
+        "j20_label": "-",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "051109B",
+        "role": "merger_long_disputed",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "111005A",
+        "role": "merger_long_disputed",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
+      },
+      {
         "grb": "130603B",
         "role": "merger_short_kn",
         "j20_label": "S",
@@ -99,6 +147,18 @@
         "role": "merger_short_kn",
         "j20_label": "S",
         "feature_knn_majority": "S"
+      },
+      {
+        "grb": "200522A",
+        "role": "merger_short_kn_candidate",
+        "j20_label": "-",
+        "feature_knn_majority": "S"
+      },
+      {
+        "grb": "070809",
+        "role": "merger_short_kn_candidate",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
       },
       {
         "grb": "100316D",
@@ -126,6 +186,78 @@
       },
       {
         "grb": "190829A",
+        "role": "collapsar_sn",
+        "j20_label": "-",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "120422A",
+        "role": "collapsar_sn",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "150818A",
+        "role": "collapsar_sn",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "180728A",
+        "role": "collapsar_sn",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "120714B",
+        "role": "collapsar_sn",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "130831A",
+        "role": "collapsar_sn",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "091127",
+        "role": "collapsar_sn",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "201015A",
+        "role": "collapsar_sn",
+        "j20_label": "-",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "050525A",
+        "role": "collapsar_sn",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "081007",
+        "role": "collapsar_sn",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "101219B",
+        "role": "collapsar_sn",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "130215A",
+        "role": "collapsar_sn",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "240825A",
         "role": "collapsar_sn",
         "j20_label": "-",
         "feature_knn_majority": "L"
