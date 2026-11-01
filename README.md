@@ -37,7 +37,8 @@ Rules that keep the result honest:
 | BAT download (1,758 entries; 1,631 with pipeline files) | Done |
 | BAT preprocessing (1,550 with catalog T100; 1,497 after quality cuts) | Done |
 | Baseline: reproduce Jespersen et al. 2020 (Fourier amplitudes + t-SNE) | Done |
-| Encoder, ranking, evaluation | Not started (design decisions pending) |
+| Encoder (SimCLR, 3 seeds on Metal) | Seeds 0, 1 done; seed 2 retraining (first run stopped by low system memory) |
+| Ranking and evaluation (D11, D12, D13) | Runs after seed 2 |
 | Fermi/GBM extension | Not started |
 
 ## Setup
@@ -102,14 +103,18 @@ Downloads are cached in `data/raw/` and never deleted. Failed downloads are writ
 `data/raw/failed_downloads.log`.
 
 ## Anchors
-`anchors/anchors.csv` lists 19 bursts. Columns: `grb`, `role`, `notes`, `instruments`,
+`anchors/anchors.csv` lists 41 bursts. `anchors/known_ee_gc2023.csv` lists the
+extended-emission bursts of Garcia-Cifuentes et al. 2023 (Tables 2-4), used only to flag
+candidates that are already known (D13). Columns: `grb`, `role`, `notes`, `instruments`,
 `swift_bat_trigger`, `fermi_gbm_trigger`, `instrument_check` (how each entry was verified).
 
 | Role | Bursts |
 |---|---|
-| merger_long | 060614, 211211A, 211227A (tentative), 230307A (GBM only) |
+| merger_long | 060614, 211211A, 211227A, 050724, 191019A, 230307A (GBM only) |
+| merger_long_disputed | 050219A, 061021, 060428B, 200716C, 051109B, 111005A |
 | merger_short_kn | 130603B, 160821B |
-| collapsar_sn | 060218, 100316D, 130427A, 161219B, 171205A, 190829A |
+| merger_short_kn_candidate | 200522A, 070809 |
+| collapsar_sn | 060218 (not evaluated, D6), 100316D, 130427A, 161219B, 171205A, 190829A; added in D12: 120422A, 150818A, 180728A, 120714B, 130831A, 091127, 201015A, 050525A, 081007, 101219B, 130215A, 240825A |
 | short_collapsar | 200826A (GBM only) |
 | compare_only | 090831, 170228A, 180605A, 200311A, 200914A, 211019A (Zhu et al. 2025; GBM) |
 
@@ -118,6 +123,16 @@ Instrument coverage was checked against the Swift GRB table
 (`fermigbrst`), and GCN circulars, matching BAT and GBM triggers by time and position.
 GBM trigger IDs for 090831, 180605A, 200311A and 211019A are matched by date only and are
 marked "unverified".
+
+Added 2026-11-01 (decision D12): merger_long now holds the BAT bursts that both
+Yang et al. 2026 (arXiv:2609.20787) and Levan et al. 2026 (arXiv:2607.26133) classify as
+merger-origin long GRBs. 050219A (merger in both, on host evidence alone) and bursts that only one of the two
+studies calls a merger are
+`merger_long_disputed` and are reported separately. 200522A (Fong et al. 2021) and 070809
+(Jin et al. 2020) are kilonova candidates after short GRBs; their evidence is weaker than for
+130603B and 160821B. collapsar_sn now holds every Swift/BAT burst with a spectroscopically
+confirmed, undisputed supernova and usable BAT data (D12). Bursts used as anchors cannot also
+be counted as new candidates.
 
 For GRB 230307A, GBM data in these intervals after the trigger must be excluded:
 NaI detector na (n10) 2.5 to 7.5 s, BGO detector b1 2.5 to 11.0 s (GCN 33551).

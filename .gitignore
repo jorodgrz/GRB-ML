@@ -18,6 +18,9 @@ CLAUDE.md
 CLAUDE.local.md
 .claude/
 
+# decisions log: kept on disk, not in the repo (user choice, 2026-11-01)
+DECISIONS.md
+
 # editors, secrets, test caches
 .vscode/
 .idea/
@@ -28,3 +31,4 @@ CLAUDE.local.md
 # paper PDFs and texts: copyrighted and large; papers/README.md (the index) is tracked
 papers/*
 !papers/README.md
+!papers/NOTES.md

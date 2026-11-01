@@ -1,16 +1,38 @@
 grb,role,notes,instruments,swift_bat_trigger,fermi_gbm_trigger,instrument_check
-060614,merger_long,,Swift/BAT; Konus-Wind,214805,,BAT: Swift GRB table; Konus: HEASARC swiftgrb other_obs; pre-Fermi (no GBM)
-211211A,merger_long,,Swift/BAT; Fermi/GBM,1088940,bn211211549,BAT: Swift GRB table + GCN notice; GBM: fermigbrst time+position match
-211227A,merger_long,tentative,Swift/BAT,1091101,,BAT: Swift GRB table; GBM: no trigger in fermigbrst on 211227
+060614,merger_long,Yang+26 (arXiv:2609.20787) Gold; Levan+26 (arXiv:2607.26133) L-Merger (consensus),Swift/BAT; Konus-Wind,214805,,BAT: Swift GRB table; Konus: HEASARC swiftgrb other_obs; pre-Fermi (no GBM)
+211211A,merger_long,Yang+26 (arXiv:2609.20787) Gold; Levan+26 (arXiv:2607.26133) L-Merger (consensus),Swift/BAT; Fermi/GBM,1088940,bn211211549,BAT: Swift GRB table + GCN notice; GBM: fermigbrst time+position match
+211227A,merger_long,tentative in D11; Yang+26 (arXiv:2609.20787) Silver; Levan+26 (arXiv:2607.26133) L-Merger (consensus),Swift/BAT,1091101,,BAT: Swift GRB table; GBM: no trigger in fermigbrst on 211227
 230307A,merger_long,"GBM only, no BAT data; GBM bad time intervals must be masked: NaI na (n10) 2.5–7.5 s and BGO b1 2.5–11.0 s after trigger (GCN 33551)",Fermi/GBM,,bn230307656,GBM: fermigbrst + Swift GRB table lists Fermi as trigger; no BAT trigger
+050724,merger_long,Yang+26 (arXiv:2609.20787) Gold; Levan+26 (arXiv:2607.26133) L-Merger (consensus),Swift/BAT,147478,,BAT: Swift GRB table; pre-Fermi (no GBM)
+191019A,merger_long,"Yang+26 (arXiv:2609.20787) Gold; Levan+26 (arXiv:2607.26133) L-Merger (consensus); Levan et al. 2023 (Nat. Astron. 7, 976)",Swift/BAT,930285,,"BAT: Swift GRB table; GBM: no fermigbrst trigger matching time and position on 191019 (bn191019469, bn191019970 at other times/positions)"
+050219A,merger_long_disputed,"Yang+26 Silver; Levan+26 L-Merger; moved to disputed (user, 2026-11-01): evidence is the quiescent host only, no supernova limit, host chosen by chance probability; Rossi et al. 2014 interpret a massive star",Swift/BAT,106415,,BAT: Swift GRB table; pre-Fermi (no GBM)
+061021,merger_long_disputed,Yang+26 (arXiv:2609.20787) Silver; Levan+26 (arXiv:2607.26133) L-Weak (supernova constraint too weak),Swift/BAT,234905,,BAT: Swift GRB table; pre-Fermi (no GBM)
+060428B,merger_long_disputed,Yang+26 (arXiv:2609.20787) Silver; Levan+26 (arXiv:2607.26133) L-Weak (supernova constraint too weak),Swift/BAT,207399,,BAT: Swift GRB table; pre-Fermi (no GBM)
+200716C,merger_long_disputed,Yang+26 (arXiv:2609.20787) Silver; not in Levan+26 (arXiv:2607.26133) tables,Swift/BAT; Fermi/GBM,982707,bn200716957,"BAT: Swift GRB table; GBM: fermigbrst time+position match (196.01, +29.65); GBM T90 5.3 s vs BAT 86 s"
+051109B,merger_long_disputed,"Levan+26 (arXiv:2607.26133) L-Merger in one table, L-Weak in another; Yang+26 (arXiv:2609.20787) uncertain",Swift/BAT,163170,,BAT: Swift GRB table; pre-Fermi (no GBM)
+111005A,merger_long_disputed,"Levan+26 (arXiv:2607.26133) L-Merger; Yang+26 (arXiv:2609.20787) uncertain (excluded from their rate); Michalowski et al. 2018 (A&A 616, A169)",Swift/BAT,504779,,BAT: Swift GRB table; GBM: no fermigbrst trigger matching time and position on 111005 (bn111005398 at another time/position)
 130603B,merger_short_kn,,Swift/BAT,557310,,BAT: Swift GRB table; GBM: no trigger in fermigbrst on 130603
 160821B,merger_short_kn,,Swift/BAT; Fermi/GBM,709357,bn160821937,BAT: Swift GRB table; GBM: fermigbrst time+position match (not bn160821857)
-060218,collapsar_sn,,Swift/BAT,191157,,BAT: Swift GRB table; pre-Fermi (no GBM)
-100316D,collapsar_sn,,Swift/BAT,416135,,BAT: Swift GRB table; GBM: no trigger in fermigbrst on 100316
-130427A,collapsar_sn,,Swift/BAT; Fermi/GBM,554620,bn130427324,BAT: Swift GRB table; GBM: fermigbrst time+position match; other instruments (LAT/Konus etc.) unverified
-161219B,collapsar_sn,,Swift/BAT,727541,,BAT: Swift GRB table; GBM: no trigger in fermigbrst on 161219
-171205A,collapsar_sn,,Swift/BAT,794972,,BAT: Swift GRB table; GBM: no trigger in fermigbrst on 171205
-190829A,collapsar_sn,,Swift/BAT; Fermi/GBM,922968,bn190829830,BAT: Swift GRB table; GBM: fermigbrst time+position match
+200522A,merger_short_kn_candidate,"Fong et al. 2021 (ApJ 906, 127): luminous kilonova OR reverse shock, undecided",Swift/BAT,973628,,BAT: Swift GRB table; GBM: no fermigbrst trigger matching time and position on 200522 (bn200522650 at another time/position)
+070809,merger_short_kn_candidate,"Jin et al. 2020 (Nat. Astron. 4, 77); host and distance uncertain",Swift/BAT,287344,,BAT: Swift GRB table; pre-Fermi (no GBM)
+060218,collapsar_sn,Excluded from evaluation (D6); Yang+26 Group A; Levan+26 Collapsar,Swift/BAT,191157,,BAT: Swift GRB table; pre-Fermi (no GBM)
+100316D,collapsar_sn,Yang+26 Group A; Levan+26 Collapsar,Swift/BAT,416135,,BAT: Swift GRB table; GBM: no trigger in fermigbrst on 100316
+130427A,collapsar_sn,Yang+26 Group A; Levan+26 Collapsar,Swift/BAT; Fermi/GBM,554620,bn130427324,BAT: Swift GRB table; GBM: fermigbrst time+position match; other instruments (LAT/Konus etc.) unverified
+161219B,collapsar_sn,Yang+26 Group A; Levan+26 Collapsar,Swift/BAT,727541,,BAT: Swift GRB table; GBM: no trigger in fermigbrst on 161219
+171205A,collapsar_sn,Yang+26 Group A; Levan+26 Collapsar,Swift/BAT,794972,,BAT: Swift GRB table; GBM: no trigger in fermigbrst on 171205
+190829A,collapsar_sn,Yang+26 Group A; Levan+26 Collapsar,Swift/BAT; Fermi/GBM,922968,bn190829830,BAT: Swift GRB table; GBM: fermigbrst time+position match
+120422A,collapsar_sn,"SN 2012bz, spectroscopic (Cano et al. 2017 grade A); Yang+26 Group A; Levan+26 Collapsar",Swift/BAT,520658,,BAT: Swift GRB table; GBM: no fermigbrst trigger matching time and position
+150818A,collapsar_sn,"SN Ic-BL, spectroscopic (GCN 18213; Cano et al. 2017 grade B); Yang+26 Group A; Levan+26 Collapsar",Swift/BAT,652603,,BAT: Swift GRB table; GBM: no fermigbrst trigger matching time and position
+180728A,collapsar_sn,"SN 2018fip, spectroscopic (Rossi et al. 2026, A&A 708, A60); Yang+26 Group A; Levan+26 Collapsar",Swift/BAT; Fermi/GBM,850471,bn180728728,"BAT: Swift GRB table; GBM: fermigbrst time+position match (253.57, -54.03)"
+120714B,collapsar_sn,"SN 2012eb, spectroscopic (Klose et al. 2019; Cano et al. 2017 grade B); Levan+26 Collapsar (z = 0.398, beyond Yang+26 range)",Swift/BAT,526642,,BAT: Swift GRB table; GBM: no fermigbrst trigger matching time and position
+130831A,collapsar_sn,"SN 2013fu, spectroscopic (Klose et al. 2019; Cano et al. 2017 grade A/B); Levan+26 Collapsar",Swift/BAT,568849,,BAT: Swift GRB table; GBM: no fermigbrst trigger matching time and position (bn130831058 at another time/position)
+091127,collapsar_sn,"SN 2009nz, spectroscopic (Berger et al. 2011; Cano et al. 2017 grade B); Levan+26 Collapsar",Swift/BAT; Fermi/GBM,377179,bn091127976,"BAT: Swift GRB table; GBM: fermigbrst time+position match (36.58, -18.95)"
+201015A,collapsar_sn,"SN Ic-BL, spectroscopic (Belkin et al. 2024, MNRAS 527, 11507); Levan+26 Collapsar",Swift/BAT,1000452,,BAT: Swift GRB table; GBM: no fermigbrst trigger matching time and position
+050525A,collapsar_sn,"SN 2005nc, spectroscopic (Cano et al. 2017 grade B)",Swift/BAT,130088,,BAT: Swift GRB table; pre-Fermi (no GBM)
+081007,collapsar_sn,"SN 2008hw, spectroscopic (Cano et al. 2017 grade B)",Swift/BAT,330856,,BAT: Swift GRB table; GBM: no fermigbrst entry on 081007
+101219B,collapsar_sn,"SN 2010ma, spectroscopic (Cano et al. 2017 grade A/B)",Swift/BAT; Fermi/GBM,440635,bn101219686,"BAT: Swift GRB table; GBM: fermigbrst time+position match (12.23, -34.57)"
+130215A,collapsar_sn,"SN 2013ez, spectroscopic (Cano et al. 2017 grade B)",Swift/BAT; Fermi/GBM,548760,bn130215063,"BAT: Swift GRB table; GBM: fermigbrst time+position match (43.48, +13.37)"
+240825A,collapsar_sn,"Dust-obscured SN found by JWST/NIRSpec (Schneider et al. 2026, preprint); Gupta et al. 2025 also favor a collapsar. BAT catalog T90 416 s vs Swift GRB table 57.2 s",Swift/BAT; Fermi/GBM,1250617,bn240825662,"BAT: Swift GRB table; GBM: fermigbrst time+position match (344.57, +1.03)"
 200826A,short_collapsar,GBM,Fermi/GBM,,bn200826187,GBM: fermigbrst position match with Swift GRB table (Fermi trigger; not bn200826923); no BAT trigger
 090831,compare_only,"Zhu et al. 2025 candidates, NEVER use as labels",Fermi/GBM (unverified ID),,bn090831317,unverified: Zhu et al. give no trigger ID; bn090831317 is the only GBM trigger that day. Swift GRB 090831C is a different burst (~80 deg away)
 170228A,compare_only,"Zhu et al. 2025 candidates, NEVER use as labels",Fermi/GBM; Fermi/LAT,,bn170228794,GBM+LAT: GCN 20786 (trigger 170228794; not bn170228773); no BAT trigger

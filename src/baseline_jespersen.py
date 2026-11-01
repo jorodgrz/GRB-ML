@@ -58,7 +58,8 @@ def load_sample():
     flags = [c for c in meta.columns if c.startswith("flag_")]
     keep = ~meta[flags].any(axis=1).to_numpy()
     off = z["offsets"]
-    lcs = [z["counts"][off[i]:off[i + 1]].astype(np.float64) for i in np.flatnonzero(keep)]
+    C = z["counts"]  # read once: each z[...] access decompresses the whole array
+    lcs = [C[off[i]:off[i + 1]].astype(np.float64) for i in np.flatnonzero(keep)]
     return meta[keep].reset_index(drop=True), lcs
 
 
