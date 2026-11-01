@@ -1,0 +1,154 @@
+{
+  "figure": "baseline_jespersen_tsne",
+  "caption": "t-SNE map (seed 0) of the 1497 Swift/BAT bursts after quality cuts, reproducing the method of Jespersen et al. (2020): catalog T100 windows, four bands, normalized by total counts, zero-padded, concatenated, and Fourier amplitudes (30094 features). Perplexity 30. Axes have no physical meaning. (a) Color: BAT GRB Catalog T90. (b) Jespersen et al. (2020) Table 1 classification (J20; marker shape and color). Neighbor agreement with J20 labels (k = 15): seed 0: S 0.82, L 1.00; seed 1: S 0.84, L 1.00; seed 2: S 0.82, L 1.00; seed 3: S 0.82, L 1.00; seed 4: S 0.82, L 1.00. In the full Fourier feature space: S 0.84, L 1.00.",
+  "created_utc": "2026-11-01T05:13:00+00:00",
+  "script": "src/baseline_jespersen.py",
+  "git_commit": "d50d60cedc91a3a1b9b8d0acf4cf2198aa308d5a+uncommitted-changes",
+  "inputs": [
+    {
+      "path": "data/processed/bat_t100.npz",
+      "sha256": "dd2e01a8d091d67b810ad259dcf17620e7c30d29cbf00e2781e2fd81cabd0dde"
+    },
+    {
+      "path": "data/processed/bat_t100_meta.csv",
+      "sha256": "8f87306af5981b780bc6b78de4ad75aeb2438a676c223aa985a9c0754176f8fd"
+    },
+    {
+      "path": "data/raw/catalogs/jespersen2020/table1_vizier_20261031.tsv",
+      "sha256": "d9599d7f860dd8e123c7e4b4fe7c5c6b76f6086e0631a3a32f18668438342b7e"
+    },
+    {
+      "path": "anchors/anchors.csv",
+      "sha256": "7d0bfb42e54f5c541213541a93907e0f9c8d59637ce26a7eed5304f9f16b3ef7"
+    }
+  ],
+  "parameters": {
+    "tsne": {
+      "n_components": 2,
+      "perplexity": 30.0,
+      "early_exaggeration": 12.0,
+      "learning_rate": 200.0,
+      "max_iter": 1000,
+      "init": "random",
+      "method": "exact"
+    },
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "k_neighbors": 15,
+    "pad_length_bins": 15047,
+    "n_features": 30094,
+    "n_bursts": 1497,
+    "agreement_feature_space": {
+      "S": 0.8351648351648352,
+      "L": 0.9981255857544518
+    },
+    "agreement_map": {
+      "0": {
+        "S": 0.8241758241758241,
+        "L": 0.9990627928772259
+      },
+      "1": {
+        "S": 0.8351648351648352,
+        "L": 0.9990627928772259
+      },
+      "2": {
+        "S": 0.8241758241758241,
+        "L": 0.9990627928772259
+      },
+      "3": {
+        "S": 0.8241758241758241,
+        "L": 0.9990627928772259
+      },
+      "4": {
+        "S": 0.8241758241758241,
+        "L": 0.9990627928772259
+      }
+    },
+    "anchors": [
+      {
+        "grb": "060614",
+        "role": "merger_long",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "211211A",
+        "role": "merger_long",
+        "j20_label": "-",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "211227A",
+        "role": "merger_long",
+        "j20_label": "-",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "130603B",
+        "role": "merger_short_kn",
+        "j20_label": "S",
+        "feature_knn_majority": "S"
+      },
+      {
+        "grb": "160821B",
+        "role": "merger_short_kn",
+        "j20_label": "S",
+        "feature_knn_majority": "S"
+      },
+      {
+        "grb": "100316D",
+        "role": "collapsar_sn",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "130427A",
+        "role": "collapsar_sn",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "161219B",
+        "role": "collapsar_sn",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "171205A",
+        "role": "collapsar_sn",
+        "j20_label": "L",
+        "feature_knn_majority": "L"
+      },
+      {
+        "grb": "190829A",
+        "role": "collapsar_sn",
+        "j20_label": "-",
+        "feature_knn_majority": "L"
+      }
+    ]
+  },
+  "notes": [
+    "label_j20_code: 1 = type-S, 0 = type-L, 2 = discarded by J20, -1 = not in J20.",
+    "Row order matches the unflagged rows of data/processed/bat_t100_meta.csv.",
+    "2D map distances are for this reproduction check only, never for ranking."
+  ],
+  "software": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.1"
+  },
+  "outputs": {
+    "pdf": "results/baseline_jespersen_tsne.pdf",
+    "png": "results/baseline_jespersen_tsne.png",
+    "json": "results/baseline_jespersen_tsne.json",
+    "csv": "results/baseline_jespersen_tsne_data.csv"
+  }
+}
