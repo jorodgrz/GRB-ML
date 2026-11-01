@@ -27,6 +27,15 @@ DECISIONS.md
 .cursor/
 .env
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+*.swp
+*~
+
+# partial downloads and git backup bundles
+*.part
+*.bundle
 
 # paper PDFs and texts: copyrighted and large; papers/README.md (the index) is tracked
 papers/*
