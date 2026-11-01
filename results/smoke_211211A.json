@@ -1,9 +1,9 @@
 {
   "figure": "smoke_211211A",
   "caption": "Swift/BAT light curve of GRB 211211A (obsID 01088940000) from the BAT pipeline product sw01088940000bevms.lc, in four energy bands, with 64 ms bins. Rates are mask-weighted and background-subtracted by the pipeline (FLUXMETH=WEIGHTED, HDUCLAS2=NET). Grey shading is the 1-sigma uncertainty from the ERROR column. Dashed lines and orange shading mark the pipeline T90 interval from the GTI_T90 extension of sw01088940000bevbu.gti: 2.964 to 53.716 s, T90 = 50.75 s. Time zero is the BAT trigger time (TRIGTIME = 660921027.840 s Swift MET, TT).",
-  "created_utc": "2026-11-01T03:56:50+00:00",
+  "created_utc": "2026-11-01T04:08:49+00:00",
   "script": "src/smoke_test.py",
-  "git_commit": "5259a3c1ffa4911c3821ffa661f80bab0f27cb47+uncommitted-changes",
+  "git_commit": "b340bde01ac85a7db55b083cb00863301079a1a6",
   "inputs": [
     {
       "path": "data/raw/swift_bat/01088940000/sw01088940000bevms.lc.gz",
@@ -18,6 +18,24 @@
     "display_window_s": [
       -20.0,
       100.0
+    ],
+    "energy_bands_keV": [
+      [
+        15.0,
+        25.0
+      ],
+      [
+        25.0,
+        50.0
+      ],
+      [
+        50.0,
+        100.0
+      ],
+      [
+        100.0,
+        350.0
+      ]
     ],
     "trigtime_met_s": 660921027.84,
     "timedel_s": 0.064,
