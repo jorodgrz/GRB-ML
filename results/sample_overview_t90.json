@@ -1,0 +1,42 @@
+{
+  "figure": "sample_overview_t90",
+  "caption": "Distribution of BAT GRB Catalog T90 for the 1543 preprocessed Swift/BAT bursts (bursts with a catalog T100 window and both pipeline files). Gray: bursts with no quality flag. Hatched: bursts with at least one quality flag (missing or absent bins, window outside the light curve, trigger-time difference > 1 s, nonpositive total counts, or fewer than 3 bins). Vertical lines mark the evaluation anchors with BAT data (GRB 060218 excluded, decision D6), by role: 100316D (collapsar_sn, 522 s); 130427A (collapsar_sn, 244 s); 161219B (collapsar_sn, 6.93 s); 171205A (collapsar_sn, 190 s); 190829A (collapsar_sn, 56.9 s); 060614 (merger_long, 109 s); 211211A (merger_long, 50.7 s); 211227A (merger_long, 83.5 s); 130603B (merger_short_kn, 0.176 s); 160821B (merger_short_kn, 0.48 s). Dotted gray line: T90 = 2 s.",
+  "created_utc": "2026-11-01T04:41:23+00:00",
+  "script": "src/fig_sample_overview.py",
+  "git_commit": "26a15edf2e8de733934bd5ee5a95a2a6558571bb",
+  "inputs": [
+    {
+      "path": "data/processed/bat_t100_meta.csv",
+      "sha256": "65bae3022eb88d1ba80539f01264f95d8872ce577666c9272b1d267c75195adf"
+    },
+    {
+      "path": "anchors/anchors.csv",
+      "sha256": "7d0bfb42e54f5c541213541a93907e0f9c8d59637ce26a7eed5304f9f16b3ef7"
+    }
+  ],
+  "parameters": {
+    "bins_log10_s": [
+      -2.0,
+      3.3000000000000047,
+      0.1
+    ],
+    "n_bursts": 1543,
+    "n_flagged": 48,
+    "n_t90_nonpositive": 0
+  },
+  "notes": [
+    "T90 from the BAT GRB Catalog summary_burst_durations table."
+  ],
+  "software": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.0"
+  },
+  "outputs": {
+    "pdf": "results/sample_overview_t90.pdf",
+    "png": "results/sample_overview_t90.png",
+    "json": "results/sample_overview_t90.json",
+    "csv": "results/sample_overview_t90_data.csv"
+  }
+}
