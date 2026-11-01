@@ -4,8 +4,12 @@ BAT-triggered GRB in the Swift GRB table. No sample cuts are applied here.
 Steps:
 1. Save a dated snapshot of the Swift GRB table (https://swift.gsfc.nasa.gov/archive/grb_table/)
    to data/raw/catalogs/. An existing snapshot for the same date is reused.
-2. Keep rows whose "Trigger Number" is an integer (a BAT trigger). Rows triggered by other
-   missions (e.g. "Fermi", "INTEGRAL") are counted and skipped.
+2. Keep rows whose "Trigger Number" contains an integer BAT trigger. The field can hold several
+   values separated by '|' (e.g. "664653|Ground Analysis"); the first integer is used. Rows with
+   no integer (e.g. "Fermi", "BATSS", "Ground Analysis") are counted and skipped here.
+   Then add every trigger ID from the BAT GRB Catalog duration table that is not already in the
+   list (bursts found in BAT ground analysis). The catalog defines the observation ID as
+   00<Trig_ID>000, or, for ground-analysis bursts, Trig_ID can be the full observation ID.
 3. Save a dated snapshot of the BAT GRB Catalog burst-duration table (T100, T90 windows;
    Lien et al. 2016; https://swift.gsfc.nasa.gov/results/batgrbcat/). Decision D5 uses its T100.
 4. For each BAT trigger, download sw<obsid>bevms.lc.gz (64 ms, 4-band light curve) and
@@ -103,18 +107,40 @@ def fetch_batcat_durations():
 
 
 def parse_table(path):
-    """Return (bat_rows, n_other) where bat_rows have an integer BAT trigger number."""
+    """Return (bat_rows, n_other): rows whose Trigger Number field contains an integer."""
     with open(path, newline="", encoding="utf-8", errors="replace") as fh:
         rows = list(csv.DictReader(fh, delimiter="\t"))
     bat, other = [], 0
     for r in rows:
-        trig = (r.get("Trigger Number") or "").strip()
+        tokens = [t.strip() for t in (r.get("Trigger Number") or "").split("|")]
+        ints = [t for t in tokens if t.isdigit()]
         name = (r.get("GRB") or "").strip()
-        if trig.isdigit() and re.match(r"^\d{6}", name):
-            bat.append({"grb": name, "trigger": int(trig), "row": r})
+        if ints and re.match(r"^\d{6}", name):
+            bat.append({"grb": name, "trigger": int(ints[0]), "source": "swift_grb_table"})
         else:
             other += 1
     return bat, other
+
+
+def batcat_extra(path, known_triggers):
+    """BAT GRB Catalog trigger IDs (with a GRB name) that are not in known_triggers."""
+    extra = []
+    with open(path) as fh:
+        for line in fh:
+            if line.startswith("#") or "|" not in line:
+                continue
+            p = [x.strip() for x in line.split("|")]
+            name = p[0].removeprefix("GRB")
+            if p[1].isdigit() and int(p[1]) not in known_triggers and re.match(r"^\d{6}", name):
+                extra.append({"grb": name, "trigger": int(p[1]), "source": "batgrbcat"})
+                known_triggers.add(int(p[1]))
+    return extra
+
+
+def obsid_from_trigger(trigger):
+    """00<Trig_ID>000 for normal triggers; a full 11-digit observation ID if Trig_ID has more
+    than 8 digits (BAT catalog convention for some ground-analysis bursts)."""
+    return f"{trigger:011d}" if trigger >= 10**8 else f"{trigger:08d}000"
 
 
 def obs_month(grb_name):
@@ -134,10 +160,11 @@ def candidate_months(month):
 
 
 def fetch_one(entry):
-    obsid = f"{entry['trigger']:08d}000"
+    obsid = obsid_from_trigger(entry["trigger"])
     month = obs_month(entry["grb"])
     outdir = BAT_DIR / obsid
-    status = {"grb": entry["grb"], "trigger": entry["trigger"], "obsid": obsid, "month": month}
+    status = {"grb": entry["grb"], "trigger": entry["trigger"], "obsid": obsid, "month": month,
+              "source": entry["source"]}
     for key, suffix in PRODUCTS.items():
         fname = f"sw{obsid}{suffix}"
         dest = outdir / fname
@@ -183,8 +210,11 @@ def main():
 
     table = fetch_table()
     bat, n_other = parse_table(table)
-    print(f"table: {table.relative_to(ROOT)}  BAT-triggered: {len(bat)}  other/no trigger: {n_other}")
-    print(f"BAT catalog durations: {fetch_batcat_durations().relative_to(ROOT)}")
+    print(f"table: {table.relative_to(ROOT)}  with BAT trigger: {len(bat)}  no BAT trigger: {n_other}")
+    batcat = fetch_batcat_durations()
+    extra = batcat_extra(batcat, {e["trigger"] for e in bat})
+    print(f"BAT catalog durations: {batcat.relative_to(ROOT)}  extra trigger IDs: {len(extra)}")
+    bat = bat + extra
     todo = bat[: args.limit] if args.limit else bat
 
     results = []
@@ -198,7 +228,7 @@ def main():
     results.sort(key=lambda r: r["trigger"])
     BAT_DIR.mkdir(parents=True, exist_ok=True)
     with open(MANIFEST, "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["grb", "trigger", "obsid", "month", "lc", "gti"])
+        w = csv.DictWriter(fh, fieldnames=["grb", "trigger", "obsid", "month", "source", "lc", "gti"])
         w.writeheader()
         w.writerows(results)
     for key in PRODUCTS:

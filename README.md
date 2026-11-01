@@ -34,9 +34,10 @@ Rules that keep the result honest:
 |---|---|
 | Environment, repository layout, anchor table | Done |
 | Smoke test (one BAT light curve, one GBM trigger lookup) | Done, reproduces from a fresh clone |
-| BAT download (1,624 of 1,639 BAT-triggered GRBs; 15 absent from archive) | Done |
-| BAT preprocessing (1,543 bursts with catalog T100; 48 flagged) | Done, awaiting quality-cut decision |
-| Encoder, ranking, evaluation | Not started |
+| BAT download (1,758 entries; 1,631 with pipeline files) | Done |
+| BAT preprocessing (1,550 with catalog T100; 1,497 after quality cuts) | Done |
+| Baseline: reproduce Jespersen et al. 2020 (Fourier amplitudes + t-SNE) | Done |
+| Encoder, ranking, evaluation | Not started (design decisions pending) |
 | Fermi/GBM extension | Not started |
 
 ## Setup
@@ -62,6 +63,7 @@ Full pipeline so far, one command per step:
 .venv/bin/python src/fetch_bat_catalog.py     # Swift GRB table, BAT catalog durations, BAT light curves (about 1.7 GB, cached)
 .venv/bin/python src/preprocess_bat.py        # cut to catalog T100, flags (about 30 s)
 .venv/bin/python src/fig_sample_overview.py   # results/sample_overview_t90
+.venv/bin/python src/baseline_jespersen.py    # results/baseline_jespersen_tsne (about 3.5 min)
 ```
 Smoke test:
 ```bash
@@ -87,6 +89,7 @@ src/smoke_test.py      smoke test described above
 src/fetch_bat_catalog.py   download catalogs and BAT light curves
 src/preprocess_bat.py      cut light curves to the catalog T100 window, record quality flags
 src/fig_sample_overview.py T90 distribution of the processed sample with anchors
+src/baseline_jespersen.py  Jespersen et al. 2020 baseline: Fourier amplitudes, t-SNE, 5 seeds
 DECISIONS.md           every science decision, with options, choice and reason
 papers/README.md       index of cited papers (PDFs are not in git)
 results/               figures and their provenance files
