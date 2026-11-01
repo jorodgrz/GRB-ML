@@ -24,3 +24,7 @@ CLAUDE.local.md
 .cursor/
 .env
 .pytest_cache/
+
+# paper PDFs and texts: copyrighted and large; papers/README.md (the index) is tracked
+papers/*
+!papers/README.md

@@ -34,7 +34,8 @@ Rules that keep the result honest:
 |---|---|
 | Environment, repository layout, anchor table | Done |
 | Smoke test (one BAT light curve, one GBM trigger lookup) | Done, reproduces from a fresh clone |
-| BAT catalog download and preprocessing | Not started |
+| BAT download (1,624 of 1,639 BAT-triggered GRBs; 15 absent from archive) | Done |
+| BAT preprocessing (1,543 bursts with catalog T100; 48 flagged) | Done, awaiting quality-cut decision |
 | Encoder, ranking, evaluation | Not started |
 | Fermi/GBM extension | Not started |
 
@@ -56,6 +57,13 @@ scikit-learn 1.9.1, umap-learn 0.5.12, openTSNE 1.0.4, torch 2.15.0 (CPU),
 astro-gdt 2.1.0, astro-gdt-fermi 2.1.1, astro-gdt-swift 1.0.1.
 
 ## Reproduce
+Full pipeline so far, one command per step:
+```bash
+.venv/bin/python src/fetch_bat_catalog.py     # Swift GRB table, BAT catalog durations, BAT light curves (about 1.7 GB, cached)
+.venv/bin/python src/preprocess_bat.py        # cut to catalog T100, flags (about 30 s)
+.venv/bin/python src/fig_sample_overview.py   # results/sample_overview_t90
+```
+Smoke test:
 ```bash
 .venv/bin/python src/smoke_test.py             # full smoke test
 .venv/bin/python src/smoke_test.py --skip-gbm  # skip the GBM trigger lookup
@@ -76,6 +84,11 @@ that the GBM trigger for GRB 230307A can be found. GBM data are not downloaded.
 anchors/anchors.csv    known bursts for evaluation, with instruments and trigger IDs
 src/plotstyle.py       figure style and provenance writer used by every figure
 src/smoke_test.py      smoke test described above
+src/fetch_bat_catalog.py   download catalogs and BAT light curves
+src/preprocess_bat.py      cut light curves to the catalog T100 window, record quality flags
+src/fig_sample_overview.py T90 distribution of the processed sample with anchors
+DECISIONS.md           every science decision, with options, choice and reason
+papers/README.md       index of cited papers (PDFs are not in git)
 results/               figures and their provenance files
 notebooks/             exploration only; results come from scripts in src/
 data/raw/              cached downloads (not in git, created on first run)
@@ -107,6 +120,11 @@ For GRB 230307A, GBM data in these intervals after the trigger must be excluded:
 NaI detector na (n10) 2.5 to 7.5 s, BGO detector b1 2.5 to 11.0 s (GCN 33551).
 
 ## Data notes
+- Preprocessing follows Jespersen et al. 2020 and Garcia-Cifuentes et al. 2023: four bands,
+  BAT GRB Catalog T100 window, normalization by total counts over all bands. Details and
+  reasons are in `DECISIONS.md`.
+- Pipeline burst intervals (`GTI_TOT`, `GTI_T90`) are not used as windows: they match the
+  catalog T100 for only 25.5 % of bursts (decision D5).
 - Swift obsID = BAT trigger number zero-padded to 8 digits, followed by `000`.
 - `bevms.lc` has 64 ms bins in four bands (15 to 25, 25 to 50, 50 to 100, 100 to 350 keV).
   Rates are mask-weighted and background-subtracted (header: FLUXMETH = WEIGHTED,
@@ -114,8 +132,7 @@ NaI detector na (n10) 2.5 to 7.5 s, BGO detector b1 2.5 to 11.0 s (GCN 33551).
   Whether the rates are also per fully illuminated detector is not stated in the BAT tool
   documentation and is treated as unverified.
 - `bevbu.gti` holds the pipeline burst intervals (extensions `GTI_T90`, `GTI_T50`, `GTI_TOT`,
-  and others). For GRB 211211A the T90 interval begins at 2.964 s, after the precursor
-  near 0 s.
+  and others). Used only in the smoke test.
 - astro-gdt-swift 1.0.1 (latest on PyPI) differs from its online documentation, which
   describes unreleased code. This project uses `BatDataProductsFtp`. It downloads over FTP,
   which HEASARC reports as unreliable under load.
