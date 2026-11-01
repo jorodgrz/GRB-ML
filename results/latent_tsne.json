@@ -1,0 +1,105 @@
+{
+  "figure": "latent_tsne",
+  "caption": "t-SNE maps (t-SNE seed 0) of the 64-dimensional contrastive encoder representation of the 1497 Swift/BAT training bursts, one row per independently trained encoder. Representations are l2-normalized before t-SNE (perplexity 30, same settings as the Jespersen et al. 2020 baseline). Axes have no physical meaning; ranking uses the 64-d representation, not these maps. Left: color is BAT GRB Catalog T90. Right: Jespersen et al. (2020) Table 1 classification. Large markers: anchors (anchors/anchors.csv; no anchor was used in training; anchor roles from decision D12), numbered: 1 = 050724, 2 = 060614, 3 = 191019A, 4 = 211211A, 5 = 211227A, 6 = 050219A, 7 = 051109B, 8 = 060428B, 9 = 061021, 10 = 111005A, 11 = 200716C, 12 = 130603B, 13 = 160821B, 14 = 070809, 15 = 200522A, 16 = 050525A, 17 = 081007, 18 = 091127, 19 = 100316D, 20 = 101219B, 21 = 120422A, 22 = 120714B, 23 = 130215A, 24 = 130427A, 25 = 130831A, 26 = 150818A, 27 = 161219B, 28 = 171205A, 29 = 180728A, 30 = 190829A, 31 = 201015A, 32 = 240825A. Neighbor agreement with J20 labels (k = 15) for t-SNE seeds 0/1/2: encoder seed 0: 64-d S 0.78, L 1.00, maps S 0.77/0.77/0.77, L 1.00/1.00/1.00; encoder seed 1: 64-d S 0.77, L 1.00, maps S 0.76/0.77/0.77, L 1.00/1.00/1.00. Encoder seed 2 not shown: its training was stopped before completion.",
+  "created_utc": "2026-11-01T19:39:01+00:00",
+  "script": "src/fig_latent_tsne.py",
+  "git_commit": "91862db0b4712828a87d959c9c00ead6d7fe8bbd",
+  "inputs": [
+    {
+      "path": "data/processed/encoder/embeddings_seed0.npz",
+      "sha256": "01a948bf41875515cbe8d489d9de55620b86a25a47487265119fb4fad726a158"
+    },
+    {
+      "path": "data/processed/encoder/embeddings_seed1.npz",
+      "sha256": "d3b4ab38d9d54a45b82daa347e8890c979f082651ed3000ae41ac3612e227f23"
+    },
+    {
+      "path": "data/processed/bat_t100_meta.csv",
+      "sha256": "8f87306af5981b780bc6b78de4ad75aeb2438a676c223aa985a9c0754176f8fd"
+    },
+    {
+      "path": "data/raw/catalogs/jespersen2020/table1_vizier_20261031.tsv",
+      "sha256": "d9599d7f860dd8e123c7e4b4fe7c5c6b76f6086e0631a3a32f18668438342b7e"
+    },
+    {
+      "path": "anchors/anchors.csv",
+      "sha256": "56ad8a9fd4a36c42b9f4bbe24bcdb0f89cf4edfbe4ebf24673dd9c3015b1c4d4"
+    }
+  ],
+  "parameters": {
+    "tsne": {
+      "n_components": 2,
+      "perplexity": 30.0,
+      "early_exaggeration": 12.0,
+      "learning_rate": 200.0,
+      "max_iter": 1000,
+      "init": "random",
+      "method": "exact"
+    },
+    "encoder_seeds": [
+      0,
+      1
+    ],
+    "tsne_seeds": [
+      0,
+      1,
+      2
+    ],
+    "input": "h / ||h||",
+    "agreement_64d": {
+      "0": {
+        "S": 0.7802197802197802,
+        "L": 0.9990627928772259
+      },
+      "1": {
+        "S": 0.7692307692307693,
+        "L": 0.9990627928772259
+      }
+    },
+    "agreement_map": {
+      "enc0_tsne0": {
+        "S": 0.7692307692307693,
+        "L": 0.9990627928772259
+      },
+      "enc0_tsne1": {
+        "S": 0.7692307692307693,
+        "L": 0.9990627928772259
+      },
+      "enc0_tsne2": {
+        "S": 0.7692307692307693,
+        "L": 0.9990627928772259
+      },
+      "enc1_tsne0": {
+        "S": 0.7582417582417582,
+        "L": 0.9990627928772259
+      },
+      "enc1_tsne1": {
+        "S": 0.7692307692307693,
+        "L": 0.9990627928772259
+      },
+      "enc1_tsne2": {
+        "S": 0.7692307692307693,
+        "L": 0.9990627928772259
+      }
+    }
+  },
+  "notes": [
+    "label_j20_code: 1 = type-S, 0 = type-L, 2 = discarded by J20, -1 = not in J20.",
+    "Row order matches the unflagged rows of data/processed/bat_t100_meta.csv.",
+    "Visualization only; never used for ranking."
+  ],
+  "software": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.1"
+  },
+  "outputs": {
+    "pdf": "results/latent_tsne.pdf",
+    "png": "results/latent_tsne.png",
+    "json": "results/latent_tsne.json",
+    "csv": "results/latent_tsne_data.csv"
+  }
+}
