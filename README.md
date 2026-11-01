@@ -5,11 +5,11 @@ hidden among ordinary long bursts from massive-star collapse ("collapsars").
 
 GRB 211211A and GRB 230307A lasted tens of seconds, which is normally the signature of a
 collapsar, yet both were followed by a kilonova, which points to a merger (Rastinejad et al.
-2022; Levan et al. 2023). This project asks
+2022; Levan et al. 2024). This project asks
 how many similar bursts sit unrecognized in the Swift/BAT catalog (and later the Fermi/GBM
 catalog).
 
-## Method (planned)
+## Method
 1. Build light curves for all Swift/BAT long GRBs from the BAT pipeline products.
 2. Train an unsupervised encoder on the light curves to map each burst to a vector in a
    high-dimensional "latent space". No labels are used in training.
@@ -65,6 +65,9 @@ Full pipeline so far, one command per step:
 .venv/bin/python src/preprocess_bat.py        # cut to catalog T100, flags (about 30 s)
 .venv/bin/python src/fig_sample_overview.py   # results/sample_overview_t90
 .venv/bin/python src/baseline_jespersen.py    # results/baseline_jespersen_tsne (about 3.5 min)
+for s in 0 1 2; do .venv/bin/python src/encoder.py --seed $s --device mps; done   # about 2.5-3 h per seed on an Apple M3; use --device cpu for an exact rerun
+.venv/bin/python src/rank_evaluate.py         # D11-D13 evaluation, results/ranking_*
+.venv/bin/python src/fig_latent_tsne.py       # results/latent_tsne
 ```
 Smoke test:
 ```bash
@@ -91,8 +94,12 @@ src/fetch_bat_catalog.py   download catalogs and BAT light curves
 src/preprocess_bat.py      cut light curves to the catalog T100 window, record quality flags
 src/fig_sample_overview.py T90 distribution of the processed sample with anchors
 src/baseline_jespersen.py  Jespersen et al. 2020 baseline: Fourier amplitudes, t-SNE, 5 seeds
-DECISIONS.md           every science decision, with options, choice and reason
+src/encoder.py             contrastive encoder (D9, D10): training and per-burst representations
+src/rank_evaluate.py       ranking and evaluation (D11, D12, D13), baselines, candidate lists
+src/fig_latent_tsne.py     t-SNE maps of the latent space (display only)
+anchors/known_ee_gc2023.csv  extended-emission bursts from Garcia-Cifuentes et al. 2023 (D13 flags)
 papers/README.md       index of cited papers (PDFs are not in git)
+papers/NOTES.md        reading notes: what each paper says that we use, and where
 results/               figures and their provenance files
 notebooks/             exploration only; results come from scripts in src/
 data/raw/              cached downloads (not in git, created on first run)
@@ -137,10 +144,34 @@ be counted as new candidates.
 For GRB 230307A, GBM data in these intervals after the trigger must be excluded:
 NaI detector na (n10) 2.5 to 7.5 s, BGO detector b1 2.5 to 11.0 s (GCN 33551).
 
+## Decisions
+Every choice that affects the science has a number, cited in the code and in `papers/NOTES.md`.
+The full log, with the options considered for each choice, is kept outside the repository; the
+table below states each choice and its main reason. Decisions are never edited after the fact:
+a change gets a new number.
+
+| ID | Date | Choice | Main reason or source |
+|---|---|---|---|
+| D1 | 2026-10-31 | Light curves from the Swift archive pipeline (`bevms.lc`), not the BAT GRB Catalog products | Covers all BAT-triggered GRBs; agrees with the catalog for GRB 211211A (median 0.08 sigma per bin) |
+| D2 | 2026-10-31 | Window = pipeline `GTI_TOT` (superseded by D5) | Followed the T100 cut of Jespersen et al. 2020 |
+| D3 | 2026-10-31 | All four bands (15-25, 25-50, 50-100, 100-350 keV) | As Jespersen et al. 2020 and Garcia-Cifuentes et al. 2023; caveat: BAT is designed for 15-150 keV |
+| D4 | 2026-10-31 | Divide all bands by the burst's total counts over all bands | Removes brightness, keeps band ratios (hardness); as Jespersen et al. 2020 |
+| D5 | 2026-10-31 | Window = BAT GRB Catalog T100 only (Lien et al. 2016); times converted through absolute MET | Pipeline `GTI_TOT` matches catalog T100 for only 25.5 % of bursts |
+| D6 | 2026-10-31 | GRB 060218 excluded from evaluation | No catalog T100; no hand-set windows for anchors |
+| D7 | 2026-10-31 | Exclude every burst with a quality flag (gaps, missing bins, too short, window outside data) | Simple and transparent; final count 53 excluded (see N1) |
+| D8 | 2026-10-31 | Train on all bursts (1,497); rank only bursts with catalog T90 > 2 s (1,384) | Jespersen et al. 2020 embed all bursts; 2 s from Kouveliotou et al. 1993 |
+| N1 | 2026-10-31 | Fix: download list now includes multi-value and ground-analysis triggers (1,758 entries) | 60 labeled bursts had been missed; counts in D7 and D8 updated |
+| D9 | 2026-10-31 | Augmentations: Gaussian noise from the pipeline errors, brightness scaling to a fainter detection (factor 0.25-1, log-uniform), time shift by 0-31 bins; no time stretching | Project rules; our data are background-subtracted, so true Poisson resampling is undefined |
+| D10 | 2026-10-31 | 1D dilated residual CNN, 64-d representation h, SimCLR loss (temperature 0.1), AdamW, 150 epochs, seeds 0-2; ranking uses h | Chen et al. 2020 (Table 5, Sec. 4.2); no tuning on anchors |
+| N2 | 2026-10-31 | Engineering only: padding-invariant layers, final h in float64 per burst, training on the Apple GPU (Metal) | No change to D10 |
+| D11 | 2026-10-31 | Leave-one-out test over 060614, 211211A, 211227A against 5 collapsars; mean cosine similarity; baselines Fourier, Fourier PCA-50, T90+hardness; brightness and T90 diagnostics | Fixed before training |
+| D12 | 2026-11-01 | Anchors extended: 5 merger anchors that both Yang et al. 2026 and Levan et al. 2026 classify as mergers (050724, 060614, 191019A, 211211A, 211227A); 6 disputed bursts reported separately; 17 collapsars with spectroscopic supernovae | Fixed before any D12 result; 050219A moved to disputed (host evidence only) |
+| D13 | 2026-11-01 | Added: duration-matched test (50 nearest bursts in T90), nearest-anchor score, random-anchor null (1,000 draws), flags for already-known bursts in candidate lists | Controls for duration and chance; fixed before any D12 or D13 result |
+
 ## Data notes
 - Preprocessing follows Jespersen et al. 2020 and Garcia-Cifuentes et al. 2023: four bands,
-  BAT GRB Catalog T100 window, normalization by total counts over all bands. Details and
-  reasons are in `DECISIONS.md`.
+  BAT GRB Catalog T100 window, normalization by total counts over all bands (decisions D3-D5;
+  see Decisions above).
 - Pipeline burst intervals (`GTI_TOT`, `GTI_T90`) are not used as windows: they match the
   catalog T100 for only 25.5 % of bursts (decision D5).
 - Swift obsID = BAT trigger number zero-padded to 8 digits, followed by `000`.
@@ -174,12 +205,13 @@ the results.
 
 ## References
 - Rastinejad et al. 2022, "A kilonova following a long-duration gamma-ray burst at 350 Mpc",
-  Nature, doi:10.1038/s41586-022-05390-w, arXiv:2204.10864.
-- Levan et al. 2023, "JWST detection of heavy neutron capture elements in a compact object
-  merger", Nature, doi:10.1038/s41586-023-06759-1, arXiv:2307.02098.
+  Nature 612, 223, doi:10.1038/s41586-022-05390-w, arXiv:2204.10864.
+- Levan et al. 2024, "Heavy-element production in a compact object merger observed by JWST",
+  Nature 626, 737, doi:10.1038/s41586-023-06759-1, arXiv:2307.02098.
 - Kouveliotou et al. 1993, ApJ 413, L101, doi:10.1086/186969.
 - Zhu et al. 2025, "Identifying Merger-Driven Long Gamma-Ray Bursts based on Machine
-  Learning", arXiv:2506.08675 (source of the `compare_only` candidates).
+  Learning", MNRAS 541, 3236, doi:10.1093/mnras/staf954, arXiv:2506.08675 (source of the
+  `compare_only` candidates).
 - Dalessi et al. (Fermi GBM team) 2023, GCN Circular 33551, "GRB 230307A: Bad Time
   Intervals for Fermi GBM data".
 - AAS Journals Graphics Guide, https://journals.aas.org/graphics-guide.

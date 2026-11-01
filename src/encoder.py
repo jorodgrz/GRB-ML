@@ -1,5 +1,5 @@
 """Contrastive (SimCLR) 1D convolutional encoder for Swift/BAT light curves.
-Decisions D9 (augmentations) and D10 (encoder) in DECISIONS.md.
+Decisions D9 (augmentations) and D10 (encoder); see Decisions in README.md.
 
 No labels are used. Anchors are not read by this script.
 

@@ -1,4 +1,4 @@
-"""Ranking and leave-one-anchor-out evaluation (decision D11 in DECISIONS.md, fixed before
+"""Ranking and leave-one-anchor-out evaluation (decision D11, fixed before
 training). Runs the same test on the encoder representations (one per seed) and on three
 baselines.
 
@@ -39,7 +39,7 @@ DISPUTED = ["050219A", "061021", "060428B", "200716C", "051109B", "111005A"]  # 
 # D12 collapsars: spectroscopic supernova, no published dispute, unflagged BAT data (060218: D6).
 COLLAPSAR_D12 = COLLAPSAR + ["120422A", "150818A", "180728A", "120714B", "130831A", "091127",
                              "201015A", "050525A", "081007", "101219B", "130215A", "240825A"]
-# D13 (2026-11-01, fixed before any D12 or D13 result was seen). See DECISIONS.md.
+# D13 (2026-11-01, fixed before any D12 or D13 result was seen). See README.md, Decisions.
 K_MATCH = 50      # duration-matched comparison set: the 50 nearest bursts in log10 T90
 N_NULL = 1000     # random-anchor draws per representation
 NULL_SEED = 0

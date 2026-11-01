@@ -337,7 +337,7 @@ comes from a collapsar.
   presence of an additional component arising from an associated supernova, SN 2022xiw", fainter
   than SN 1998bw (< 67 % at 99 % confidence).
 - Verdict: our earlier description ("disputed, Srinivasaragavan vs Blanchard") was wrong; this
-  paper leans toward a faint supernova. DECISIONS.md D12 corrected.
+  paper leans toward a faint supernova. Decision D12 wording corrected.
 
 ### Blanchard et al. 2024 (arXiv:2308.14197) (GRB 221009A)
 - Checked: abstract. JWST spectra reveal "an ordinary supernova", slightly fainter than SN 1998bw;
@@ -366,7 +366,7 @@ comes from a collapsar.
 ### Yang et al. 2026, arXiv:2609.20787 (preprint)
 - Claims used: Groups A/B/C; Gold and Silver samples; rate.
 - Checked: abstract, Sec. 2 (group definitions), Table 1 (all rows for our anchors), Sec. III
-  (per-burst discussion), Sec. IV.1-IV.2 (Gold/Silver definitions, quoted in DECISIONS.md D12).
+  (per-burst discussion), Sec. IV.1-IV.2 (Gold/Silver definitions, quoted in decision D12).
   Rate: "From our fiducial sample, we derive a volumetric rate, not corrected for beaming, of
   R = (0.5 +/- 0.2) Gpc^-3 yr^-1"; "consistent with several compact binary merger channels".
 - Verdict: supports. Volume-limited Swift sample, z <~ 0.35, Feb 2005 - Jan 2025.
