@@ -1,0 +1,20 @@
+grb,role,notes,instruments,swift_bat_trigger,fermi_gbm_trigger,instrument_check
+060614,merger_long,,Swift/BAT; Konus-Wind,214805,,BAT: Swift GRB table; Konus: HEASARC swiftgrb other_obs; pre-Fermi (no GBM)
+211211A,merger_long,,Swift/BAT; Fermi/GBM,1088940,bn211211549,BAT: Swift GRB table + GCN notice; GBM: fermigbrst time+position match
+211227A,merger_long,tentative,Swift/BAT,1091101,,BAT: Swift GRB table; GBM: no trigger in fermigbrst on 211227
+230307A,merger_long,"GBM only, no BAT data; GBM bad time interval 2.5–7.5 s on NaI must be masked",Fermi/GBM,,bn230307656,GBM: fermigbrst + Swift GRB table lists Fermi as trigger; no BAT trigger
+130603B,merger_short_kn,,Swift/BAT,557310,,BAT: Swift GRB table; GBM: no trigger in fermigbrst on 130603
+160821B,merger_short_kn,,Swift/BAT; Fermi/GBM,709357,bn160821937,BAT: Swift GRB table; GBM: fermigbrst time+position match (not bn160821857)
+060218,collapsar_sn,,Swift/BAT,191157,,BAT: Swift GRB table; pre-Fermi (no GBM)
+100316D,collapsar_sn,,Swift/BAT,416135,,BAT: Swift GRB table; GBM: no trigger in fermigbrst on 100316
+130427A,collapsar_sn,,Swift/BAT; Fermi/GBM,554620,bn130427324,BAT: Swift GRB table; GBM: fermigbrst time+position match; other instruments (LAT/Konus etc.) unverified
+161219B,collapsar_sn,,Swift/BAT,727541,,BAT: Swift GRB table; GBM: no trigger in fermigbrst on 161219
+171205A,collapsar_sn,,Swift/BAT,794972,,BAT: Swift GRB table; GBM: no trigger in fermigbrst on 171205
+190829A,collapsar_sn,,Swift/BAT; Fermi/GBM,922968,bn190829830,BAT: Swift GRB table; GBM: fermigbrst time+position match
+200826A,short_collapsar,GBM,Fermi/GBM,,bn200826187,GBM: fermigbrst position match with Swift GRB table (Fermi trigger; not bn200826923); no BAT trigger
+090831,compare_only,"Zhu et al. 2025 candidates, NEVER use as labels",Fermi/GBM (unverified ID),,bn090831317,unverified: Zhu et al. give no trigger ID; bn090831317 is the only GBM trigger that day. Swift GRB 090831C is a different burst (~80 deg away)
+170228A,compare_only,"Zhu et al. 2025 candidates, NEVER use as labels",Fermi/GBM; Fermi/LAT,,bn170228794,GBM+LAT: GCN 20786 (trigger 170228794; not bn170228773); no BAT trigger
+180605A,compare_only,"Zhu et al. 2025 candidates, NEVER use as labels",Fermi/GBM (unverified ID),,bn180605458,unverified: only GBM trigger that day; A-suffix not GCN-confirmed; no BAT trigger
+200311A,compare_only,"Zhu et al. 2025 candidates, NEVER use as labels",Fermi/GBM (unverified ID),,bn200311636,unverified: only GBM trigger that day; A-suffix not GCN-confirmed; no BAT trigger
+200914A,compare_only,"Zhu et al. 2025 candidates, NEVER use as labels",INTEGRAL; Fermi/GBM,,bn200914534,Swift GRB table lists INTEGRAL trigger at GBM position (256.4/-37.6); no BAT trigger
+211019A,compare_only,"Zhu et al. 2025 candidates, NEVER use as labels",Fermi/GBM (unverified ID),,bn211019250,unverified: only GBM trigger that day; A-suffix not GCN-confirmed; no BAT trigger

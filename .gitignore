@@ -1,0 +1,26 @@
+# data (cached downloads + processed): never committed
+data/
+# environment
+.venv/
+# checkpoints
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+# misc
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Claude Code: project rules and local settings (kept on disk, not in the repo)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# editors, secrets, test caches
+.vscode/
+.idea/
+.cursor/
+.env
+.pytest_cache/

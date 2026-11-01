@@ -1,0 +1,51 @@
+{
+  "figure": "smoke_211211A",
+  "caption": "Swift/BAT light curve of GRB 211211A (obsID 01088940000) from the BAT pipeline product sw01088940000bevms.lc, in four energy bands, with 64 ms bins. Rates are mask-weighted and background-subtracted by the pipeline (FLUXMETH=WEIGHTED, HDUCLAS2=NET). Grey shading is the 1-sigma uncertainty from the ERROR column. Dashed lines and orange shading mark the pipeline T90 interval from the GTI_T90 extension of sw01088940000bevbu.gti: 2.964 to 53.716 s, T90 = 50.75 s. Time zero is the BAT trigger time (TRIGTIME = 660921027.840 s Swift MET, TT).",
+  "created_utc": "2026-11-01T03:56:50+00:00",
+  "script": "src/smoke_test.py",
+  "git_commit": "5259a3c1ffa4911c3821ffa661f80bab0f27cb47+uncommitted-changes",
+  "inputs": [
+    {
+      "path": "data/raw/swift_bat/01088940000/sw01088940000bevms.lc.gz",
+      "sha256": "d9b38948e294aa1b88a63217ead61cd26175fbdac14b0ac0832e1e59de63a9a6"
+    },
+    {
+      "path": "data/raw/swift_bat/01088940000/sw01088940000bevbu.gti.gz",
+      "sha256": "1ef8942349238c6e45b1e3a349906446cb3a1a3dba376f9dec776541868b2952"
+    }
+  ],
+  "parameters": {
+    "display_window_s": [
+      -20.0,
+      100.0
+    ],
+    "trigtime_met_s": 660921027.84,
+    "timedel_s": 0.064,
+    "timepixr": 0.0,
+    "rate_unit": "count/s",
+    "fluxmeth": "WEIGHTED",
+    "hduclas2": "NET",
+    "backapp": true,
+    "timesys": "TT",
+    "creator": "batbinevt 1.48",
+    "t90_start_s": 2.9639999866485596,
+    "t90_stop_s": 53.71599996089935,
+    "t90_s": 50.75199997425079
+  },
+  "notes": [
+    "Rate unit is taken from the FITS header (TUNIT2 = count/s). Whether the BAT pipeline additionally normalizes mask-weighted rates per fully illuminated detector is unverified (not stated in the batbinevt or batmaskwtevt help files).",
+    "The pipeline T90 interval starts after the precursor near t = 0 s."
+  ],
+  "software": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "astropy": "8.0.2",
+    "matplotlib": "3.11.2"
+  },
+  "outputs": {
+    "pdf": "results/smoke_211211A.pdf",
+    "png": "results/smoke_211211A.png",
+    "json": "results/smoke_211211A.json",
+    "csv": "results/smoke_211211A_data.csv"
+  }
+}
