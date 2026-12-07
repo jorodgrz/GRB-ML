@@ -185,6 +185,25 @@ def test_nulls():
                                 pools=pools["brightness_t90"], n_null=500)
     print(f"10. signal delta = 3: AUC {obs:.3f}, p {p:.4f}")
     assert p < 0.05
+    # 11 (D23(a)): the same null with the six disputed bursts as positives
+    D = ctx["D"]
+    rm = ctx["rank_mask"]
+    z = lambda x: (x - x[rm].mean()) / x[rm].std()
+    poolsD = re_.matched_pools(D, ctx["eligible"], ctx["log_counts"], ctx["t90"], rm,
+                               k=re_.K_NULL)["brightness_t90"]
+    leak = {}
+    for name, base in {"brightness x6": 6 * z(ctx["log_counts"]), "T90 x6": 6 * z(np.log10(ctx["t90"]))}.items():
+        ps = [ev.test_feature(base + np.random.default_rng(300 + s).normal(size=n), ctx, D, "brightness_t90",
+                              "greater", pools=poolsD, n_null=500, seed=s)[2] for s in range(N_SEED)]
+        leak[name] = int((np.array(ps) < re_.ALPHA).sum())
+    ps = [ev.test_feature(np.random.default_rng(700 + s).normal(size=n), ctx, D, "brightness_t90",
+                          "greater", pools=poolsD, n_null=500, seed=s)[2] for s in range(100)]
+    rateD = float((np.array(ps) < re_.ALPHA).mean())
+    f = rng.normal(size=n); f[np.concatenate([D, rng.choice(ctx["eligible"], 50, replace=False)])] += 3.0
+    pD = ev.test_feature(f, ctx, D, "brightness_t90", "greater", pools=poolsD, n_null=500)[2]
+    print(f"11. D23(a) null, six disputed positives: brightness x6 passes {leak['brightness x6']}/{N_SEED}, "
+          f"T90 x6 {leak['T90 x6']}/{N_SEED}; noise rate {rateD:.2f}; signal delta = 3: p {pD:.4f}")
+    assert max(leak.values()) <= MAX_PASS and rateD <= 0.10 and pD < 0.05, "D23(a) null fails its checks"
     print(f"   ({time.time() - t0:.0f} s)")
     return fails
 

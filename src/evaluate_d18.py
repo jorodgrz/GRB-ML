@@ -19,6 +19,7 @@ D20: the F1 AUC and primary-null p also with the six disputed bursts added as po
 
 Usage:
   .venv/bin/python src/evaluate_d18.py --sensitivity   synthetic power curve, no real features
+  .venv/bin/python src/evaluate_d18.py --d23           D23(a): F2 on the six disputed bursts
   .venv/bin/python src/evaluate_d18.py --run           the D18 evaluation (only after D18-D20
                                                        are committed, so the commit time
                                                        records that the test was fixed
@@ -214,14 +215,42 @@ def run(ctx):
           "5 merger anchors; see results/sensitivity_d18.json for the detectable AUC)")
 
 
+def run_d23(ctx):
+    """D23(a), fixed 2026-12-07 after the D18 run and before any F2 value of a disputed burst was
+    looked at: F2 (tail fraction) of the disputed bursts in the ranking set against the 17
+    supernova anchors; AUC one-sided (larger in the disputed bursts, the direction seen for the
+    consensus anchors); null: each disputed burst replaced by one of its K_NULL nearest eligible
+    bursts in brightness and T90 (D19), N_NULL draws, seed NULL_SEED; confirmed if p < ALPHA."""
+    import json
+    feat = pd.read_csv(FEATURES, dtype={"grb": str}).set_index("grb")
+    assert list(feat.index) == list(ctx["grbs"]), "feature order differs from sample order"
+    f = feat["F2"].to_numpy(float)
+    D = list(ctx["D"])
+    obs, null, p = test_feature(f, ctx, D, "brightness_t90", "greater")
+    out = {"decision": "D23(a)", "feature": "F2", "positives": [str(ctx["grbs"][i]) for i in D],
+           "n_positive": len(D), "n_supernova": len(ctx["C"]), "null": "brightness_t90",
+           "k_null": re_.K_NULL, "n_null": len(null), "direction": "greater", "alpha": re_.ALPHA,
+           "auc": round(float(obs), 4), "null_mean": round(float(null.mean()), 4),
+           "null_p95": round(float(np.percentile(null, 95)), 4), "p_value": float(p),
+           "outcome": "confirmed" if p < re_.ALPHA else "not confirmed"}
+    (RESULTS / "evaluation_d23.json").write_text(json.dumps(out, indent=2))
+    print(json.dumps(out, indent=2))
+
+
 def main():
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--sensitivity", action="store_true")
     g.add_argument("--run", action="store_true")
+    g.add_argument("--d23", action="store_true")
     args = ap.parse_args()
     ctx = sample_context()
-    sensitivity(ctx) if args.sensitivity else run(ctx)
+    if args.sensitivity:
+        sensitivity(ctx)
+    elif args.d23:
+        run_d23(ctx)
+    else:
+        run(ctx)
 
 
 if __name__ == "__main__":

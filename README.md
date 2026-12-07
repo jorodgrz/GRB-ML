@@ -74,12 +74,19 @@ their clusters after fluence normalization.
   expect from the spike-plus-extended-emission shape of four of the five (see Caveats).
 - **Learned representations (secondary): nothing beyond brightness and duration.** The merger
   bursts rank high in every representation (0.80-0.93 of pairs), but so do bursts matched in
-  brightness and T90: no representation passes that null (encoder seeds p = 0.548, 0.063,
+  brightness and T90: no representation passes that null (encoder seeds p = 0.549, 0.063,
   0.205; Fourier features p = 0.135). That includes the Fourier features on which Dimple et al.
   (2023) reported a separation. The encoder doesn't beat T90 plus hardness
   (`results/ranking_eval_d16.csv`, `results/ranking_eval_d17_bootstrap.csv`).
 - **Data:** 1,758 BAT triggers, 1,550 with a catalog T100, 1,497 after quality cuts (training
   set), 1,384 with T90 > 2 s (ranking set). Done.
+- **Look-alikes (descriptive, chosen after the results):** the four top-50 lists (three encoder
+  seeds, Fourier) barely agree; only GRB 210818A is in all four (`results/lookalikes.json`).
+  Not a merger candidate.
+- **Precursors (D14):** no representation's top 50 is enriched in precursor bursts
+  (`results/ranking_eval_d14.csv`).
+- **D23 (F2 on the six disputed bursts):** written and tested, not run yet.
+- **Letter:** first draft in `paper/letter.md`.
 - **Encoder:** all three seeds trained (seed 2 finished 2026-12-07).
 - **Fermi/GBM extension (for 230307A):** not started.
 
@@ -117,6 +124,8 @@ for s in 0 1 2; do .venv/bin/python src/encoder.py --seed $s --device mps; done 
 .venv/bin/python src/sensitivity_d18_one_anchor.py  # power if one merger anchor lacks the signal (synthetic)
 .venv/bin/python src/evaluate_d18.py --run    # main test D18-D20, D22 secondary; results/evaluation_d18.csv
 .venv/bin/python src/report_d18.py           # intervals, null balance, figure results/d18_result
+.venv/bin/python src/lookalikes.py           # bursts in every top-50 list (descriptive)
+.venv/bin/python src/evaluate_d18.py --d23   # D23: F2 on the six disputed bursts
 .venv/bin/python src/rank_evaluate.py         # secondary tests D11-D17, results/ranking_*
 .venv/bin/python src/fig_latent_tsne.py       # results/latent_tsne
 ```

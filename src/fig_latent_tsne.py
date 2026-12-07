@@ -35,7 +35,7 @@ ANCHOR_STYLE = ROLE_STYLE  # one encoding for all figures (src/plotstyle.py)
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--encoder-seeds", type=int, nargs="+", default=[0, 1])
+    ap.add_argument("--encoder-seeds", type=int, nargs="+", default=[0, 1, 2])
     ap.add_argument("--tsne-seeds", type=int, nargs="+", default=[0, 1, 2])
     args = ap.parse_args()
 
@@ -118,8 +118,8 @@ def main():
         "The encoder was trained without labels on all bursts, anchors included (D8); anchor "
         "labels were not used in training. Anchor numbers: "
         + ", ".join(f"{number[g]} = {g}" for g in anchors.grb) + ". Neighbor agreement with J20 labels (k = 15) for t-SNE seeds "
-        f"{'/'.join(map(str, args.tsne_seeds))}: {agree_txt}. Encoder seed 2 not shown: its "
-        "training was stopped before completion."
+        f"{'/'.join(map(str, args.tsne_seeds))}: {agree_txt}. Encoder seed 2 was resumed from a checkpoint "
+        "after epoch 9 (record N4)."
     )
     data = {"t90_s": t90, "label_j20_code": np.select(
         [labels == "S", labels == "L", labels == "Discarded"], [1, 0, 2], -1)}

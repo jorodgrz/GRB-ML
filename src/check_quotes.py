@@ -79,6 +79,7 @@ CHECKS = {
     "Kaneko et al. 2015": "html/Kaneko2015_1506.05899.html",
     # spectral evolution within bursts (collapsar baseline for F1)
     "Dinatolo et al. 2026": "html/Dinatolo2026_2607.03541.html",
+    "Li et al. 2026": "html/Li2026_2601.14137.html",
     "Lu et al. 2012": "html/Lu2012_1204.0714.html",
     "Busby & Lazzati 2024": "html/Busby2024_2407.12926.html",
     "Hakkila et al. 2015": "html/Hakkila2015_1511.03695.html",

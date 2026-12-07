@@ -1,9 +1,13 @@
 {
   "figure": "latent_tsne",
-  "caption": "t-SNE maps (t-SNE seed 0) of the 64-dimensional contrastive encoder representation of the 1497 Swift/BAT training bursts, one row per independently trained encoder. Representations are l2-normalized before t-SNE (perplexity 30, same settings as the Jespersen et al. 2020 baseline). Axes have no physical meaning; ranking uses the 64-d representation, not these maps. Left: color is BAT GRB Catalog T90. Right: Jespersen et al. (2020) Table 1 classification (J20; type S: triangles, type L: circles). Large markers: anchors (anchors/anchors.csv; roles from decision D12). The encoder was trained without labels on all bursts, anchors included (D8); anchor labels were not used in training. Anchor numbers: 1 = 050724, 2 = 060614, 3 = 191019A, 4 = 211211A, 5 = 211227A, 6 = 050219A, 7 = 051109B, 8 = 060428B, 9 = 061021, 10 = 111005A, 11 = 200716C, 12 = 130603B, 13 = 160821B, 14 = 070809, 15 = 200522A, 16 = 050525A, 17 = 081007, 18 = 091127, 19 = 100316D, 20 = 101219B, 21 = 120422A, 22 = 120714B, 23 = 130215A, 24 = 130427A, 25 = 130831A, 26 = 150818A, 27 = 161219B, 28 = 171205A, 29 = 180728A, 30 = 190829A, 31 = 201015A, 32 = 240825A. Neighbor agreement with J20 labels (k = 15) for t-SNE seeds 0/1/2: encoder seed 0: 64-d S 0.78, L 1.00, maps S 0.77/0.77/0.77, L 1.00/1.00/1.00; encoder seed 1: 64-d S 0.77, L 1.00, maps S 0.76/0.77/0.77, L 1.00/1.00/1.00. Encoder seed 2 not shown: its training was stopped before completion.",
-  "created_utc": "2026-12-07T06:42:56+00:00",
+  "caption": "t-SNE maps (t-SNE seed 0) of the 64-dimensional contrastive encoder representation of the 1497 Swift/BAT training bursts, one row per independently trained encoder. Representations are l2-normalized before t-SNE (perplexity 30, same settings as the Jespersen et al. 2020 baseline). Axes have no physical meaning; ranking uses the 64-d representation, not these maps. Left: color is BAT GRB Catalog T90. Right: Jespersen et al. (2020) Table 1 classification (J20; type S: triangles, type L: circles). Large markers: anchors (anchors/anchors.csv; roles from decision D12). The encoder was trained without labels on all bursts, anchors included (D8); anchor labels were not used in training. Anchor numbers: 1 = 050724, 2 = 060614, 3 = 191019A, 4 = 211211A, 5 = 211227A, 6 = 050219A, 7 = 051109B, 8 = 060428B, 9 = 061021, 10 = 111005A, 11 = 200716C, 12 = 130603B, 13 = 160821B, 14 = 070809, 15 = 200522A, 16 = 050525A, 17 = 081007, 18 = 091127, 19 = 100316D, 20 = 101219B, 21 = 120422A, 22 = 120714B, 23 = 130215A, 24 = 130427A, 25 = 130831A, 26 = 150818A, 27 = 161219B, 28 = 171205A, 29 = 180728A, 30 = 190829A, 31 = 201015A, 32 = 240825A. Neighbor agreement with J20 labels (k = 15) for t-SNE seeds 0/1/2: encoder seed 0: 64-d S 0.78, L 1.00, maps S 0.77/0.77/0.77, L 1.00/1.00/1.00; encoder seed 1: 64-d S 0.77, L 1.00, maps S 0.76/0.77/0.77, L 1.00/1.00/1.00; encoder seed 2: 64-d S 0.78, L 1.00, maps S 0.77/0.77/0.77, L 1.00/1.00/1.00. Encoder seed 2 was resumed from a checkpoint after epoch 9 (record N4).",
+  "created_utc": "2026-12-07T10:10:44+00:00",
   "script": "src/fig_latent_tsne.py",
-  "git_commit": "5fb82457fc8aa5aaf5c1582f21ce4f380d140ced+uncommitted-changes",
+  "code_sha256": {
+    "src/baseline_jespersen.py": "73536da4ffe455cee9e50ce2972b660f2d20790241219365171973a5dcfeab2b",
+    "src/fig_latent_tsne.py": "a21cb3d70c9e1f2da71386c8b0c1b783b88b7efeb83ac500d4d305d3b367f312",
+    "src/plotstyle.py": "7868ce4a36f747d3e2c9a9b641c4cccbb58958885bef03da5d2bf75df503e8fb"
+  },
   "inputs": [
     {
       "path": "data/processed/encoder/embeddings_seed0.npz",
@@ -12,6 +16,10 @@
     {
       "path": "data/processed/encoder/embeddings_seed1.npz",
       "sha256": "d3b4ab38d9d54a45b82daa347e8890c979f082651ed3000ae41ac3612e227f23"
+    },
+    {
+      "path": "data/processed/encoder/embeddings_seed2.npz",
+      "sha256": "7f9e0bb9b33dd9112c9f808f685b90159eaf550d154172732847e67f658f1e5a"
     },
     {
       "path": "data/processed/bat_t100_meta.csv",
@@ -23,7 +31,7 @@
     },
     {
       "path": "anchors/anchors.csv",
-      "sha256": "28501284d7a47fff5896390feafe5a200d5de3e5a93cb28b431bf4183ad07952"
+      "sha256": "45eab0333392b98afae1783bf94df73bef629f0931845b22353ae892bbfa5192"
     }
   ],
   "parameters": {
@@ -38,7 +46,8 @@
     },
     "encoder_seeds": [
       0,
-      1
+      1,
+      2
     ],
     "tsne_seeds": [
       0,
@@ -53,6 +62,10 @@
       },
       "1": {
         "S": 0.7692307692307693,
+        "L": 0.9990627928772259
+      },
+      "2": {
+        "S": 0.7802197802197802,
         "L": 0.9990627928772259
       }
     },
@@ -78,6 +91,18 @@
         "L": 0.9990627928772259
       },
       "enc1_tsne2": {
+        "S": 0.7692307692307693,
+        "L": 0.9990627928772259
+      },
+      "enc2_tsne0": {
+        "S": 0.7692307692307693,
+        "L": 0.9990627928772259
+      },
+      "enc2_tsne1": {
+        "S": 0.7692307692307693,
+        "L": 0.9990627928772259
+      },
+      "enc2_tsne2": {
         "S": 0.7692307692307693,
         "L": 0.9990627928772259
       }
