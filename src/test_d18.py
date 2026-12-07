@@ -51,6 +51,22 @@ def test_features():
     print(f"1. hard spike + soft tail: F1 median {np.median(f1):.2f} (true log10 HR contrast "
           f"{np.log10(2 / 0.2):.2f}), F2 median {np.median(f2):.2f}, no tail in {sum(nt)}/20")
     assert sum(nt) == 0 and np.median(f1) > 0.5, "spike/tail contrast not recovered"
+    # 1b (D22). F1_150 on the same kind of burst: true log10 contrast log10(0.8 / 0.12) = 0.82
+    g = []
+    for _ in range(20):
+        c, e = synth_lc(rng, t.size, [(20 * HARD, pulse(t, 2.0, 0.2, 0.8)),
+                                      (3 * SOFT, pulse(t, 8.0, 3.0, 15.0))])
+        g.append(fd.burst_features(c, e, rng, n_mc=0)["F1_150"])
+    print(f"1b. F1_150 median {np.median(g):.2f} (true {np.log10(0.8 / 0.12):.2f})")
+    assert np.median(g) > 0.5, "F1_150 contrast not recovered"
+    # 1c (D22). spike and tail differ only in the 100-350 keV channel: F1 sees it, F1_150 must not
+    a, b = np.array([1.0, 1.5, 2.0, 6.0]), np.array([1.0, 1.5, 2.0, 0.5])
+    h1, h2 = [], []
+    for _ in range(20):
+        c, e = synth_lc(rng, t.size, [(20 * a, pulse(t, 2.0, 0.2, 0.8)), (3 * b, pulse(t, 8.0, 3.0, 15.0))])
+        r = fd.burst_features(c, e, rng, n_mc=0); h1.append(r["F1"]); h2.append(r["F1_150"])
+    print(f"1c. contrast only above 100 keV: F1 median {np.median(h1):.2f}, F1_150 median {np.median(h2):.3f}")
+    assert np.median(h1) > 0.2 and abs(np.median(h2)) < 0.1, "F1_150 responds to 100-350 keV"
     # 2. two pulses of the same hardness: no contrast
     f1 = []
     for _ in range(20):

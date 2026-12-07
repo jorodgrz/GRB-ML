@@ -12,6 +12,8 @@ replacement across anchors, N_NULL = 1000, seed NULL_SEED, as in D16.
   F1 (primary): one-sided, larger = merger; p = (1 + #null >= obs) / (N_NULL + 1); alpha 0.05.
   F2: two-sided (no direction fixed in advance); F3: one-sided, shorter lag = merger.
   F2 and F3 are secondary; their p-values get a Holm correction over the two.
+  D22: F1_150 (hardness 50-100 over 15-50 keV), one-sided, larger = merger, secondary; the Holm
+  correction then runs over the three secondaries F1_150, F2, F3 (primary null).
 D20: the F1 AUC and primary-null p also with the six disputed bursts added as positives
 (sensitivity analysis only).
 
@@ -35,7 +37,7 @@ from baseline_jespersen import load_sample
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 FEATURES = ROOT / "data" / "processed" / "features_d18.csv"
-DIRECTION = {"F1": "greater", "F2": "two-sided", "F3_lag_s": "less"}
+DIRECTION = {"F1": "greater", "F1_150": "greater", "F2": "two-sided", "F3_lag_s": "less"}  # F1_150: D22
 SENS_DELTAS = np.round(np.arange(0.0, 3.01, 0.25), 2)   # D18 sensitivity, in units of the noise sd
 SENS_REP = 200
 SENS_N_CLASS = 50

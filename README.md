@@ -21,11 +21,12 @@ with a supernova, once you account for brightness and duration?
   first spike is than the rest of the burst. We score it with the AUC of the 5 merger bursts
   against the 17 supernova bursts. For the null, each merger burst is swapped for one of the 20
   bursts closest to it in brightness and T90. It counts as detected if p < 0.05 (one-sided).
-- **Secondary:** the same test on two learned representations (the Fourier features of
+- **Secondary:** the same contrast measured only inside BAT's calibrated 15-150 keV range
+  (D22), and the same test on two learned representations (the Fourier features of
   Jespersen et al. 2020, used by Dimple et al. 2023, and a contrastive encoder trained without
   labels), plus a ranked list of the BAT bursts that look most like the mergers.
 
-Decision IDs (D1-D21) are cited in the code comments; the full decision log is kept locally.
+Decision IDs (D1-D22) are cited in the code comments; the full decision log is kept locally.
 
 ## Why this hasn't been done
 Earlier work groups or picks out these bursts from their prompt emission (Dimple et al. 2023,
@@ -58,7 +59,8 @@ their clusters after fluence normalization.
   - for 211227A the extended emission as a whole is harder than the first pulse (Dinatolo et
     al. 2026);
   - collapsars soften over a burst too.
-- F1 uses the 100-350 keV channel, which is beyond BAT's calibrated 15-150 keV range.
+- F1 uses the 100-350 keV channel, which is beyond BAT's calibrated 15-150 keV range; the
+  15-150 keV version (D22) is reported next to it.
 - A merger-like light curve isn't a merger. Kilonova-like emission may also come from
   collapsars (Ristic et al. 2026).
 
@@ -104,7 +106,7 @@ for s in 0 1 2; do .venv/bin/python src/encoder.py --seed $s --device mps; done 
 .venv/bin/python src/features_d18.py          # D18 features, data/processed/features_d18.csv
 .venv/bin/python src/evaluate_d18.py --sensitivity  # power of the main test (synthetic)
 .venv/bin/python src/sensitivity_d18_one_anchor.py  # power if one merger anchor lacks the signal (synthetic)
-.venv/bin/python src/evaluate_d18.py --run    # main test D18-D20, results/evaluation_d18.csv
+.venv/bin/python src/evaluate_d18.py --run    # main test D18-D20, D22 secondary; results/evaluation_d18.csv
 .venv/bin/python src/rank_evaluate.py         # secondary tests D11-D17, results/ranking_*
 .venv/bin/python src/fig_latent_tsne.py       # results/latent_tsne
 ```

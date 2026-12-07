@@ -13,6 +13,8 @@ SIG_TAIL (3) times their error; otherwise F1 = 0, F2 = 0 and no_tail = 1.
 
   F1 (primary)  log10 HR(spike) - log10 HR(tail); HR = counts(50-350 keV) / counts(15-50 keV),
                 as in the t90_hardness baseline (each HR clipped at 1e-3). F1 = 0 if no tail.
+  F1_150 (D22)  as F1 but with HR = counts(50-100 keV) / counts(15-50 keV), inside the 15-150 keV
+                range of the BAT calibration (Garcia-Cifuentes et al. 2023); same split; secondary.
   F2            tail counts / total counts (all bands); 0 if no tail.
   F3            spectral lag of the spike, 15-25 keV relative to 50-100 keV (positive = soft
                 band later), Ukwatta et al. 2010: CCF without mean subtraction (their Eq. 2),
@@ -50,6 +52,12 @@ def hardness(c):
     """c: [T, 4] counts. (50-350 keV) / (15-50 keV), clipped at HR_CLIP."""
     s = c.sum(0)
     return max((s[2] + s[3]) / (s[0] + s[1]), HR_CLIP) if (s[0] + s[1]) > 0 else np.nan
+
+
+def hardness_150(c):
+    """D22. c: [T, 4] counts. (50-100 keV) / (15-50 keV), clipped at HR_CLIP."""
+    s = c.sum(0)
+    return max(s[2] / (s[0] + s[1]), HR_CLIP) if (s[0] + s[1]) > 0 else np.nan
 
 
 def split_spike_tail(counts, errors):
@@ -128,14 +136,17 @@ def burst_features(counts, errors, rng, n_mc):
     end = len(counts) if t0 is None else t0
     lag, lag_err, ccf_peak = spike_lag(counts[:end], errors[:end], rng, n_mc)
     if t0 is None:
-        return {"F1": 0.0, "F2": 0.0, "no_tail": 1, "split_bin": -1,
+        return {"F1": 0.0, "F1_150": 0.0, "F2": 0.0, "no_tail": 1, "split_bin": -1,
                 "F3_lag_s": lag, "F3_err_s": lag_err, "F3_ccf_peak": ccf_peak}
     hs, ht = hardness(counts[:t0]), hardness(counts[t0:])
     tot = counts.sum()
     if not (np.isfinite(hs) and np.isfinite(ht)) or tot <= 0:
-        return {"F1": 0.0, "F2": 0.0, "no_tail": 1, "split_bin": t0,
+        return {"F1": 0.0, "F1_150": 0.0, "F2": 0.0, "no_tail": 1, "split_bin": t0,
                 "F3_lag_s": lag, "F3_err_s": lag_err, "F3_ccf_peak": ccf_peak}
-    return {"F1": float(np.log10(hs) - np.log10(ht)), "F2": float(counts[t0:].sum() / tot),
+    hs2, ht2 = hardness_150(counts[:t0]), hardness_150(counts[t0:])
+    f1_150 = float(np.log10(hs2) - np.log10(ht2)) if np.isfinite(hs2) and np.isfinite(ht2) else 0.0
+    return {"F1": float(np.log10(hs) - np.log10(ht)), "F1_150": f1_150,
+            "F2": float(counts[t0:].sum() / tot),
             "no_tail": 0, "split_bin": t0,
             "F3_lag_s": lag, "F3_err_s": lag_err, "F3_ccf_peak": ccf_peak}
 
