@@ -6,7 +6,7 @@ Bayesian blocks and checked by hand. 050724 and 060614 are anchors and are skipp
 check uses the other 14 and never computes anything for an anchor.
 
 For each burst in our unflagged sample (D7) the script finds the D18 split (`split_spike_tail`
-in src/features_d18.py, unchanged) and compares our spike end with theirs,
+in src/features.py, unchanged) and compares our spike end with theirs,
 Bspike + Tspike (both in seconds since the BAT trigger). Only split times are computed; no F1,
 F2 or F3 value is computed or printed.
 
@@ -26,7 +26,7 @@ rest of the duration after the peak time until T0+5 s"); their spike durations c
 blocks plus inspection (Sec. 3.1), not from that rule.
 
 Usage: .venv/bin/python src/check_split_kaneko2015.py
-Output: results/split_check_kaneko2015.csv (one row per burst) and a summary on screen.
+Output: results/tables/split_check_kaneko2015.csv (one row per burst) and a summary on screen.
 """
 import re
 from html.parser import HTMLParser
@@ -35,7 +35,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from features_d18 import DT, split_spike_tail
+from features import DT, split_spike_tail
 from precursor import blocks
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -114,7 +114,7 @@ def main():
             ee0, ee1 = r.bee_k15, r.bee_k15 + r.tee_k15
             row["ee_in_t100_pct"] = 100 * max(0.0, min(t100_end, ee1) - max(meta.t100_start_s[i], ee0)) / r.tee_k15
             if t0 is None:
-                row["status"] = "no tail (D18)"
+                row["status"] = "no tail"
             else:
                 row["end_ours_s"] = meta.t100_start_s[i] + t0 * DT
                 row["diff_s"] = row["end_ours_s"] - row["end_k15_s"]
@@ -126,18 +126,18 @@ def main():
                 row["later_pulse_rel"] = float(rate[sel].max() / rate.max()) if sel.any() else np.nan
         out.append(row)
     df = pd.DataFrame(out)
-    (ROOT / "results").mkdir(exist_ok=True)
-    df.to_csv(ROOT / "results" / "split_check_kaneko2015.csv", index=False, float_format="%.3f")
+    (ROOT / "results" / "tables").mkdir(parents=True, exist_ok=True)
+    df.to_csv(ROOT / "results" / "tables" / "split_check_kaneko2015.csv", index=False, float_format="%.3f")
     with pd.option_context("display.width", 140):
         print(df.to_string(index=False))
     used = df[~df.status.isin(["anchor, skipped", "not in our sample", "flagged (D7), not used"])]
     print(f"\n{len(k)} BAT rows read; {int(k.anchor.sum())} anchors skipped; {len(used)} compared: "
           f"{int((used.status == 'agrees').sum())} agree, {int((used.status == 'disagrees').sum())} "
-          f"disagree, {int((used.status == 'no tail (D18)').sum())} no tail")
+          f"disagree, {int((used.status == 'no tail').sum())} no tail")
     inside = used[used.ee_in_t100_pct >= 50]
     print(f"with >= 50 % of their extended emission inside our T100 window: {len(inside)}; "
           f"{int((inside.status == 'agrees').sum())} agree, {int((inside.status == 'disagrees').sum())} disagree, "
-          f"{int((inside.status == 'no tail (D18)').sum())} no tail")
+          f"{int((inside.status == 'no tail').sum())} no tail")
     dis = used[used.status == "disagrees"]
     print(f"disagreements: {int((dis.later_pulse_rel >= 0.3).sum())} with a later pulse >= 0.3 of the peak "
           f"inside their spike, {int((dis.later_pulse_rel < 0.3).sum())} in the spike decay")

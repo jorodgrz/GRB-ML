@@ -10,7 +10,7 @@ real result. The tests check that the code does what the decisions say, not what
   3. A representation with a real hidden class shared by the merger anchors, independent of
      brightness and duration, must pass the D16 primary null.
   4. Calibration: for pure-noise representations the primary p-value is not small too often.
-  5. d16_verdict applies the D16(d) reading rule mechanically.
+  5. representation_verdict applies the D16(d) reading rule mechanically.
   6. The D16 figure renders and meets the AAS minimums (not saved).
   7. D17(d): a representation that encodes brightness, duration and hardness, with harder merger
      anchors, passes the D16 primary null but must NOT pass the hardness-matched null.
@@ -18,7 +18,7 @@ real result. The tests check that the code does what the decisions say, not what
      interval above zero for a real signal against noise. D17(c) balance rows are complete.
   9. euclid_scores (dot-product form) equals the direct formula.
 
-Usage: .venv/bin/python src/test_d16_nulls.py   (about 2-4 min; exits non-zero on failure)
+Usage: .venv/bin/python src/test_nulls.py   (about 2-4 min; exits non-zero on failure)
 """
 import time
 
@@ -35,7 +35,7 @@ N = 1400
 def synthetic_sample(rng, n=N):
     """Names, log10 counts, T90, ranking mask, anchor indices. Merger anchors are bright and
     about 50-110 s long, as the real consensus anchors; supernova anchors follow the population."""
-    names = list(re_.CONSENSUS) + list(re_.COLLAPSAR_D12) + list(re_.DISPUTED)
+    names = list(re_.CONSENSUS) + list(re_.SUPERNOVA) + list(re_.DISPUTED)
     names = list(dict.fromkeys(names))
     others = [f"SYN{i:04d}" for i in range(n - len(names))]
     grbs = np.array(names + others)
@@ -47,7 +47,7 @@ def synthetic_sample(rng, n=N):
     m = [idx[g] for g in re_.CONSENSUS]
     log_counts[m] = np.quantile(log_counts, 0.93) + rng.normal(0, 0.15, len(m))
     log_t90[m] = rng.uniform(np.log10(50), np.log10(110), len(m))
-    c = [idx[g] for g in re_.COLLAPSAR_D12]
+    c = [idx[g] for g in re_.SUPERNOVA]
     log_counts[c] = rng.normal(0.6, 0.6, len(c))
     log_t90[c] = rng.uniform(np.log10(6), np.log10(500), len(c))
     t90 = 10 ** log_t90
@@ -67,11 +67,11 @@ def standardized(X):
     return (X - X.mean(0)) / X.std(0)
 
 
-def run_d16(H, kind, grbs, log_counts, t90, rank_mask, anchor_idx, name="syn"):
+def run_representation_nulls(H, kind, grbs, log_counts, t90, rank_mask, anchor_idx, name="syn"):
     S = re_.sim_matrix(H, kind)
-    rows = re_.d16(name, S, grbs, rank_mask, t90, log_counts, anchor_idx)
-    rows13 = re_.d13(name, S, grbs, rank_mask, t90, anchor_idx)
-    out = {r["test"]: r for r in rows + rows13}
+    rows = re_.representation_nulls(name, S, grbs, rank_mask, t90, log_counts, anchor_idx)
+    rows_t90m = re_.t90_matched_test(name, S, grbs, rank_mask, t90, anchor_idx)
+    out = {r["test"]: r for r in rows + rows_t90m}
     return out
 
 
@@ -95,7 +95,7 @@ def test_helpers(grbs, log_counts, t90, rank_mask):
 
 def test_brightness_only(grbs, log_counts, t90, rank_mask, anchor_idx):
     H = standardized(np.column_stack([log_counts, np.log10(t90)]))
-    r = run_d16(H, "euclid", grbs, log_counts, t90, rank_mask, anchor_idx)
+    r = run_representation_nulls(H, "euclid", grbs, log_counts, t90, rank_mask, anchor_idx)
     stat = r["null_brightness_t90"]["frac_pairs_consensus_ranks_higher"]
     p_rand = r["null_random"]["p_value"]
     p_prim = r["null_brightness_t90"]["p_value"]
@@ -114,7 +114,7 @@ def test_real_signal(grbs, log_counts, t90, rank_mask, anchor_idx, merger_idx):
     hidden[merger_idx] = True
     H = RNG.normal(size=(n, 16))
     H[hidden, 0] += 3.0
-    r = run_d16(H, "cosine", grbs, log_counts, t90, rank_mask, anchor_idx)
+    r = run_representation_nulls(H, "cosine", grbs, log_counts, t90, rank_mask, anchor_idx)
     p_prim = r["null_brightness_t90"]["p_value"]
     stat = r["null_brightness_t90"]["frac_pairs_consensus_ranks_higher"]
     print(f"3. hidden class independent of brightness: statistic {stat:.3f}; "
@@ -126,7 +126,7 @@ def test_calibration(grbs, log_counts, t90, rank_mask, anchor_idx, n_rep=20):
     ps = []
     for k in range(n_rep):
         H = np.random.default_rng(1000 + k).normal(size=(len(grbs), 16))
-        r = run_d16(H, "cosine", grbs, log_counts, t90, rank_mask, anchor_idx)
+        r = run_representation_nulls(H, "cosine", grbs, log_counts, t90, rank_mask, anchor_idx)
         ps.append(r["null_brightness_t90"]["p_value"])
     ps = np.array(ps)
     n_small = int((ps < 0.05).sum())
@@ -143,16 +143,16 @@ def test_verdict():
                          ("t90_hardness_counts", 0.65, 0.2)]:
         rows.append({"representation": rep, "test": "null_brightness_t90",
                      "frac_pairs_consensus_ranks_higher": stat, "p_value": p})
-    v = re_.d16_verdict(pd.DataFrame(rows)).set_index("representation")
+    v = re_.representation_verdict(pd.DataFrame(rows)).set_index("representation")
     assert bool(v.loc["encoder_all_seeds", "encoder_better_than_t90_baselines"])
     rows[2]["p_value"] = 0.06  # one seed fails -> encoder not called better
-    v = re_.d16_verdict(pd.DataFrame(rows)).set_index("representation")
+    v = re_.representation_verdict(pd.DataFrame(rows)).set_index("representation")
     assert not bool(v.loc["encoder_all_seeds", "encoder_better_than_t90_baselines"])
     rows[2]["p_value"] = 0.01; rows[2]["frac_pairs_consensus_ranks_higher"] = 0.6
-    v = re_.d16_verdict(pd.DataFrame(rows)).set_index("representation")
+    v = re_.representation_verdict(pd.DataFrame(rows)).set_index("representation")
     assert not bool(v.loc["encoder_all_seeds", "encoder_better_than_t90_baselines"]), \
         "statistic below a baseline must not count as better"
-    print("5. d16_verdict reading rule: ok")
+    print("5. representation_verdict reading rule: ok")
 
 
 def test_figure():
@@ -168,7 +168,7 @@ def test_figure():
         nulls[(rep, "brightness_t90_hardness")] = rng.beta(5, 5, 1000)
         rows.append({"representation": rep, "test": "null_brightness_t90_hardness",
                      "frac_pairs_consensus_ranks_higher": 0.7, "p_value": 0.123})
-    fig, data = re_.fig_d16(pd.DataFrame(rows), nulls)
+    fig, data = re_.fig_representation_nulls(pd.DataFrame(rows), nulls)
     check_figure(fig)
     assert len(data["q50"]) == 3 * len(reps)
     print("6. D16 figure renders and meets the AAS minimums: ok")
@@ -186,7 +186,7 @@ def test_hardness_null(grbs, log_counts, t90, rank_mask, anchor_idx, merger_idx,
         H[:, 2] *= 6.0
         S = re_.sim_matrix(H, "euclid")
         ex = {} if k else extras
-        rows = {r["test"]: r for r in re_.d16("hard", S, grbs, rank_mask, t90, log_counts,
+        rows = {r["test"]: r for r in re_.representation_nulls("hard", S, grbs, rank_mask, t90, log_counts,
                                               anchor_idx, log_hard=log_hard, extras=ex,
                                               hardness_null=True)}
         p_prim.append(rows["null_brightness_t90"]["p_value"])
@@ -202,7 +202,7 @@ def test_hardness_null(grbs, log_counts, t90, rank_mask, anchor_idx, merger_idx,
     print(f"   D17(d) fails the D19 leak check for representations ({n_hard}/{n_seed}); "
           "not run in the evaluation (D21)")
     ex2 = {}
-    rows2 = {r["test"]: r for r in re_.d16("hard", S, grbs, rank_mask, t90, log_counts,
+    rows2 = {r["test"]: r for r in re_.representation_nulls("hard", S, grbs, rank_mask, t90, log_counts,
                                              anchor_idx, log_hard=log_hard, extras=ex2)}
     assert "null_brightness_t90_hardness" not in rows2, "D21: hardness null must be off by default"
     bal = pd.DataFrame(extras["balance"])
@@ -215,7 +215,7 @@ def test_hardness_null(grbs, log_counts, t90, rank_mask, anchor_idx, merger_idx,
 def test_bootstrap(grbs, log_counts, t90, rank_mask, anchor_idx, merger_idx):
     idx = {g: i for i, g in enumerate(grbs)}
     A = [idx[g] for g in re_.CONSENSUS]
-    C = [idx[g] for g in re_.COLLAPSAR_D12]
+    C = [idx[g] for g in re_.SUPERNOVA]
     hc = {}
     Hn = np.random.default_rng(5).normal(size=(len(grbs), 16))
     hc["noise"] = re_.loo(re_.sim_matrix(Hn, "cosine"), A, C, rank_mask)

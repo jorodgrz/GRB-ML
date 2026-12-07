@@ -18,11 +18,11 @@ D14 flag, per burst, on the summed 15-350 keV light curve inside the catalog T10
    the gap. Any gap that satisfies this flags the burst; the first such gap is reported.
 
 Outputs (data/processed/, not in git): precursor_flags.csv, one row per unflagged burst (D7).
-The D15 check (`--d15`) reads anchors/precursors_limao2022.csv (src/extract_limao2022.py). The D14
+The D15 check (`--limao-check`) reads anchors/precursors_limao2022.csv (src/extract_limao2022.py). The D14
 enrichment test is in src/rank_evaluate.py.
 
 Usage: .venv/bin/python src/precursor.py           # flags -> data/processed/precursor_flags.csv
-       .venv/bin/python src/precursor.py --d15     # also the D15 check -> results/precursor_d15.csv
+       .venv/bin/python src/precursor.py --limao-check     # also the D15 check -> results/tables/precursor_recall_limao2022.csv
 """
 import sys
 from pathlib import Path
@@ -101,7 +101,7 @@ def precursor_flag(counts, errors):
     return out
 
 
-def d15_check(flags, limao, t100_start, rank_set):
+def limao_recall_check(flags, limao, t100_start, rank_set):
     """D15: recall of the D14 flag on the Li & Mao 2022 bursts in the ranking set. A miss is
     'precursor outside T100' if their first precursor pulse peaks before our T100 window starts
     (peak, not the fitted start t_s, which can precede any visible emission), else 'not flagged'.
@@ -120,8 +120,8 @@ def d15_check(flags, limao, t100_start, rank_set):
     return pd.DataFrame(rows)
 
 
-def d15_report(flags_csv=PROC / "precursor_flags.csv"):
-    """Writes results/precursor_d15.csv and prints recall, the miss split and the flag
+def limao_recall_report(flags_csv=PROC / "precursor_flags.csv"):
+    """Writes results/tables/precursor_recall_limao2022.csv and prints recall, the miss split and the flag
     fraction in the ranking set next to the published rates (Li & Mao 2022: 13.8 % of BAT
     GRBs with redshift; Burlon et al. 2008: 15 of 105). Not tuned on anything (D15)."""
     meta = pd.read_csv(PROC / "bat_t100_meta.csv", dtype={"grb": str})
@@ -130,8 +130,8 @@ def d15_report(flags_csv=PROC / "precursor_flags.csv"):
     rank = set(fl.index[(t90.reindex(fl.index) > 2.0).to_numpy()])
     limao = pd.read_csv(ROOT / "anchors" / "precursors_limao2022.csv", dtype={"grb": str})
     t0 = pd.to_numeric(meta.set_index("grb").t100_start_s)
-    d = d15_check(fl, limao, t0, rank)
-    d.to_csv(ROOT / "results" / "precursor_d15.csv", index=False, float_format="%.4g")
+    d = limao_recall_check(fl, limao, t0, rank)
+    d.to_csv(ROOT / "results" / "tables" / "precursor_recall_limao2022.csv", index=False, float_format="%.4g")
     frac = fl.loc[sorted(rank), "precursor"].mean()
     print(f"D15: {len(d)} Li & Mao bursts in the ranking set; flagged {d.flagged.sum()} "
           f"(recall {d.flagged.mean():.3f}); misses: {d.miss_reason[d.miss_reason != ''].value_counts().to_dict()}")
@@ -159,8 +159,8 @@ def main():
     cols = ["grb"] + [c for c in df.columns if c != "grb"]
     df[cols].to_csv(PROC / "precursor_flags.csv", index=False, float_format="%.6g")
     print(f"wrote {PROC.relative_to(ROOT)}/precursor_flags.csv: {len(df)} bursts")
-    if "--d15" in sys.argv:
-        d15_report()
+    if "--limao-check" in sys.argv:
+        limao_recall_report()
 
 
 if __name__ == "__main__":

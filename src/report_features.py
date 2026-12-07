@@ -1,17 +1,17 @@
 """Descriptive companions to the D18 run (no new test): intervals, balance, figure.
 
-Reads data/processed/features_d18.csv and results/evaluation_d18.csv (written by
-`evaluate_d18.py --run`) and adds what the project rules ask to be reported with every result:
+Reads data/processed/features.csv and results/tables/feature_tests.csv (written by
+`evaluate_features.py --run`) and adds what the project rules ask to be reported with every result:
 - AUC bootstrap intervals over anchors (5 consensus merger anchors and 17 supernova anchors
   resampled with replacement, 10,000 times; percentile intervals), for F1, F1_150 and F2;
 - matching balance of the primary null (pool minus anchor, per anchor, in log10 norm_counts,
   log10 T90 and log10 hardness; D17(c));
 - the share of bursts without a detected tail (F1 = F2 = 0 there) per group;
 - a figure of the feature values and of each null distribution with the observed AUC.
-The null draws are recomputed with the run's seed and checked against evaluation_d18.csv.
+The null draws are recomputed with the run's seed and checked against feature_tests.csv.
 
-Usage: .venv/bin/python src/report_d18.py
-Output: results/report_d18.json, results/d18_result.{pdf,png,json} and _data.csv.
+Usage: .venv/bin/python src/report_features.py
+Output: results/tables/feature_tests_summary.json, results/figures/main_test_result.{pdf,png,json} and _data.csv.
 """
 import json
 
@@ -20,7 +20,7 @@ import pandas as pd
 
 import plotstyle as ps
 import rank_evaluate as re_
-from evaluate_d18 import DIRECTION, FEATURES, RESULTS, auc, null_draws, sample_context
+from evaluate_features import DIRECTION, FEATURES, TABLES, auc, null_draws, sample_context
 
 N_BOOT = 10000
 BOOT_SEED = 7
@@ -31,7 +31,7 @@ def main():
     ctx = sample_context()
     feat = pd.read_csv(FEATURES, dtype={"grb": str}).set_index("grb")
     assert list(feat.index) == list(ctx["grbs"])
-    ev = pd.read_csv(RESULTS / "evaluation_d18.csv")
+    ev = pd.read_csv(TABLES / "feature_tests.csv")
     A, C = np.asarray(ctx["A"]), np.asarray(ctx["C"])
     pools = re_.matched_pools(list(A), ctx["eligible"], ctx["log_counts"], ctx["t90"],
                               ctx["rank_mask"], k=re_.K_NULL)["brightness_t90"]
@@ -71,7 +71,7 @@ def main():
             r[f"median_abs_d_{var}"] = round(float(np.median(np.abs(x[pool] - x[a]))), 3)
         bal.append(r)
     out["balance_primary_null"] = bal
-    (RESULTS / "report_d18.json").write_text(json.dumps(out, indent=2))
+    (TABLES / "feature_tests_summary.json").write_text(json.dumps(out, indent=2))
     print(json.dumps({k: v for k, v in out.items() if k != "balance_primary_null"}, indent=1))
     print(pd.DataFrame(bal).to_string(index=False))
 
@@ -122,8 +122,8 @@ def main():
         f"tail fraction F2 (secondary, two-sided p = {f2['p_value']:.3f}, Holm-corrected over three "
         f"secondary features p = {f2['p_holm_secondary']:.3f}). Five merger anchors."
     )
-    ps.save_figure(fig, "d18_result", caption,
-                   inputs=[FEATURES, RESULTS / "evaluation_d18.csv", re_.ANCHORS_CSV],
+    ps.save_figure(fig, "main_test_result", caption,
+                   inputs=[FEATURES, TABLES / "feature_tests.csv", re_.ANCHORS_CSV],
                    script=__file__,
                    parameters={"report": out},
                    data={f"null_auc_{n}": nulls[n] for n in SHOW},

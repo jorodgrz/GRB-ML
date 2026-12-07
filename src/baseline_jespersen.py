@@ -28,7 +28,7 @@ Evaluation, fixed before the run:
    rules, ranking will never use 2D map distances.
    Also report, for each anchor, its Jespersen label and its neighbor-majority label.
 
-Outputs: results/baseline_jespersen_tsne.{pdf,png,json} and _data.csv (embeddings for all
+Outputs: results/figures/tsne_fourier_features.{pdf,png,json} and _data.csv (embeddings for all
 seeds, labels, T90), plus a printed summary.
 Usage: .venv/bin/python src/baseline_jespersen.py [--seeds 0 1 2 3 4]
 """
@@ -171,7 +171,7 @@ def main():
                                                        labels == "Discarded"], [1, 0, 2], -1)}
     for s, Zs in embeds.items():
         data[f"x_seed{s}"], data[f"y_seed{s}"] = Zs[:, 0], Zs[:, 1]
-    save_figure(fig, "baseline_jespersen_tsne", caption,
+    save_figure(fig, "tsne_fourier_features", caption,
                 inputs=[PROC / "bat_t100.npz", PROC / "bat_t100_meta.csv", JESPERSEN, ANCHORS],
                 script=__file__,
                 parameters={"tsne": TSNE_KW, "seeds": args.seeds, "k_neighbors": K,

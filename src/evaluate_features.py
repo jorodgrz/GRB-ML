@@ -3,7 +3,7 @@
 Statistic (D18): AUC = fraction of (consensus merger anchor, supernova anchor) pairs in which
 the merger anchor has the larger feature value (Mann-Whitney AUC, ties counted as losses);
 for F3 the smaller value (shorter lag) counts as the merger direction. Five consensus anchors
-(re_.CONSENSUS) against the 17 supernova anchors (re_.COLLAPSAR_D12).
+(re_.CONSENSUS) against the 17 supernova anchors (re_.SUPERNOVA).
 
 Nulls (D19): each merger anchor is replaced by one of its K_NULL = 20 nearest eligible
 (ranking set, not an anchor) bursts in standardized (log10 norm_counts, log10 T90): primary
@@ -18,9 +18,9 @@ D20: the F1 AUC and primary-null p also with the six disputed bursts added as po
 (sensitivity analysis only).
 
 Usage:
-  .venv/bin/python src/evaluate_d18.py --sensitivity   synthetic power curve, no real features
-  .venv/bin/python src/evaluate_d18.py --d23           D23(a): F2 on the six disputed bursts
-  .venv/bin/python src/evaluate_d18.py --run           the D18 evaluation (only after D18-D20
+  .venv/bin/python src/evaluate_features.py --sensitivity   synthetic power curve, no real features
+  .venv/bin/python src/evaluate_features.py --disputed           D23(a): F2 on the six disputed bursts
+  .venv/bin/python src/evaluate_features.py --run           the D18 evaluation (only after D18-D20
                                                        are committed, so the commit time
                                                        records that the test was fixed
                                                        in advance)
@@ -36,8 +36,9 @@ import rank_evaluate as re_
 from baseline_jespersen import load_sample
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / "results"
-FEATURES = ROOT / "data" / "processed" / "features_d18.csv"
+TABLES = ROOT / "results" / "tables"
+TABLES.mkdir(parents=True, exist_ok=True)
+FEATURES = ROOT / "data" / "processed" / "features.csv"
 DIRECTION = {"F1": "greater", "F1_150": "greater", "F2": "two-sided", "F3_lag_s": "less"}  # F1_150: D22
 SENS_DELTAS = np.round(np.arange(0.0, 3.01, 0.25), 2)   # D18 sensitivity, in units of the noise sd
 SENS_REP = 200
@@ -69,7 +70,7 @@ def sample_context():
     anchor_idx = np.flatnonzero(np.isin(grbs, an.grb.to_numpy()))
     idx = {g: i for i, g in enumerate(grbs)}
     A = [idx[g] for g in re_.CONSENSUS]
-    C = [idx[g] for g in re_.COLLAPSAR_D12]
+    C = [idx[g] for g in re_.SUPERNOVA]
     D = [idx[g] for g in re_.DISPUTED if g in idx and rank_mask[idx[g]]]
     eligible = np.flatnonzero(rank_mask & ~np.isin(np.arange(len(grbs)), anchor_idx))
     return dict(meta=meta, grbs=grbs, t90=t90, rank_mask=rank_mask, log_counts=log_counts,
@@ -140,7 +141,7 @@ def sensitivity(ctx):
         print(f"delta {delta:.2f}: mean AUC {d.auc.mean():.3f}, power {(d.p_value < re_.ALPHA).mean():.3f}"
               f" ({time.time() - t0:.0f} s)", flush=True)
     reps = pd.DataFrame(rows)
-    reps.to_csv(RESULTS / "sensitivity_d18_replicates.csv", index=False, float_format="%.5f")
+    reps.to_csv(TABLES / "power_main_test_replicates.csv", index=False, float_format="%.5f")
     g = reps.groupby("delta")
     summ = pd.DataFrame({"delta": SENS_DELTAS, "mean_auc": g.auc.mean().to_numpy(),
                          "auc_p16": g.auc.quantile(0.16).to_numpy(),
@@ -175,7 +176,7 @@ def sensitivity(ctx):
         f"percentiles) against the fraction with p < {re_.ALPHA:g} (vertical bars: binomial standard "
         "error). Dashed blue line: power 0.8; dotted gray line: 0.05. No real feature value is used."
     )
-    ps.save_figure(fig, "sensitivity_d18", caption,
+    ps.save_figure(fig, "power_main_test", caption,
                    inputs=[ROOT / "data" / "processed" / "bat_t100_meta.csv", re_.ANCHORS_CSV],
                    script=__file__,
                    parameters={"deltas": SENS_DELTAS.tolist(), "n_rep": SENS_REP,
@@ -208,14 +209,14 @@ def run(ctx):
     t.loc[sec, "p_holm_secondary"] = holm(t.loc[sec, "p_value"])
     prim = t[(t.feature == "F1") & (t.positives == "consensus") & (t.null == "brightness_t90")].iloc[0]
     t["primary"] = ((t.feature == "F1") & (t.positives == "consensus") & (t.null == "brightness_t90"))
-    t.to_csv(RESULTS / "evaluation_d18.csv", index=False, float_format="%.4f")
+    t.to_csv(TABLES / "feature_tests.csv", index=False, float_format="%.4f")
     print(t.round(4).to_string(index=False))
     print(f"\nD18 primary: AUC {prim.auc:.3f}, p {prim.p_value:.4f} "
           f"({'detected' if prim.p_value < re_.ALPHA else 'not detected'} at alpha {re_.ALPHA}; "
-          "5 merger anchors; see results/sensitivity_d18.json for the detectable AUC)")
+          "5 merger anchors; see results/figures/power_main_test.json for the detectable AUC)")
 
 
-def run_d23(ctx):
+def run_disputed_check(ctx):
     """D23(a), fixed 2026-12-07 after the D18 run and before any F2 value of a disputed burst was
     looked at: F2 (tail fraction) of the disputed bursts in the ranking set against the 17
     supernova anchors; AUC one-sided (larger in the disputed bursts, the direction seen for the
@@ -238,7 +239,7 @@ def run_d23(ctx):
            "median_F2_supernova": round(float(np.median(f[list(ctx["C"])])), 4),
            "median_F2_consensus": round(float(np.median(f[list(ctx["A"])])), 4),
            "no_tail_disputed": int(feat["no_tail"].to_numpy()[D].sum())}
-    (RESULTS / "evaluation_d23.json").write_text(json.dumps(out, indent=2))
+    (TABLES / "disputed_check.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))
 
 
@@ -247,13 +248,13 @@ def main():
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--sensitivity", action="store_true")
     g.add_argument("--run", action="store_true")
-    g.add_argument("--d23", action="store_true")
+    g.add_argument("--disputed", action="store_true")
     args = ap.parse_args()
     ctx = sample_context()
     if args.sensitivity:
         sensitivity(ctx)
-    elif args.d23:
-        run_d23(ctx)
+    elif args.disputed:
+        run_disputed_check(ctx)
     else:
         run(ctx)
 

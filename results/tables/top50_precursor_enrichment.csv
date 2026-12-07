@@ -1,4 +1,4 @@
-representation,top50_precursor,top50_fraction,ranking_set_fraction,p_hypergeom_one_sided,matched_null_mean,matched_null_p95,p_brightness_matched,d17f_nn_null_mean,d17f_p_brightness_nn
+representation,top50_precursor,top50_fraction,ranking_set_fraction,p_hypergeom_one_sided,matched_null_mean,matched_null_p95,p_brightness_matched,nn_null_mean,p_brightness_nn
 encoder_seed0,17,0.3400,0.3874,0.8010,0.4309,0.5400,0.9451,0.4429,0.9610
 encoder_seed1,15,0.3000,0.3874,0.9271,0.4315,0.5400,0.9890,0.4430,0.9860
 encoder_seed2,17,0.3400,0.3874,0.8010,0.4245,0.5200,0.9241,0.4224,0.9111

@@ -1,12 +1,12 @@
 {
-  "figure": "latent_tsne",
+  "figure": "tsne_encoder",
   "caption": "t-SNE maps (t-SNE seed 0) of the 64-dimensional contrastive encoder representation of the 1497 Swift/BAT training bursts, one row per independently trained encoder. Representations are l2-normalized before t-SNE (perplexity 30, same settings as the Jespersen et al. 2020 baseline). Axes have no physical meaning; ranking uses the 64-d representation, not these maps. Left: color is BAT GRB Catalog T90. Right: Jespersen et al. (2020) Table 1 classification (J20; type S: triangles, type L: circles). Large markers: anchors (anchors/anchors.csv; roles from decision D12). The encoder was trained without labels on all bursts, anchors included (D8); anchor labels were not used in training. Anchor numbers: 1 = 050724, 2 = 060614, 3 = 191019A, 4 = 211211A, 5 = 211227A, 6 = 050219A, 7 = 051109B, 8 = 060428B, 9 = 061021, 10 = 111005A, 11 = 200716C, 12 = 130603B, 13 = 160821B, 14 = 070809, 15 = 200522A, 16 = 050525A, 17 = 081007, 18 = 091127, 19 = 100316D, 20 = 101219B, 21 = 120422A, 22 = 120714B, 23 = 130215A, 24 = 130427A, 25 = 130831A, 26 = 150818A, 27 = 161219B, 28 = 171205A, 29 = 180728A, 30 = 190829A, 31 = 201015A, 32 = 240825A. Neighbor agreement with J20 labels (k = 15) for t-SNE seeds 0/1/2: encoder seed 0: 64-d S 0.78, L 1.00, maps S 0.77/0.77/0.77, L 1.00/1.00/1.00; encoder seed 1: 64-d S 0.77, L 1.00, maps S 0.76/0.77/0.77, L 1.00/1.00/1.00; encoder seed 2: 64-d S 0.78, L 1.00, maps S 0.77/0.77/0.77, L 1.00/1.00/1.00. Encoder seed 2 was resumed from a checkpoint after epoch 9 (record N4).",
-  "created_utc": "2026-12-07T10:10:44+00:00",
+  "created_utc": "2026-12-07T11:43:29+00:00",
   "script": "src/fig_latent_tsne.py",
   "code_sha256": {
-    "src/baseline_jespersen.py": "73536da4ffe455cee9e50ce2972b660f2d20790241219365171973a5dcfeab2b",
-    "src/fig_latent_tsne.py": "a21cb3d70c9e1f2da71386c8b0c1b783b88b7efeb83ac500d4d305d3b367f312",
-    "src/plotstyle.py": "7868ce4a36f747d3e2c9a9b641c4cccbb58958885bef03da5d2bf75df503e8fb"
+    "src/baseline_jespersen.py": "e578ecdfe8ae6f5c1c0f4195d6a4b86f0a18c7ad1de0937c26da80502e16ea3c",
+    "src/fig_latent_tsne.py": "3abd5408ed1889f84e80d78d509e98873d1959fd291d5840409de9a318c5bcbf",
+    "src/plotstyle.py": "79ac49735399158d7a4f1779bbea99780a581d63dd4501b49eb7cdc08fee6e71"
   },
   "inputs": [
     {
@@ -122,9 +122,9 @@
     "sklearn": "1.9.1"
   },
   "outputs": {
-    "pdf": "results/latent_tsne.pdf",
-    "png": "results/latent_tsne.png",
-    "json": "results/latent_tsne.json",
-    "csv": "results/latent_tsne_data.csv"
+    "pdf": "results/figures/tsne_encoder.pdf",
+    "png": "results/figures/tsne_encoder.png",
+    "json": "results/figures/tsne_encoder.json",
+    "csv": "results/tables/tsne_encoder_data.csv"
   }
 }

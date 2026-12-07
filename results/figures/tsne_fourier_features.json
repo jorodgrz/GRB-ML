@@ -1,11 +1,11 @@
 {
-  "figure": "baseline_jespersen_tsne",
+  "figure": "tsne_fourier_features",
   "caption": "t-SNE map (seed 0) of the 1497 Swift/BAT bursts after quality cuts, reproducing the method of Jespersen et al. (2020): catalog T100 windows, four bands, normalized by total counts, zero-padded, concatenated, and Fourier amplitudes (30094 features). Perplexity 30. Axes have no physical meaning. (a) Color: BAT GRB Catalog T90. (b) Jespersen et al. (2020) Table 1 classification (J20; type S: triangles, type L: circles). Neighbor agreement with J20 labels (k = 15): seed 0: S 0.82, L 1.00; seed 1: S 0.84, L 1.00; seed 2: S 0.82, L 1.00; seed 3: S 0.82, L 1.00; seed 4: S 0.82, L 1.00. In the full Fourier feature space: S 0.84, L 1.00.",
-  "created_utc": "2026-12-07T10:04:58+00:00",
+  "created_utc": "2026-12-07T11:41:03+00:00",
   "script": "src/baseline_jespersen.py",
   "code_sha256": {
-    "src/baseline_jespersen.py": "73536da4ffe455cee9e50ce2972b660f2d20790241219365171973a5dcfeab2b",
-    "src/plotstyle.py": "7868ce4a36f747d3e2c9a9b641c4cccbb58958885bef03da5d2bf75df503e8fb"
+    "src/baseline_jespersen.py": "e578ecdfe8ae6f5c1c0f4195d6a4b86f0a18c7ad1de0937c26da80502e16ea3c",
+    "src/plotstyle.py": "79ac49735399158d7a4f1779bbea99780a581d63dd4501b49eb7cdc08fee6e71"
   },
   "inputs": [
     {
@@ -281,9 +281,9 @@
     "sklearn": "1.9.1"
   },
   "outputs": {
-    "pdf": "results/baseline_jespersen_tsne.pdf",
-    "png": "results/baseline_jespersen_tsne.png",
-    "json": "results/baseline_jespersen_tsne.json",
-    "csv": "results/baseline_jespersen_tsne_data.csv"
+    "pdf": "results/figures/tsne_fourier_features.pdf",
+    "png": "results/figures/tsne_fourier_features.png",
+    "json": "results/figures/tsne_fourier_features.json",
+    "csv": "results/tables/tsne_fourier_features_data.csv"
   }
 }

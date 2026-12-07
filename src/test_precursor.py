@@ -15,13 +15,13 @@ and are not changed here.
      brightness dependence inside the top decile it is somewhat anti-conservative. D14 is not
      changed; this is reported and proposed for a new decision (finer matching, as in D16).
 
-Usage: .venv/bin/python src/test_d14_precursor.py   (about 1 min; exits non-zero on failure)
+Usage: .venv/bin/python src/test_precursor.py   (about 1 min; exits non-zero on failure)
 """
 import numpy as np
 import pandas as pd
 
 import rank_evaluate as re_
-from precursor import d15_check, precursor_flag
+from precursor import limao_recall_check, precursor_flag
 
 DT = 0.064
 SIG = 1.0  # 1-sigma noise per band per 64 ms bin (counts)
@@ -71,11 +71,11 @@ def test_flags():
     print(f"5. sub-threshold first pulse: flagged = {r['precursor']}")
 
 
-def test_d15():
+def test_limao_recall():
     flags = pd.DataFrame({"precursor": [True, False, False]}, index=["A", "B", "C"])
     limao = pd.DataFrame({"grb": ["A", "B", "C"], "precursor_first_peak_s": [-1.0, -5.0, 3.0]})
     t0 = pd.Series({"A": -2.0, "B": -1.0, "C": -1.0})
-    d = d15_check(flags, limao, t0, {"A", "B", "C"}).set_index("grb")
+    d = limao_recall_check(flags, limao, t0, {"A", "B", "C"}).set_index("grb")
     assert d.loc["A", "miss_reason"] == ""
     assert d.loc["B", "miss_reason"] == "precursor outside T100"
     assert d.loc["C", "miss_reason"] == "not flagged"
@@ -93,7 +93,7 @@ def test_enrichment_brightness_confound():
     prec = rng.random(n) < 0.05 + 0.35 / (1 + np.exp(-2.5 * (z - 1.0)))
     log_counts[:3] = np.quantile(log_counts, 0.97)  # query anchors are bright
     H = log_counts[:, None].copy()                  # ranks by brightness only
-    r = re_.d14("syn", H, re_.euclid_scores, grbs, rank_mask, log_counts, prec)
+    r = re_.precursor_enrichment("syn", H, re_.euclid_scores, grbs, rank_mask, log_counts, prec)
     print(f"7. brightness-only ranking: top-50 fraction {r['top50_fraction']:.2f} vs "
           f"{r['ranking_set_fraction']:.2f}; p hypergeometric {r['p_hypergeom_one_sided']:.2g}; "
           f"p brightness-matched {r['p_brightness_matched']:.3f}")
@@ -106,8 +106,8 @@ def test_enrichment_brightness_confound():
         lc = g.normal(0.8, 0.6, n); zz = (lc - lc.mean()) / lc.std()
         pr = g.random(n) < 0.05 + 0.35 / (1 + np.exp(-2.5 * (zz - 1.0)))
         lc[:3] = np.quantile(lc, 0.97)
-        rr = re_.d14("syn", lc[:, None].copy(), re_.euclid_scores, grbs, rank_mask, lc, pr)
-        p_dec.append(rr["p_brightness_matched"]); p_nn.append(rr["d17f_p_brightness_nn"])
+        rr = re_.precursor_enrichment("syn", lc[:, None].copy(), re_.euclid_scores, grbs, rank_mask, lc, pr)
+        p_dec.append(rr["p_brightness_matched"]); p_nn.append(rr["p_brightness_nn"])
     n_dec, n_nn = int((np.array(p_dec) < 0.05).sum()), int((np.array(p_nn) < 0.05).sum())
     print(f"   20 seeds, brightness-only ranking: p < 0.05 in {n_dec} (D14 decile null), "
           f"{n_nn} (D17(f) nearest-20 null (D19))")
@@ -116,6 +116,6 @@ def test_enrichment_brightness_confound():
 
 if __name__ == "__main__":
     test_flags()
-    test_d15()
+    test_limao_recall()
     test_enrichment_brightness_confound()
     print("all D14/D15 tests passed")

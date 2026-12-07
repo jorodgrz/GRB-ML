@@ -1,22 +1,22 @@
 {
-  "figure": "d18_result",
+  "figure": "main_test_result",
   "caption": "Result of the pre-registered primary test (D18) and its secondary tail fraction. (a) Spike-to-tail hardness contrast F1 (log10 of 50-350 keV over 15-50 keV counts, spike minus tail) of the 5 consensus merger anchors and 17 supernova anchors; points spread horizontally at random for visibility; bursts without a detected tail have F1 = 0 (0 merger, 2 supernova anchors). (b) AUC of merger against supernova anchors (observed 0.494, line) and its null distribution: each merger anchor replaced by one of its 20 nearest bursts in brightness and T90 (D19), 1000 draws (histogram); one-sided p = 0.817, not detected at 0.05. Shading: 16th-84th percentile of the AUC over 10000 bootstrap resamples of the anchors. (c, d) Same for the tail fraction F2 (secondary, two-sided p = 0.004, Holm-corrected over three secondary features p = 0.012). Five merger anchors.",
-  "created_utc": "2026-12-07T08:49:51+00:00",
-  "script": "src/report_d18.py",
+  "created_utc": "2026-12-07T11:37:04+00:00",
+  "script": "src/report_features.py",
   "code_sha256": {
-    "src/baseline_jespersen.py": "73536da4ffe455cee9e50ce2972b660f2d20790241219365171973a5dcfeab2b",
-    "src/evaluate_d18.py": "358e82b7ce634549fec7cadced09d069ce067f87b373791a48410ed8cff76b4c",
-    "src/plotstyle.py": "7868ce4a36f747d3e2c9a9b641c4cccbb58958885bef03da5d2bf75df503e8fb",
-    "src/rank_evaluate.py": "3b342bc2260526f100862012395d272144b85fe96d3fdbc247043dd421f92318",
-    "src/report_d18.py": "9bde9f8a7d87f496207662839202223d7969a10b422ae9f5d4210dd560b05bb9"
+    "src/baseline_jespersen.py": "e578ecdfe8ae6f5c1c0f4195d6a4b86f0a18c7ad1de0937c26da80502e16ea3c",
+    "src/evaluate_features.py": "07e66135f7ea91df014d09ecd4673ae9159dafb29e19ce201b6e2aed5cd10b67",
+    "src/plotstyle.py": "79ac49735399158d7a4f1779bbea99780a581d63dd4501b49eb7cdc08fee6e71",
+    "src/rank_evaluate.py": "3157257f783ca42ff56e62940bdd81819909205baf9ffd306787015728209c16",
+    "src/report_features.py": "02d6c1d8d6a4067758c7f69935ebca55d01b8972214266708d85320018f4284a"
   },
   "inputs": [
     {
-      "path": "data/processed/features_d18.csv",
-      "sha256": "b81e392fa4e52801f96e2b55211784aba1e3b54b34c40a2e1f02989d788c19ad"
+      "path": "data/processed/features.csv",
+      "sha256": "a0d4c0f1e75eb912f6c8373fbdd167e4e37cf11e971cebe9d12a17668556b096"
     },
     {
-      "path": "results/evaluation_d18.csv",
+      "path": "results/tables/feature_tests.csv",
       "sha256": "6dabcb0ee90bc51a02e498d653cf0fe913ef9104b37a364e012a2b635cd997f5"
     },
     {
@@ -150,9 +150,9 @@
     "sklearn": "1.9.1"
   },
   "outputs": {
-    "pdf": "results/d18_result.pdf",
-    "png": "results/d18_result.png",
-    "json": "results/d18_result.json",
-    "csv": "results/d18_result_data.csv"
+    "pdf": "results/figures/main_test_result.pdf",
+    "png": "results/figures/main_test_result.png",
+    "json": "results/figures/main_test_result.json",
+    "csv": "results/tables/main_test_result_data.csv"
   }
 }

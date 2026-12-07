@@ -14,13 +14,13 @@ t90_hardness and t90_hardness_counts, which have only two and three dimensions).
 D16 (2026-12-06, fixed before any ranking result): brightness-matched random-anchor nulls for
 the D12(a) statistic, anchor brightness percentiles, and the reading rule.
 
-Outputs: results/ranking_eval.{pdf,png,json} + _data.csv (figure: held-out merger and collapsar
-percentiles per representation), results/ranking_eval_table.csv (all numbers),
-results/ranking_top20_<rep>.csv (full-query top 20 for each representation).
-D16: results/ranking_eval_d16.csv (nulls per representation), results/ranking_eval_d16_verdict.csv
-(reading rule), results/ranking_eval_d16_anchor_brightness.csv.
+Outputs: results/figures/merger_rank_by_representation.{pdf,png,json} + _data.csv (figure: held-out merger and collapsar
+percentiles per representation), results/tables/loo_three_mergers.csv (all numbers),
+results/tables/top20_<rep>.csv (full-query top 20 for each representation).
+D16: results/tables/representation_nulls.csv (nulls per representation), results/tables/representation_verdicts.csv
+(reading rule), results/tables/anchor_brightness.csv.
 D14 (needs data/processed/precursor_flags.csv from src/precursor.py; skipped if absent):
-results/ranking_eval_d14.csv (precursor enrichment in each top 50), results/precursor_anchor_flags.csv.
+results/tables/top50_precursor_enrichment.csv (precursor enrichment in each top 50), results/tables/precursor_anchor_flags.csv.
 Usage: .venv/bin/python src/rank_evaluate.py [--seeds 0 1 2]
 """
 import argparse
@@ -37,7 +37,8 @@ from plotstyle import (DOUBLE_COLUMN_IN, OKABE_ITO, ROLE_STYLE, apply_style, plt
 
 ROOT = Path(__file__).resolve().parents[1]
 ENC = ROOT / "data" / "processed" / "encoder"
-RESULTS = ROOT / "results"
+TABLES = ROOT / "results" / "tables"
+TABLES.mkdir(parents=True, exist_ok=True)
 MERGER_LONG = ["060614", "211211A", "211227A"]
 COLLAPSAR = ["100316D", "130427A", "161219B", "171205A", "190829A"]
 # D12 (2026-11-01, revised the same day before any D12 result was seen). Consensus of
@@ -46,7 +47,7 @@ COLLAPSAR = ["100316D", "130427A", "161219B", "171205A", "190829A"]
 CONSENSUS = ["050724", "060614", "191019A", "211211A", "211227A"]
 DISPUTED = ["050219A", "061021", "060428B", "200716C", "051109B", "111005A"]  # not summarized
 # D12 collapsars: spectroscopic supernova, no published dispute, unflagged BAT data (060218: D6).
-COLLAPSAR_D12 = COLLAPSAR + ["120422A", "150818A", "180728A", "120714B", "130831A", "091127",
+SUPERNOVA = COLLAPSAR + ["120422A", "150818A", "180728A", "120714B", "130831A", "091127",
                              "201015A", "050525A", "081007", "101219B", "130215A", "240825A"]
 # D13 (2026-11-01, fixed before any D12 or D13 result was seen).
 K_MATCH = 50      # duration-matched comparison set: the 50 nearest bursts in log10 T90
@@ -102,7 +103,7 @@ def evaluate(name, H, grbs, rank_mask, score_fn):
     return rows
 
 
-def evaluate_d12(name, H, grbs, rank_mask, score_fn):
+def evaluate_consensus_loo(name, H, grbs, rank_mask, score_fn):
     """D12: (a) leave-one-out over CONSENSUS (query = the other four);
     (b) query = all CONSENSUS bursts, percentile of each DISPUTED burst.
     Collapsar percentiles under the same queries. Same percentile definition as D11."""
@@ -115,20 +116,20 @@ def evaluate_d12(name, H, grbs, rank_mask, score_fn):
         s = score_fn(H, q)
         row = {"representation": name, "test": test, "target": target,
                "target_pct": percentile_rank(s, rank_mask, q, idx[target])}
-        for c in COLLAPSAR_D12:
+        for c in SUPERNOVA:
             row[f"pct_{c}"] = percentile_rank(s, rank_mask, q, idx[c])
         rows.append(row)
     return rows
 
 
-def summarize_d12(rows):
+def summarize_consensus_loo(rows):
     """Summary metrics for the consensus leave-one-out test only (disputed bursts are listed
     per burst in the table and not summarized, by decision D12)."""
     df = pd.DataFrame(rows)
     df = df[df.test == "consensus_loo"]
     out = []
     for rep, g in df.groupby("representation", sort=False):
-        coll = g[[f"pct_{c}" for c in COLLAPSAR_D12]].to_numpy()
+        coll = g[[f"pct_{c}" for c in SUPERNOVA]].to_numpy()
         out.append({"representation": rep, "mean_held_out_consensus_pct": g.target_pct.mean(),
                     "mean_collapsar_pct": coll.mean(),
                     "frac_pairs_consensus_ranks_higher": (g.target_pct.to_numpy()[:, None] < coll).mean()})
@@ -160,7 +161,7 @@ def diagnostics(name, H, grbs, rank_mask, meta, score_fn, labels):
     top = pd.DataFrame({"rank": np.arange(1, 21), "grb": grbs[order[:20]], "score": s[order[:20]],
                         "t90_s": t90[order[:20]], "total_counts": 10 ** bright[order[:20]],
                         "j20_label": labels[order[:20]]})
-    top.to_csv(RESULTS / f"ranking_top20_{name}.csv", index=False, float_format="%.4g")
+    top.to_csv(TABLES / f"top20_{name}.csv", index=False, float_format="%.4g")
     return {"representation": name, "spearman_score_vs_log_counts": rho_b,
             "spearman_score_vs_log_t90": rho_t,
             "frac_top50_t90_below_4s": float(np.mean(t90[top50] < 4.0))}
@@ -223,10 +224,10 @@ def pair_stat(held, cp):
     return float((held[:, None] < cp).mean())
 
 
-def d13(name, S, grbs, rank_mask, t90, anchor_idx):
+def t90_matched_test(name, S, grbs, rank_mask, t90, anchor_idx):
     idx = {g: i for i, g in enumerate(grbs)}
     A = [idx[g] for g in CONSENSUS]
-    C = [idx[g] for g in COLLAPSAR_D12]
+    C = [idx[g] for g in SUPERNOVA]
     rows = []
     for label, kw in [("mean_score_standard_pct", {}),
                       ("mean_score_duration_matched_pct", {"t90": t90, "matched": True}),
@@ -277,13 +278,13 @@ def candidate_flags(name, S, grbs, rank_mask, t90, labels):
     df["gc2023_ee"] = df.grb.map(ee_tab).fillna("")
     df["kilonova_claim"] = df.grb.isin(KN_CLAIMS)
     df["previously_flagged"] = (df.anchor_role != "") | (df.gc2023_ee != "") | df.kilonova_claim
-    df.to_csv(RESULTS / f"ranking_top50_d13_{name}.csv", index=False, float_format="%.4g")
+    df.to_csv(TABLES / f"top50_{name}.csv", index=False, float_format="%.4g")
     return {"representation": name, "top50_previously_flagged": int(df.previously_flagged.sum()),
             "top50_new": int((~df.previously_flagged).sum())}
 
 
 # ---------------------------------------------------------------- D14 ------------------------
-def top50_d11(H, grbs, rank_mask, score_fn):
+def top50_three_mergers(H, grbs, rank_mask, score_fn):
     """The top 50 of the D11 diagnostics (query = MERGER_LONG; query bursts not ranked)."""
     idx = {g: i for i, g in enumerate(grbs)}
     q = [idx[g] for g in MERGER_LONG]
@@ -292,11 +293,11 @@ def top50_d11(H, grbs, rank_mask, score_fn):
     return np.flatnonzero(pool)[np.argsort(-s[pool], kind="stable")][:50], pool
 
 
-def d14(name, H, score_fn, grbs, rank_mask, log_counts, prec):
+def precursor_enrichment(name, H, score_fn, grbs, rank_mask, log_counts, prec):
     """D14: precursor fraction in the top 50 against the ranking set (one-sided hypergeometric)
     and against N_NULL random 50-burst sets matched in brightness decile (each top-50 burst
     replaced by a random ranking-set burst of its decile, without replacement)."""
-    top, pool = top50_d11(H, grbs, rank_mask, score_fn)
+    top, pool = top50_three_mergers(H, grbs, rank_mask, score_fn)
     k, n = int(prec[top].sum()), len(top)
     M, K = int(pool.sum()), int(prec[pool].sum())
     dec = brightness_deciles(log_counts, rank_mask)
@@ -329,8 +330,8 @@ def d14(name, H, score_fn, grbs, rank_mask, log_counts, prec):
             "p_hypergeom_one_sided": float(hypergeom.sf(k - 1, M, K, n)),
             "matched_null_mean": null.mean(), "matched_null_p95": np.percentile(null, 95),
             "p_brightness_matched": (1 + np.sum(null >= k / n)) / (N_NULL + 1),
-            "d17f_nn_null_mean": null_nn.mean(),
-            "d17f_p_brightness_nn": (1 + np.sum(null_nn >= k / n)) / (N_NULL + 1)}
+            "nn_null_mean": null_nn.mean(),
+            "p_brightness_nn": (1 + np.sum(null_nn >= k / n)) / (N_NULL + 1)}
 
 
 # ---------------------------------------------------------------- D16 ------------------------
@@ -398,7 +399,7 @@ def anchor_bootstrap(hc, reps_a, reps_b, n_boot=N_BOOT, seed=BOOT_SEED):
     return out
 
 
-def d16(name, S, grbs, rank_mask, t90, log_counts, anchor_idx, nulls_out=None, log_hard=None,
+def representation_nulls(name, S, grbs, rank_mask, t90, log_counts, anchor_idx, nulls_out=None, log_hard=None,
         extras=None, hardness_null=False):
     """D16(a): random-anchor nulls matched in brightness, and in brightness and T90, for the
     D12(a) statistic (mean score, standard percentile; same as D13 rows[0]). log_hard is used
@@ -409,7 +410,7 @@ def d16(name, S, grbs, rank_mask, t90, log_counts, anchor_idx, nulls_out=None, l
     the D17(c) rows."""
     idx = {g: i for i, g in enumerate(grbs)}
     A = [idx[g] for g in CONSENSUS]
-    C = [idx[g] for g in COLLAPSAR_D12]
+    C = [idx[g] for g in SUPERNOVA]
     h, c = loo(S, A, C, rank_mask)
     t_obs = pair_stat(h, c)
     eligible = np.flatnonzero(rank_mask & ~np.isin(np.arange(len(grbs)), anchor_idx))
@@ -442,9 +443,9 @@ def d16(name, S, grbs, rank_mask, t90, log_counts, anchor_idx, nulls_out=None, l
     return rows
 
 
-def d16_verdict(t16):
+def representation_verdict(nulls_table):
     """D16(d) reading rule, applied mechanically to the D16 table."""
-    prim = t16[t16.test == "null_brightness_t90"].set_index("representation")
+    prim = nulls_table[nulls_table.test == "null_brightness_t90"].set_index("representation")
     out = []
     for rep, r in prim.iterrows():
         out.append({"representation": rep, "statistic": r.frac_pairs_consensus_ranks_higher,
@@ -466,12 +467,12 @@ def d16_verdict(t16):
     return v
 
 
-def fig_d16(t16, nulls):
+def fig_representation_nulls(nulls_table, nulls):
     """Figure of the D16 primary test: per representation, the brightness-and-T90-matched null
     of the D12(a) statistic (median, 5-95 % and 0.5-99.5 % ranges) and the observed value.
     The brightness-decile null (secondary) is drawn beside it in gray. Returns fig, plotted data."""
     apply_style()
-    reps = list(dict.fromkeys(t16.representation))
+    reps = list(dict.fromkeys(nulls_table.representation))
     fig, ax = plt.subplots(figsize=(DOUBLE_COLUMN_IN, 2.9))
     data = {"rep_index": [], "null_kind": [], "q005": [], "q05": [], "q50": [], "q95": [],
             "q995": [], "observed": [], "p_value": []}
@@ -484,14 +485,14 @@ def fig_d16(t16, nulls):
             ax.plot([k + dx] * 2, q[[0, 4]], color=col, lw=0.6, solid_capstyle="butt")
             ax.plot([k + dx] * 2, q[[1, 3]], color=col, lw=2.4, solid_capstyle="butt")
             ax.plot(k + dx, q[2], marker="_", ms=7, mew=1.0, color="white" if col == "k" else "k")
-            r = t16[(t16.representation == rep) & (t16.test == f"null_{kind}")].iloc[0]
+            r = nulls_table[(nulls_table.representation == rep) & (nulls_table.test == f"null_{kind}")].iloc[0]
             for key, v in zip(("q005", "q05", "q50", "q95", "q995"), q):
                 data[key].append(v)
             data["rep_index"].append(k)
             data["null_kind"].append(["brightness_t90", "brightness_decile",
                                       "brightness_t90_hardness"].index(kind))
             data["observed"].append(r.frac_pairs_consensus_ranks_higher); data["p_value"].append(r.p_value)
-        r = t16[(t16.representation == rep) & (t16.test == "null_brightness_t90")].iloc[0]
+        r = nulls_table[(nulls_table.representation == rep) & (nulls_table.test == "null_brightness_t90")].iloc[0]
         c, mk, _ = ROLE_STYLE["merger_long"]
         ax.plot(k, r.frac_pairs_consensus_ranks_higher, marker=mk, ms=8, mfc=c, mec="k", mew=0.5,
                 ls="none", zorder=5)
@@ -542,7 +543,7 @@ def main():
     t90 = pd.to_numeric(meta.t90_batcat_s, errors="coerce").to_numpy()
     rank_mask = t90 > 2.0
     labels = jespersen_labels(meta.grb, meta.grb_batcat)
-    for g in MERGER_LONG + COLLAPSAR_D12 + CONSENSUS + DISPUTED:
+    for g in MERGER_LONG + SUPERNOVA + CONSENSUS + DISPUTED:
         assert g in set(grbs), f"anchor {g} missing from sample"
 
     reps = {}
@@ -570,7 +571,7 @@ def main():
         diags.append(diagnostics(name, H, grbs, rank_mask, meta, fn, labels))
     per = pd.DataFrame(rows)
     summ = summarize(rows).merge(pd.DataFrame(diags), on="representation")
-    per.to_csv(RESULTS / "ranking_eval_table.csv", index=False, float_format="%.2f")
+    per.to_csv(TABLES / "loo_three_mergers.csv", index=False, float_format="%.2f")
     pd.set_option("display.width", 200)
     print(per.round(1).to_string(index=False))
     print()
@@ -578,62 +579,62 @@ def main():
     print(f"\nranking set: {rank_mask.sum()} bursts; hardness ratios clipped at 1e-3: {n_hard_clipped}")
 
     # D12, reported separately; D11 above is unchanged.
-    rows12 = []
+    rows_loo = []
     for name, (H, fn) in reps.items():
-        rows12 += evaluate_d12(name, H, grbs, rank_mask, fn)
-    per12 = pd.DataFrame(rows12)
-    summ12 = summarize_d12(rows12)
-    per12.to_csv(RESULTS / "ranking_eval_d12_table.csv", index=False, float_format="%.2f")
-    summ12.to_csv(RESULTS / "ranking_eval_d12_summary.csv", index=False, float_format="%.4f")
+        rows_loo += evaluate_consensus_loo(name, H, grbs, rank_mask, fn)
+    per_loo = pd.DataFrame(rows_loo)
+    summ_loo = summarize_consensus_loo(rows_loo)
+    per_loo.to_csv(TABLES / "loo_consensus.csv", index=False, float_format="%.2f")
+    summ_loo.to_csv(TABLES / "loo_consensus_summary.csv", index=False, float_format="%.4f")
     print("\nD12 (consensus of Yang et al. 2026 and Levan et al. 2026)")
-    print(per12.round(1).to_string(index=False))
+    print(per_loo.round(1).to_string(index=False))
     print()
-    print(summ12.round(3).to_string(index=False))
+    print(summ_loo.round(3).to_string(index=False))
 
     # D13: duration-matched test, nearest-anchor score, random-anchor null, candidate flags.
     an = pd.read_csv(ANCHORS_CSV, dtype=str)
     anchor_idx = np.flatnonzero(np.isin(grbs, an.grb.to_numpy()))
-    rows13, flags, rows16, nulls16, extras17 = [], [], [], {}, {}
+    rows_t90m, flags, rows_nulls, null_draws_by_rep, extra_nulls = [], [], [], {}, {}
     log_hard = X[:, 1]  # log10 hardness, as in t90_hardness (D17(d))
     for name, (H, fn) in reps.items():
         S = sim_matrix(H, "cosine" if fn is cosine_scores else "euclid")
-        rows13 += d13(name, S, grbs, rank_mask, t90, anchor_idx)
+        rows_t90m += t90_matched_test(name, S, grbs, rank_mask, t90, anchor_idx)
         flags.append(candidate_flags(name, S, grbs, rank_mask, t90, labels))
-        rows16 += d16(name, S, grbs, rank_mask, t90, log_counts, anchor_idx, nulls16,
-                      log_hard=log_hard, extras=extras17)
+        rows_nulls += representation_nulls(name, S, grbs, rank_mask, t90, log_counts, anchor_idx, null_draws_by_rep,
+                      log_hard=log_hard, extras=extra_nulls)
         del S
-    t13 = pd.DataFrame(rows13).merge(pd.DataFrame(flags), on="representation", how="left")
-    t13.to_csv(RESULTS / "ranking_eval_d13.csv", index=False, float_format="%.4f")
+    t90m_table = pd.DataFrame(rows_t90m).merge(pd.DataFrame(flags), on="representation", how="left")
+    t90m_table.to_csv(TABLES / "loo_t90_matched.csv", index=False, float_format="%.4f")
     print("\nD13 (duration-matched, nearest-anchor score, random-anchor null, candidate flags)")
-    print(t13.round(3).to_string(index=False))
+    print(t90m_table.round(3).to_string(index=False))
 
     # D16: brightness-matched nulls, reading rule, anchor brightness.
-    t16 = pd.DataFrame(rows16)
-    t16.to_csv(RESULTS / "ranking_eval_d16.csv", index=False, float_format="%.4f")
-    v16 = d16_verdict(t16)
-    v16.to_csv(RESULTS / "ranking_eval_d16_verdict.csv", index=False, float_format="%.4f")
+    nulls_table = pd.DataFrame(rows_nulls)
+    nulls_table.to_csv(TABLES / "representation_nulls.csv", index=False, float_format="%.4f")
+    verdict_table = representation_verdict(nulls_table)
+    verdict_table.to_csv(TABLES / "representation_verdicts.csv", index=False, float_format="%.4f")
     ab = anchor_brightness(grbs, rank_mask, log_counts, t90)
-    ab.to_csv(RESULTS / "ranking_eval_d16_anchor_brightness.csv", index=False, float_format="%.4g")
+    ab.to_csv(TABLES / "anchor_brightness.csv", index=False, float_format="%.4g")
     print("\nD16 (brightness-matched nulls; primary test: null_brightness_t90, one-sided "
           f"p < {ALPHA})")
-    print(t16.round(3).to_string(index=False))
-    print(v16.to_string(index=False))
+    print(nulls_table.round(3).to_string(index=False))
+    print(verdict_table.to_string(index=False))
     # D17(b) bootstrap of encoder minus T90 baselines; D17(c) matching balance.
     enc_reps = [r for r in reps if r.startswith("encoder_seed")]
-    boot = pd.DataFrame(anchor_bootstrap(extras17["hc"], enc_reps, T90_BASELINES))
-    boot.to_csv(RESULTS / "ranking_eval_d17_bootstrap.csv", index=False, float_format="%.4f")
-    bal = pd.DataFrame(extras17["balance"])
+    boot = pd.DataFrame(anchor_bootstrap(extra_nulls["hc"], enc_reps, T90_BASELINES))
+    boot.to_csv(TABLES / "encoder_vs_baselines.csv", index=False, float_format="%.4f")
+    bal = pd.DataFrame(extra_nulls["balance"])
     bal[bal.representation == bal.representation.iloc[0]].drop(columns="representation").to_csv(
-        RESULTS / "ranking_eval_d17_balance.csv", index=False, float_format="%.4f")
+        TABLES / "null_matching_balance.csv", index=False, float_format="%.4f")
     print("\nD17(b) encoder minus T90 baselines, 95 % bootstrap intervals over anchors")
     print(boot.round(3).to_string(index=False))
-    fig16, data16 = fig_d16(t16, nulls16)
+    nulls_fig, nulls_fig_data = fig_representation_nulls(nulls_table, null_draws_by_rep)
     save_figure(
-        fig16, "ranking_eval_d16",
+        nulls_fig, "representation_null_test",
         "Representation test (decision D16; secondary since D18). For each representation, the statistic of decision D12(a): "
         "the fraction of (held-out consensus merger anchor, supernova anchor) pairs in which the "
         "merger anchor ranks higher, over the leave-one-out queries of the five consensus merger "
-        f"anchors and the {len(COLLAPSAR_D12)} supernova anchors (stars). Black bars: null "
+        f"anchors and the {len(SUPERNOVA)} supernova anchors (stars). Black bars: null "
         f"distribution from {N_NULL} draws in which each merger anchor is replaced by one of the "
         f"{K_NULL} eligible bursts nearest to it in standardized log10 total counts and log10 T90 "
         "(main null of D16); thick bar 5-95 %, thin bar 0.5-99.5 %, tick median. Gray bars: the "
@@ -646,9 +647,9 @@ def main():
             ROOT / "data" / "processed" / "bat_t100.npz",
             ROOT / "data" / "processed" / "bat_t100_meta.csv", ANCHORS_CSV],
         script=__file__,
-        parameters={"representations": list(dict.fromkeys(t16.representation)),
+        parameters={"representations": list(dict.fromkeys(nulls_table.representation)),
                     "n_null": N_NULL, "null_seed": NULL_SEED, "k_match": K_MATCH, "k_null": K_NULL, "alpha": ALPHA},
-        data=data16,
+        data=nulls_fig_data,
         notes=["rep_index follows parameters.representations; null_kind 0 = brightness_t90 "
                "(primary), 1 = brightness_decile, 2 = brightness_t90_hardness (D17(d))."])
 
@@ -657,15 +658,15 @@ def main():
         pf = pd.read_csv(PRECURSOR_CSV, dtype={"grb": str}).set_index("grb")
         assert set(pf.index) == set(grbs), "precursor flags do not cover the sample"
         prec = pf.loc[grbs, "precursor"].astype(bool).to_numpy()
-        t14 = pd.DataFrame([d14(name, H, fn, grbs, rank_mask, log_counts, prec)
+        prec_table = pd.DataFrame([precursor_enrichment(name, H, fn, grbs, rank_mask, log_counts, prec)
                             for name, (H, fn) in reps.items()])
-        t14.to_csv(RESULTS / "ranking_eval_d14.csv", index=False, float_format="%.4f")
+        prec_table.to_csv(TABLES / "top50_precursor_enrichment.csv", index=False, float_format="%.4f")
         an = pd.read_csv(ANCHORS_CSV, dtype=str)
         af = an[an.grb.isin(grbs)][["grb", "role"]].assign(
             precursor=lambda d: d.grb.map(pf.precursor.astype(bool)))
-        af.to_csv(RESULTS / "precursor_anchor_flags.csv", index=False)
+        af.to_csv(TABLES / "precursor_anchor_flags.csv", index=False)
         print("\nD14 (precursor enrichment in the D11 top 50)")
-        print(t14.round(4).to_string(index=False))
+        print(prec_table.round(4).to_string(index=False))
     else:
         print(f"\nD14 skipped: {PRECURSOR_CSV.relative_to(ROOT)} not found (run src/precursor.py)")
 
@@ -710,7 +711,7 @@ def main():
             data["held_out_pct"].append(r.held_out_pct)
     inputs = [ENC / f"embeddings_seed{s}.npz" for s in args.seeds] + [
         ROOT / "data" / "processed" / "bat_t100.npz", ROOT / "data" / "processed" / "bat_t100_meta.csv"]
-    save_figure(fig, "ranking_eval", caption, inputs=inputs, script=__file__,
+    save_figure(fig, "merger_rank_by_representation", caption, inputs=inputs, script=__file__,
                 parameters={"representations": names, "merger_long": MERGER_LONG,
                             "collapsar_sn": COLLAPSAR, "n_ranking_set": int(rank_mask.sum()),
                             "summary": summ.round(4).to_dict(orient="records")},

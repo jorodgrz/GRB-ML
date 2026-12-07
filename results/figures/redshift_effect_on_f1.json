@@ -1,11 +1,11 @@
 {
-  "figure": "f1_redshift",
+  "figure": "redshift_effect_on_f1",
   "caption": "Change of the D18 hardness contrast F1 with redshift alone, relative to z = 0.228 (median of the five consensus merger anchors), for Band-function photon spectra with assumed rest-frame parameters (alpha, beta, Ep in keV): hard spike and soft tail (-0.7, -2.5, 800; -1.5, -2.5, 60), mild softening (-1.0, -2.3, 300; -1.1, -2.3, 150), no evolution (both -1.0, -2.3, 300). HR = photons in 50-350 keV over 15-50 keV; no detector response, no time dilation of the light curve. Ticks at the bottom: redshifts of the 5 consensus merger anchors and the 17 supernova anchors in the evaluation, each checked against its source paper.",
-  "created_utc": "2026-12-07T08:20:23+00:00",
+  "created_utc": "2026-12-07T11:23:59+00:00",
   "script": "src/check_f1_redshift.py",
   "code_sha256": {
-    "src/check_f1_redshift.py": "6ff8a2bf6c5df16be98b3e86921677c84e6e137e9295b73d59ccd0ad4aa05f30",
-    "src/plotstyle.py": "7868ce4a36f747d3e2c9a9b641c4cccbb58958885bef03da5d2bf75df503e8fb"
+    "src/check_f1_redshift.py": "9ec2dd049c7164ebbf0f0f65f2a4e970fd7e0481481953453a79daa1bda5f9ed",
+    "src/plotstyle.py": "79ac49735399158d7a4f1779bbea99780a581d63dd4501b49eb7cdc08fee6e71"
   },
   "inputs": [
     {
@@ -142,9 +142,9 @@
     "matplotlib": "3.11.2"
   },
   "outputs": {
-    "pdf": "results/f1_redshift.pdf",
-    "png": "results/f1_redshift.png",
-    "json": "results/f1_redshift.json",
-    "csv": "results/f1_redshift_data.csv"
+    "pdf": "results/figures/redshift_effect_on_f1.pdf",
+    "png": "results/figures/redshift_effect_on_f1.png",
+    "json": "results/figures/redshift_effect_on_f1.json",
+    "csv": "results/tables/redshift_effect_on_f1_data.csv"
   }
 }

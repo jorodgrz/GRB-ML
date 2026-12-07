@@ -78,7 +78,7 @@ def main():
                     for r in j.sort_values(["role", "grb"]).itertuples())
         + ". Dotted gray line: T90 = 2 s."
     )
-    save_figure(fig, "sample_overview_t90", caption,
+    save_figure(fig, "t90_distribution", caption,
                 inputs=[META, ANCHORS], script=__file__,
                 parameters={"bins_log10_s": [float(bins[0]), float(bins[-1]), BIN_DEX],
                             "n_bursts": int(n), "n_flagged": int(m.flagged.sum()),

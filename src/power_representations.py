@@ -10,9 +10,9 @@ share a shift of delta in one dimension; score = mean cosine similarity, as for 
 For each delta, N_REP replicates; each gets the D12(a) statistic (AUC) and the D16 primary
 p-value (brightness-and-T90-matched null, N_NULL draws). Power = fraction with p < ALPHA.
 
-Outputs: results/sensitivity_d17.{pdf,png,json} + _data.csv (power vs mean AUC per delta),
-results/sensitivity_d17_replicates.csv (every replicate).
-Usage: .venv/bin/python src/sensitivity_d17.py   (about 5-10 min)
+Outputs: results/figures/power_representation_test.{pdf,png,json} + _data.csv (power vs mean AUC per delta),
+results/tables/power_representation_test_replicates.csv (every replicate).
+Usage: .venv/bin/python src/power_representations.py   (about 5-10 min)
 """
 import time
 from pathlib import Path
@@ -25,7 +25,8 @@ from baseline_jespersen import load_sample
 from plotstyle import OKABE_ITO, ROLE_STYLE, SINGLE_COLUMN_IN, apply_style, plt, save_figure
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / "results"
+TABLES = ROOT / "results" / "tables"
+TABLES.mkdir(parents=True, exist_ok=True)
 DELTAS = np.round(np.arange(0.0, 4.01, 0.5), 2)   # D17(a)
 N_REP = 50
 N_CLASS = 50
@@ -45,7 +46,7 @@ def main():
     anchor_idx = np.flatnonzero(np.isin(grbs, an.grb.to_numpy()))
     idx = {g: i for i, g in enumerate(grbs)}
     A = [idx[g] for g in re_.CONSENSUS]
-    C = [idx[g] for g in re_.COLLAPSAR_D12]
+    C = [idx[g] for g in re_.SUPERNOVA]
     eligible = np.flatnonzero(rank_mask & ~np.isin(np.arange(len(grbs)), anchor_idx))
     pools = re_.matched_pools(A, eligible, log_counts, t90, rank_mask)["brightness_t90"]
 
@@ -76,7 +77,7 @@ def main():
               f" ({time.time() - t0:.0f} s)", flush=True)
 
     reps = pd.DataFrame(rows)
-    reps.to_csv(RESULTS / "sensitivity_d17_replicates.csv", index=False, float_format="%.5f")
+    reps.to_csv(TABLES / "power_representation_test_replicates.csv", index=False, float_format="%.5f")
     g = reps.groupby("delta")
     summ = pd.DataFrame({"delta": DELTAS, "mean_auc": g.auc.mean().to_numpy(),
                          "auc_p16": g.auc.quantile(0.16).to_numpy(),
@@ -114,7 +115,7 @@ def main():
         f"{re_.ALPHA:g} (vertical bars: binomial standard error). Dashed blue line: power "
         f"{POWER_TARGET:g}; dotted gray line: {re_.ALPHA:g}. No real representation is used."
     )
-    save_figure(fig, "sensitivity_d17", caption,
+    save_figure(fig, "power_representation_test", caption,
                 inputs=[ROOT / "data" / "processed" / "bat_t100_meta.csv", re_.ANCHORS_CSV],
                 script=__file__,
                 parameters={"deltas": DELTAS.tolist(), "n_rep": N_REP, "n_class": N_CLASS,

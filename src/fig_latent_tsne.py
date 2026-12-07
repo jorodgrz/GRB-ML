@@ -13,7 +13,7 @@ Method:
 4. Neighbor agreement with Jespersen et al. (2020) S/L labels (k = 15), in the 64-d space and on
    each map, computed as in the baseline so the numbers are directly comparable.
 
-Outputs: results/latent_tsne.{pdf,png,json} + _data.csv (all map coordinates).
+Outputs: results/figures/tsne_encoder.{pdf,png,json} + _data.csv (all map coordinates).
 Usage: .venv/bin/python src/fig_latent_tsne.py [--encoder-seeds 0 1] [--tsne-seeds 0 1 2]
 """
 import argparse
@@ -125,7 +125,7 @@ def main():
         [labels == "S", labels == "L", labels == "Discarded"], [1, 0, 2], -1)}
     for (e, s), Z in maps.items():
         data[f"x_enc{e}_tsne{s}"], data[f"y_enc{e}_tsne{s}"] = Z[:, 0], Z[:, 1]
-    save_figure(fig, "latent_tsne", caption,
+    save_figure(fig, "tsne_encoder", caption,
                 inputs=[ENC / f"embeddings_seed{e}.npz" for e in args.encoder_seeds]
                 + [ROOT / "data" / "processed" / "bat_t100_meta.csv", JESPERSEN, ANCHORS],
                 script=__file__,

@@ -24,9 +24,9 @@ SIG_TAIL (3) times their error; otherwise F1 = 0, F2 = 0 and no_tail = 1.
                 below CCF_MIN (0.5; our choice: the CCF peak tracks signal-to-noise, Ukwatta et
                 al. 2010 Sec. II.3.1).
 
-Output (data/processed/, not in git): features_d18.csv, one row per unflagged burst. This
+Output (data/processed/, not in git): features.csv, one row per unflagged burst. This
 script prints only sample-wide counts, never values for anchors.
-Usage: .venv/bin/python src/features_d18.py [--n-mc 1000]
+Usage: .venv/bin/python src/features.py [--n-mc 1000]
 """
 import argparse
 from pathlib import Path
@@ -170,8 +170,8 @@ def main():
             print(f"  {k + 1}/{len(keep)} bursts", flush=True)
     df = pd.DataFrame(rows)
     df = df[["grb"] + [c for c in df.columns if c != "grb"]]
-    df.to_csv(PROC / "features_d18.csv", index=False, float_format="%.6g")
-    print(f"wrote data/processed/features_d18.csv: {len(df)} bursts; no tail {int(df.no_tail.sum())}; "
+    df.to_csv(PROC / "features.csv", index=False, float_format="%.6g")
+    print(f"wrote data/processed/features.csv: {len(df)} bursts; no tail {int(df.no_tail.sum())}; "
           f"F3 defined {int(df.F3_lag_s.notna().sum())}")
 
 

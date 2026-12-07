@@ -1,12 +1,12 @@
 {
-  "figure": "brightness_proxy_d17",
+  "figure": "brightness_vs_fluence",
   "caption": "Brightness proxy check (decision D17(c)). Horizontal: total mask-weighted counts in the BAT GRB Catalog T100 window, summed over the four bands (norm_counts, decision D4). Vertical: BAT GRB Catalog energy fluence over T100, 15-150 keV, power-law fit (Lien et al. 2016), matched by trigger ID. Gray: the 1380 ranking-set bursts with a catalog fluence. Spearman rho = 0.993; dashed line: least-squares fit (slope 1.01), scatter about it 0.08 dex.",
-  "created_utc": "2026-12-07T10:01:49+00:00",
+  "created_utc": "2026-12-07T11:23:56+00:00",
   "script": "src/check_brightness_proxy.py",
   "code_sha256": {
-    "src/baseline_jespersen.py": "73536da4ffe455cee9e50ce2972b660f2d20790241219365171973a5dcfeab2b",
-    "src/check_brightness_proxy.py": "93c2b3caeb40c11d5ead462da67e1f21dde7780e7e51a787d1bed50a6daf43a4",
-    "src/plotstyle.py": "7868ce4a36f747d3e2c9a9b641c4cccbb58958885bef03da5d2bf75df503e8fb"
+    "src/baseline_jespersen.py": "e578ecdfe8ae6f5c1c0f4195d6a4b86f0a18c7ad1de0937c26da80502e16ea3c",
+    "src/check_brightness_proxy.py": "639587c6fdd2d5bf31e46f9bcbf67c21ee39701804c7d34606efbecb123447d1",
+    "src/plotstyle.py": "79ac49735399158d7a4f1779bbea99780a581d63dd4501b49eb7cdc08fee6e71"
   },
   "inputs": [
     {
@@ -40,9 +40,9 @@
     "sklearn": "1.9.1"
   },
   "outputs": {
-    "pdf": "results/brightness_proxy_d17.pdf",
-    "png": "results/brightness_proxy_d17.png",
-    "json": "results/brightness_proxy_d17.json",
-    "csv": "results/brightness_proxy_d17_data.csv"
+    "pdf": "results/figures/brightness_vs_fluence.pdf",
+    "png": "results/figures/brightness_vs_fluence.png",
+    "json": "results/figures/brightness_vs_fluence.json",
+    "csv": "results/tables/brightness_vs_fluence_data.csv"
   }
 }

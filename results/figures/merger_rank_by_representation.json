@@ -1,12 +1,12 @@
 {
-  "figure": "ranking_eval",
+  "figure": "merger_rank_by_representation",
   "caption": "Leave-one-anchor-out test (decision D11). For each representation, each merger_long anchor with BAT data is held out in turn and the other two form the query; bursts in the ranking set (1384 bursts with BAT GRB Catalog T90 > 2 s, query anchors removed) are ranked by mean cosine similarity to the query (negative Euclidean distance for the T90 and hardness baselines). Open vermillion markers (shape by burst): percentile rank of the held-out merger anchor (0 = most similar). Gray crosses: percentile ranks of the five supernova anchors under the same three queries, spread horizontally for display only. Encoder seeds are independent trainings. Fourier: Jespersen et al. (2020) features.",
-  "created_utc": "2026-12-07T09:45:11+00:00",
+  "created_utc": "2026-12-07T11:37:35+00:00",
   "script": "src/rank_evaluate.py",
   "code_sha256": {
-    "src/baseline_jespersen.py": "73536da4ffe455cee9e50ce2972b660f2d20790241219365171973a5dcfeab2b",
-    "src/plotstyle.py": "7868ce4a36f747d3e2c9a9b641c4cccbb58958885bef03da5d2bf75df503e8fb",
-    "src/rank_evaluate.py": "35d7272a643c3cd44634cea014f75a5e9c71b349b8adc2b5ed753d457019b827"
+    "src/baseline_jespersen.py": "e578ecdfe8ae6f5c1c0f4195d6a4b86f0a18c7ad1de0937c26da80502e16ea3c",
+    "src/plotstyle.py": "79ac49735399158d7a4f1779bbea99780a581d63dd4501b49eb7cdc08fee6e71",
+    "src/rank_evaluate.py": "3157257f783ca42ff56e62940bdd81819909205baf9ffd306787015728209c16"
   },
   "inputs": [
     {
@@ -142,9 +142,9 @@
     "sklearn": "1.9.1"
   },
   "outputs": {
-    "pdf": "results/ranking_eval.pdf",
-    "png": "results/ranking_eval.png",
-    "json": "results/ranking_eval.json",
-    "csv": "results/ranking_eval_data.csv"
+    "pdf": "results/figures/merger_rank_by_representation.pdf",
+    "png": "results/figures/merger_rank_by_representation.png",
+    "json": "results/figures/merger_rank_by_representation.json",
+    "csv": "results/tables/merger_rank_by_representation_data.csv"
   }
 }

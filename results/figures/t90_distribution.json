@@ -1,11 +1,11 @@
 {
-  "figure": "sample_overview_t90",
+  "figure": "t90_distribution",
   "caption": "Distribution of BAT GRB Catalog T90 for the 1550 preprocessed Swift/BAT bursts (bursts with a catalog T100 window and both pipeline files), in bins of 0.1 dex. Gray: bursts with no quality flag. Hatched: bursts with at least one quality flag (missing or absent bins, window outside the light curve, trigger-time difference > 1 s, nonpositive total counts, or fewer than 3 bins). Top: T90 of the evaluation anchors with BAT data, one row per role (GRB 060218 excluded, decision D6): 050525A (GRB with supernova, 8.84 s); 081007 (GRB with supernova, 9.73 s); 091127 (GRB with supernova, 6.96 s); 100316D (GRB with supernova, 522 s); 101219B (GRB with supernova, 41.9 s); 120422A (GRB with supernova, 60.4 s); 120714B (GRB with supernova, 157 s); 130215A (GRB with supernova, 66.2 s); 130427A (GRB with supernova, 244 s); 130831A (GRB with supernova, 30.2 s); 150818A (GRB with supernova, 143 s); 161219B (GRB with supernova, 6.93 s); 171205A (GRB with supernova, 190 s); 180728A (GRB with supernova, 8.68 s); 190829A (GRB with supernova, 56.9 s); 201015A (GRB with supernova, 9.78 s); 240825A (GRB with supernova, 416 s); 050724 (Long GRB, merger origin (consensus), 98.7 s); 060614 (Long GRB, merger origin (consensus), 109 s); 191019A (Long GRB, merger origin (consensus), 64.3 s); 211211A (Long GRB, merger origin (consensus), 50.7 s); 211227A (Long GRB, merger origin (consensus), 83.5 s); 130603B (Short GRB with kilonova, 0.176 s); 160821B (Short GRB with kilonova, 0.48 s). Dotted gray line: T90 = 2 s.",
-  "created_utc": "2026-12-07T10:01:46+00:00",
+  "created_utc": "2026-12-07T11:23:51+00:00",
   "script": "src/fig_sample_overview.py",
   "code_sha256": {
-    "src/fig_sample_overview.py": "9d6244c235f2c5cf0110402178da280dd3ed41f15899c0ac9eefc99575c48ca3",
-    "src/plotstyle.py": "7868ce4a36f747d3e2c9a9b641c4cccbb58958885bef03da5d2bf75df503e8fb"
+    "src/fig_sample_overview.py": "28de79a05dc0050174ef840f5e6969b587f6c1b84a58dc22cb6c5e209de8998d",
+    "src/plotstyle.py": "79ac49735399158d7a4f1779bbea99780a581d63dd4501b49eb7cdc08fee6e71"
   },
   "inputs": [
     {
@@ -37,9 +37,9 @@
     "pandas": "3.1.0"
   },
   "outputs": {
-    "pdf": "results/sample_overview_t90.pdf",
-    "png": "results/sample_overview_t90.png",
-    "json": "results/sample_overview_t90.json",
-    "csv": "results/sample_overview_t90_data.csv"
+    "pdf": "results/figures/t90_distribution.pdf",
+    "png": "results/figures/t90_distribution.png",
+    "json": "results/figures/t90_distribution.json",
+    "csv": "results/tables/t90_distribution_data.csv"
   }
 }

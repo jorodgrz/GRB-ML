@@ -1,13 +1,13 @@
 {
-  "figure": "sensitivity_d17",
+  "figure": "power_representation_test",
   "caption": "Sensitivity of the primary test (decision D17(a)). Synthetic 16-dimensional representations in which the five consensus merger anchors and 50 randomly chosen ranking-set bursts share a shift delta in one dimension (delta = 0 to 4 in steps of 0.5); real catalog T90, total counts, ranking set (1384 bursts) and anchors; mean cosine similarity. Points: mean D12(a) statistic over 50 replicates (horizontal bars: 16th-84th percentiles) against the fraction of replicates with primary-null p < 0.05 (vertical bars: binomial standard error). Dashed blue line: power 0.8; dotted gray line: 0.05. No real representation is used.",
-  "created_utc": "2026-12-07T10:06:56+00:00",
-  "script": "src/sensitivity_d17.py",
+  "created_utc": "2026-12-07T11:39:34+00:00",
+  "script": "src/power_representations.py",
   "code_sha256": {
-    "src/baseline_jespersen.py": "73536da4ffe455cee9e50ce2972b660f2d20790241219365171973a5dcfeab2b",
-    "src/plotstyle.py": "7868ce4a36f747d3e2c9a9b641c4cccbb58958885bef03da5d2bf75df503e8fb",
-    "src/rank_evaluate.py": "35d7272a643c3cd44634cea014f75a5e9c71b349b8adc2b5ed753d457019b827",
-    "src/sensitivity_d17.py": "492b81d6e515daba430aca312bb238d55861d9b9acebca70383ff40850ecf339"
+    "src/baseline_jespersen.py": "e578ecdfe8ae6f5c1c0f4195d6a4b86f0a18c7ad1de0937c26da80502e16ea3c",
+    "src/plotstyle.py": "79ac49735399158d7a4f1779bbea99780a581d63dd4501b49eb7cdc08fee6e71",
+    "src/power_representations.py": "68103a5bc98908ce34eb1bae4dba7b16fe8d312147a686ad530bba918761b5bb",
+    "src/rank_evaluate.py": "3157257f783ca42ff56e62940bdd81819909205baf9ffd306787015728209c16"
   },
   "inputs": [
     {
@@ -53,9 +53,9 @@
     "sklearn": "1.9.1"
   },
   "outputs": {
-    "pdf": "results/sensitivity_d17.pdf",
-    "png": "results/sensitivity_d17.png",
-    "json": "results/sensitivity_d17.json",
-    "csv": "results/sensitivity_d17_data.csv"
+    "pdf": "results/figures/power_representation_test.pdf",
+    "png": "results/figures/power_representation_test.png",
+    "json": "results/figures/power_representation_test.json",
+    "csv": "results/tables/power_representation_test_data.csv"
   }
 }

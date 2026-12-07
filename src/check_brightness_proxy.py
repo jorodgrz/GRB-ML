@@ -7,7 +7,7 @@ Metadata only: no representation or ranking result is read.
 
 Reported: Spearman rho over the ranking set (T90 > 2 s), the scatter of log10 fluence about a
 straight-line fit in log10 norm_counts (dex), and every anchor's percentile under both measures.
-Outputs: results/brightness_proxy_d17.{pdf,png,json} + _data.csv, results/brightness_proxy_d17_anchors.csv
+Outputs: results/figures/brightness_vs_fluence.{pdf,png,json} + _data.csv, results/tables/brightness_vs_fluence_anchors.csv
 Usage: .venv/bin/python src/check_brightness_proxy.py
 """
 from pathlib import Path
@@ -79,7 +79,7 @@ def main():
                      "pct_fluence": (100 * np.mean(y < np.log10(f[i])) if np.isfinite(f[i])
                                      else np.nan)})
     ad = pd.DataFrame(rows)
-    ad.to_csv(ROOT / "results" / "brightness_proxy_d17_anchors.csv", index=False,
+    ad.to_csv(ROOT / "results" / "tables" / "brightness_vs_fluence_anchors.csv", index=False,
               float_format="%.4g")
     print(ad[ad.role.isin(SHOWN)].round(1).to_string(index=False))
 
@@ -106,7 +106,7 @@ def main():
         f"fluence. Spearman rho = {rho:.3f}; dashed line: least-squares fit (slope {slope:.2f}), "
         f"scatter about it {scatter:.2f} dex."
     )
-    save_figure(fig, "brightness_proxy_d17", caption,
+    save_figure(fig, "brightness_vs_fluence", caption,
                 inputs=[ROOT / "data" / "processed" / "bat_t100_meta.csv", path, ANCHORS],
                 script=__file__,
                 parameters={"spearman_rho": float(rho), "fit_slope": float(slope),

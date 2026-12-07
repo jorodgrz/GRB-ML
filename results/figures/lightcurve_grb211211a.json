@@ -1,11 +1,11 @@
 {
-  "figure": "smoke_211211A",
+  "figure": "lightcurve_grb211211a",
   "caption": "Swift/BAT light curve of GRB 211211A (obsID 01088940000) from the BAT pipeline product sw01088940000bevms.lc, in four energy bands, with 64 ms bins. Rates are mask-weighted and background-subtracted by the pipeline (FLUXMETH=WEIGHTED, HDUCLAS2=NET). Grey shading is the 1-sigma uncertainty from the ERROR column. Dashed lines and orange shading mark the pipeline T90 interval from the GTI_T90 extension of sw01088940000bevbu.gti: 2.964 to 53.716 s, T90 = 50.75 s. Time zero is the BAT trigger time (TRIGTIME = 660921027.840 s Swift MET, TT).",
-  "created_utc": "2026-12-07T10:03:27+00:00",
+  "created_utc": "2026-12-07T11:23:52+00:00",
   "script": "src/smoke_test.py",
   "code_sha256": {
-    "src/plotstyle.py": "7868ce4a36f747d3e2c9a9b641c4cccbb58958885bef03da5d2bf75df503e8fb",
-    "src/smoke_test.py": "fdc9b022a99d3939387a302d5043347bd8999ab95d1a38b5fe1724a2b6c6bb14"
+    "src/plotstyle.py": "79ac49735399158d7a4f1779bbea99780a581d63dd4501b49eb7cdc08fee6e71",
+    "src/smoke_test.py": "37a44169d4e06ee081db540e513f3bb764b03929044a0c09f6f2cd82d586c50d"
   },
   "inputs": [
     {
@@ -64,9 +64,9 @@
     "matplotlib": "3.11.2"
   },
   "outputs": {
-    "pdf": "results/smoke_211211A.pdf",
-    "png": "results/smoke_211211A.png",
-    "json": "results/smoke_211211A.json",
-    "csv": "results/smoke_211211A_data.csv"
+    "pdf": "results/figures/lightcurve_grb211211a.pdf",
+    "png": "results/figures/lightcurve_grb211211a.png",
+    "json": "results/figures/lightcurve_grb211211a.json",
+    "csv": "results/tables/lightcurve_grb211211a_data.csv"
   }
 }

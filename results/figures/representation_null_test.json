@@ -1,12 +1,12 @@
 {
-  "figure": "ranking_eval_d16",
+  "figure": "representation_null_test",
   "caption": "Representation test (decision D16; secondary since D18). For each representation, the statistic of decision D12(a): the fraction of (held-out consensus merger anchor, supernova anchor) pairs in which the merger anchor ranks higher, over the leave-one-out queries of the five consensus merger anchors and the 17 supernova anchors (stars). Black bars: null distribution from 1000 draws in which each merger anchor is replaced by one of the 20 eligible bursts nearest to it in standardized log10 total counts and log10 T90 (main null of D16); thick bar 5-95 %, thin bar 0.5-99.5 %, tick median. Gray bars: the same for replacements from the anchor's brightness decile (secondary). The hardness-matched null of D17(d) is not shown: it failed the D19 leak check for representations (decision D21). p: one-sided p-value against the main null of D16, (1 + number of null draws >= observed) / (1000 + 1). Dashed line: 0.5. Encoder seeds are independent trainings.",
-  "created_utc": "2026-12-07T09:44:56+00:00",
+  "created_utc": "2026-12-07T11:37:21+00:00",
   "script": "src/rank_evaluate.py",
   "code_sha256": {
-    "src/baseline_jespersen.py": "73536da4ffe455cee9e50ce2972b660f2d20790241219365171973a5dcfeab2b",
-    "src/plotstyle.py": "7868ce4a36f747d3e2c9a9b641c4cccbb58958885bef03da5d2bf75df503e8fb",
-    "src/rank_evaluate.py": "35d7272a643c3cd44634cea014f75a5e9c71b349b8adc2b5ed753d457019b827"
+    "src/baseline_jespersen.py": "e578ecdfe8ae6f5c1c0f4195d6a4b86f0a18c7ad1de0937c26da80502e16ea3c",
+    "src/plotstyle.py": "79ac49735399158d7a4f1779bbea99780a581d63dd4501b49eb7cdc08fee6e71",
+    "src/rank_evaluate.py": "3157257f783ca42ff56e62940bdd81819909205baf9ffd306787015728209c16"
   },
   "inputs": [
     {
@@ -63,9 +63,9 @@
     "sklearn": "1.9.1"
   },
   "outputs": {
-    "pdf": "results/ranking_eval_d16.pdf",
-    "png": "results/ranking_eval_d16.png",
-    "json": "results/ranking_eval_d16.json",
-    "csv": "results/ranking_eval_d16_data.csv"
+    "pdf": "results/figures/representation_null_test.pdf",
+    "png": "results/figures/representation_null_test.png",
+    "json": "results/figures/representation_null_test.json",
+    "csv": "results/tables/representation_null_test_data.csv"
   }
 }

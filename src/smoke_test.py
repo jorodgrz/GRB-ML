@@ -143,7 +143,7 @@ def plot(paths):
         data[f"rate_{lo:.0f}_{hi:.0f}keV"] = rate[sel, i]
         data[f"err_{lo:.0f}_{hi:.0f}keV"] = err[sel, i]
     out = save_figure(
-        fig, "smoke_211211A", caption,
+        fig, "lightcurve_grb211211a", caption,
         inputs=[paths["lc"], paths["gti"]], script=__file__,
         parameters={"display_window_s": xlim, "energy_bands_keV": bands, **info, "t90_start_s": t90_start,
                     "t90_stop_s": t90_stop, "t90_s": t90},

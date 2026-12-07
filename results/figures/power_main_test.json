@@ -1,13 +1,13 @@
 {
-  "figure": "sensitivity_d18",
+  "figure": "power_main_test",
   "caption": "Sensitivity of the primary test (decision D18). A synthetic feature, standard normal for every burst, is shifted by delta for the five consensus merger anchors and 50 randomly chosen ranking-set bursts (delta = 0 to 3 in steps of 0.25). Real catalog T90, total counts, ranking set (1384 bursts) and anchors; null matched in brightness and T90 (20 nearest, decision D19; 500 draws per replicate). Points: mean AUC over 200 replicates (horizontal bars: 16th-84th percentiles) against the fraction with p < 0.05 (vertical bars: binomial standard error). Dashed blue line: power 0.8; dotted gray line: 0.05. No real feature value is used.",
-  "created_utc": "2026-12-07T10:08:20+00:00",
-  "script": "src/evaluate_d18.py",
+  "created_utc": "2026-12-07T11:33:47+00:00",
+  "script": "src/evaluate_features.py",
   "code_sha256": {
-    "src/baseline_jespersen.py": "73536da4ffe455cee9e50ce2972b660f2d20790241219365171973a5dcfeab2b",
-    "src/evaluate_d18.py": "8087efdcb303e9e333df0c8af9a5fb62915e3197abcfcea6d1384b45c7ab0d22",
-    "src/plotstyle.py": "7868ce4a36f747d3e2c9a9b641c4cccbb58958885bef03da5d2bf75df503e8fb",
-    "src/rank_evaluate.py": "35d7272a643c3cd44634cea014f75a5e9c71b349b8adc2b5ed753d457019b827"
+    "src/baseline_jespersen.py": "e578ecdfe8ae6f5c1c0f4195d6a4b86f0a18c7ad1de0937c26da80502e16ea3c",
+    "src/evaluate_features.py": "07e66135f7ea91df014d09ecd4673ae9159dafb29e19ce201b6e2aed5cd10b67",
+    "src/plotstyle.py": "79ac49735399158d7a4f1779bbea99780a581d63dd4501b49eb7cdc08fee6e71",
+    "src/rank_evaluate.py": "3157257f783ca42ff56e62940bdd81819909205baf9ffd306787015728209c16"
   },
   "inputs": [
     {
@@ -55,9 +55,9 @@
     "sklearn": "1.9.1"
   },
   "outputs": {
-    "pdf": "results/sensitivity_d18.pdf",
-    "png": "results/sensitivity_d18.png",
-    "json": "results/sensitivity_d18.json",
-    "csv": "results/sensitivity_d18_data.csv"
+    "pdf": "results/figures/power_main_test.pdf",
+    "png": "results/figures/power_main_test.png",
+    "json": "results/figures/power_main_test.json",
+    "csv": "results/tables/power_main_test_data.csv"
   }
 }

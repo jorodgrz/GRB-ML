@@ -1,16 +1,16 @@
-"""Synthetic tests of the D18 features (src/features_d18.py), the D18 test and the D19 leak
-checks (src/evaluate_d18.py). No real light curve, feature value or representation is used:
+"""Synthetic tests of the D18 features (src/features.py), the D18 test and the D19 leak
+checks (src/evaluate_features.py). No real light curve, feature value or representation is used:
 light curves are synthetic; the null checks use the real catalog metadata (T90, norm_counts,
 hardness, anchors, ranking set) with synthetic feature values.
 
-Usage: .venv/bin/python src/test_d18.py   (about 3-5 min)
+Usage: .venv/bin/python src/test_features.py   (about 3-5 min)
 """
 import time
 
 import numpy as np
 
-import evaluate_d18 as ev
-import features_d18 as fd
+import evaluate_features as ev
+import features as fd
 import rank_evaluate as re_
 
 DT = fd.DT

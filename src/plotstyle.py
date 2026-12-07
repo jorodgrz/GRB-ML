@@ -45,6 +45,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
+FIGURES = RESULTS / "figures"   # PDF, PNG and provenance JSON of each figure
+TABLES = RESULTS / "tables"     # every CSV and result JSON, including figure data
 
 # Figure widths in inches (our choice; the AAS guide sets no fixed widths).
 SINGLE_COLUMN_IN = 3.5
@@ -245,14 +247,15 @@ def save_figure(fig, name, caption, inputs, script, parameters=None, data=None, 
     data:       dict of equal-length 1D arrays written to <name>_data.csv
     notes:      list of caveats (e.g. unverified items)
     """
-    RESULTS.mkdir(exist_ok=True)
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    TABLES.mkdir(parents=True, exist_ok=True)
     check_figure(fig)
-    paths ={"pdf": RESULTS / f"{name}.pdf", "png": RESULTS / f"{name}.png",
-             "json": RESULTS / f"{name}.json"}
+    paths = {"pdf": FIGURES / f"{name}.pdf", "png": FIGURES / f"{name}.png",
+             "json": FIGURES / f"{name}.json"}
     fig.savefig(paths["pdf"], metadata={"CreationDate": None})  # identical bytes on rerun
     fig.savefig(paths["png"], dpi=300)
     if data is not None:
-        paths["csv"] = RESULTS / f"{name}_data.csv"
+        paths["csv"] = TABLES / f"{name}_data.csv"
         cols = list(data)
         bad = [c for c in cols if "," in c]
         assert not bad, f"data column names must not contain commas (CSV header): {bad}"

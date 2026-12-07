@@ -16,7 +16,7 @@
     "encoder_seed2|fourier": 5
   },
   "n_previously_known": 0,
-  "n_precursor_d14": 0,
+  "n_precursor_flag": 0,
   "median_brightness_pct": 98.0,
   "median_t90_s": 73.56,
   "median_F2": 0.745,

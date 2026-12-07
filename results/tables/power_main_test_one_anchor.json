@@ -1,5 +1,5 @@
 {
-  "script": "src/sensitivity_d18_one_anchor.py",
+  "script": "src/power_one_anchor.py",
   "n_rep": 200,
   "n_null": 500,
   "k_null": 20,

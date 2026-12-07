@@ -14,7 +14,7 @@ the figure for scale. Each value is checked against the text of the paper it com
 (papers/html/), so none is typed in unchecked.
 
 Usage: .venv/bin/python src/check_f1_redshift.py
-Output: results/f1_redshift.{pdf,png,json} and _data.csv.
+Output: results/figures/redshift_effect_on_f1.{pdf,png,json} and _data.csv.
 """
 import re
 from html.parser import HTMLParser
@@ -159,7 +159,7 @@ def main():
                "15-50 keV; no detector response, no time dilation of the light curve. Ticks at "
                "the bottom: redshifts of the 5 consensus merger anchors and the 17 supernova "
                "anchors in the evaluation, each checked against its source paper.")
-    save_figure(fig, "f1_redshift", caption,
+    save_figure(fig, "redshift_effect_on_f1", caption,
                 inputs=[HTML / "Levan2026_2607.26133.html"] + [HTML / f"{v[1]}.html" for v in OTHER.values()],
                 script=__file__,
                 parameters={"cases": {k: {"spike": v[0], "tail": v[1]} for k, v in CASES.items()},
