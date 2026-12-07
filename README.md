@@ -85,7 +85,9 @@ their clusters after fluence normalization.
   Not a merger candidate.
 - **Precursors (D14):** no representation's top 50 is enriched in precursor bursts
   (`results/ranking_eval_d14.csv`).
-- **D23 (F2 on the six disputed bursts):** written and tested, not run yet.
+- **D23 (F2 on the six disputed bursts): not confirmed** (run 2026-12-07 after your commit). AUC
+  0.578 against a null mean of 0.504, p = 0.324; their median tail fraction (0.36) is close to
+  the supernova bursts' (0.39) (`results/evaluation_d23.json`).
 - **Letter:** first draft in `paper/letter.md`.
 - **Encoder:** all three seeds trained (seed 2 finished 2026-12-07).
 - **Fermi/GBM extension (for 230307A):** not started.

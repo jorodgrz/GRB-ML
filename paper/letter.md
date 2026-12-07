@@ -3,7 +3,6 @@
 Draft 1, 2026-12-07. Target: ApJ Letters. Markdown for editing; converted to AASTeX before submission.
 Every number below is taken from a file in `results/`; the source is given in brackets
 [file: key] and these markers are removed in the AASTeX version.
-Open item: the D23(a) result (marked PENDING) is filled in after it runs.
 
 ## Abstract
 
@@ -13,14 +12,15 @@ archival catalogs could be searched for more of them. Earlier work found merger 
 together in unsupervised maps of Swift/BAT light curves, but did not test whether the grouping
 survives control of brightness and duration. We test this on 1,384 BAT bursts with T90 > 2 s, using
 five consensus long merger bursts and 17 long bursts with spectroscopic supernovae as held-out
-references. All tests, nulls and thresholds were fixed before the data were examined. The primary
+references. All tests and thresholds were fixed before the data were examined. The primary
 test, a spike-to-tail hardness contrast, does not separate the two groups (AUC = 0.494, one-sided
 p = 0.817 against a brightness- and T90-matched null); the test reaches 80 % power only for a mean
 AUC of 0.806. Neither the Fourier light-curve features used in earlier work nor a contrastive neural
 encoder (three seeds) separates the groups beyond brightness and duration (p = 0.063 to 0.549), and the
 encoder does no better than T90 and hardness alone. One secondary feature, the fraction of counts
 after the initial spike, is higher in the merger bursts (AUC = 0.929, Holm-corrected p = 0.012),
-which we trace to the extended emission seen in four of the five. With five merger references,
+most likely from the extended emission of four of the five; it is not seen in six disputed
+bursts (p = 0.324). With five merger references,
 prompt BAT light curves alone do not identify long merger bursts once brightness and duration are
 controlled.
 
@@ -137,8 +137,10 @@ p = 0.763) or matching the null also in hardness (p = 0.869) [results/evaluation
 **Tail fraction.** The secondary feature F2 is higher in the merger anchors: AUC = 0.929 (95 %
 interval 0.788–1.000), two-sided p = 0.004, Holm-corrected p = 0.012 [results/report_d18.json]. The median
 tail holds 87 % of the counts in the merger anchors and 39 % in the supernova anchors. A
-confirmation on the six disputed bursts, fixed before their F2 values were examined (D23), gives
-PENDING.
+confirmation on the six disputed bursts, fixed before their F2 values were examined (D23), does
+not confirm it: AUC = 0.578 against a null mean of 0.504, one-sided p = 0.324. Their median tail
+fraction is 36 %, close to the supernova anchors (39 %) [results/evaluation_d23.json]. The
+disputed bursts may include collapsars, so this check is weaker than one on secure mergers.
 
 **Representations.** No representation separates the groups beyond brightness and duration
 (Table 1). The encoder seeds reach AUCs of 0.800–0.929 with p = 0.063–0.549, the Fourier variants
@@ -195,8 +197,8 @@ what distinguishes a short spike plus extended emission. Four of the five merger
 morphology (Kaneko et al. 2015; Dinatolo et al. 2026), so the F2 result most likely reflects the
 known extended-emission class rather than a new property of mergers. Merger-driven bursts may also
 carry long soft components below the BAT band (Li et al. 2026). Because F2 was secondary, it is
-reported as a lead: it needs confirmation on bursts not used here (Section 4, D23) and, for long
-mergers without extended emission, on the Fermi/GBM sample including GRB 230307A.
+reported as a lead. It was not confirmed on the disputed bursts (Section 4), and a test on secure
+long mergers outside this sample, such as GRB 230307A in Fermi/GBM data, is still needed.
 
 **Limitations.** Five merger anchors, all at z = 0.076–0.257, limit both power and the population
 the test describes: a merger burst at z ~ 2 would be fainter, softer and longer in the observer
@@ -212,7 +214,8 @@ version gives the same answer.
 2. Neither the Fourier features used in earlier work nor a contrastive encoder separates them
    beyond brightness and duration, and the encoder does not beat T90 and hardness.
 3. The tail fraction separates them (Holm-corrected p = 0.012), most likely through the extended
-   emission of four of the five anchors; it is a lead for confirmation, not a merger signature.
+   emission of four of the five anchors, and is not confirmed on six disputed bursts; it is not
+   a merger signature.
 4. Searches for long merger bursts based on prompt light curves should report brightness- and
    duration-matched nulls and held-out tests alongside clustering results.
 

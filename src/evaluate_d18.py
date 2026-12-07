@@ -232,7 +232,12 @@ def run_d23(ctx):
            "k_null": re_.K_NULL, "n_null": len(null), "direction": "greater", "alpha": re_.ALPHA,
            "auc": round(float(obs), 4), "null_mean": round(float(null.mean()), 4),
            "null_p95": round(float(np.percentile(null, 95)), 4), "p_value": float(p),
-           "outcome": "confirmed" if p < re_.ALPHA else "not confirmed"}
+           "outcome": "confirmed" if p < re_.ALPHA else "not confirmed",
+           # descriptive only (added after the run, test unchanged)
+           "median_F2_disputed": round(float(np.median(f[D])), 4),
+           "median_F2_supernova": round(float(np.median(f[list(ctx["C"])])), 4),
+           "median_F2_consensus": round(float(np.median(f[list(ctx["A"])])), 4),
+           "no_tail_disputed": int(feat["no_tail"].to_numpy()[D].sum())}
     (RESULTS / "evaluation_d23.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))
 

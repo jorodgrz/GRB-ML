@@ -1,0 +1,28 @@
+{
+  "decision": "D23(a)",
+  "feature": "F2",
+  "positives": [
+    "050219A",
+    "061021",
+    "060428B",
+    "200716C",
+    "051109B",
+    "111005A"
+  ],
+  "n_positive": 6,
+  "n_supernova": 17,
+  "null": "brightness_t90",
+  "k_null": 20,
+  "n_null": 1000,
+  "direction": "greater",
+  "alpha": 0.05,
+  "auc": 0.5784,
+  "null_mean": 0.5044,
+  "null_p95": 0.7255,
+  "p_value": 0.32367632367632365,
+  "outcome": "not confirmed",
+  "median_F2_disputed": 0.3649,
+  "median_F2_supernova": 0.3916,
+  "median_F2_consensus": 0.8744,
+  "no_tail_disputed": 1
+}
