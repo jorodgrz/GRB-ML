@@ -1,0 +1,10 @@
+representation,statistic,p_value_brightness_t90,beyond_brightness_and_duration,encoder_better_than_t90_baselines,n_seeds
+encoder_seed0,0.8118,0.5485,False,,
+encoder_seed1,0.9294,0.0629,False,,
+encoder_seed2,0.8000,0.2048,False,,
+fourier,0.8588,0.1349,False,,
+fourier_euclid,0.8588,0.3477,False,,
+fourier_pca50,0.8471,0.2368,False,,
+t90_hardness,0.8118,0.6963,False,,
+t90_hardness_counts,0.6588,0.9740,False,,
+encoder_all_seeds,,,False,False,3.0000

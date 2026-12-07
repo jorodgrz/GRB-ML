@@ -1,0 +1,71 @@
+{
+  "figure": "ranking_eval_d16",
+  "caption": "Representation test (decision D16; secondary since D18). For each representation, the statistic of decision D12(a): the fraction of (held-out consensus merger anchor, supernova anchor) pairs in which the merger anchor ranks higher, over the leave-one-out queries of the five consensus merger anchors and the 17 supernova anchors (stars). Black bars: null distribution from 1000 draws in which each merger anchor is replaced by one of the 20 eligible bursts nearest to it in standardized log10 total counts and log10 T90 (main null of D16); thick bar 5-95 %, thin bar 0.5-99.5 %, tick median. Gray bars: the same for replacements from the anchor's brightness decile (secondary). The hardness-matched null of D17(d) is not shown: it failed the D19 leak check for representations (decision D21). p: one-sided p-value against the main null of D16, (1 + number of null draws >= observed) / (1000 + 1). Dashed line: 0.5. Encoder seeds are independent trainings.",
+  "created_utc": "2026-12-07T09:44:56+00:00",
+  "script": "src/rank_evaluate.py",
+  "code_sha256": {
+    "src/baseline_jespersen.py": "73536da4ffe455cee9e50ce2972b660f2d20790241219365171973a5dcfeab2b",
+    "src/plotstyle.py": "7868ce4a36f747d3e2c9a9b641c4cccbb58958885bef03da5d2bf75df503e8fb",
+    "src/rank_evaluate.py": "35d7272a643c3cd44634cea014f75a5e9c71b349b8adc2b5ed753d457019b827"
+  },
+  "inputs": [
+    {
+      "path": "data/processed/encoder/embeddings_seed0.npz",
+      "sha256": "01a948bf41875515cbe8d489d9de55620b86a25a47487265119fb4fad726a158"
+    },
+    {
+      "path": "data/processed/encoder/embeddings_seed1.npz",
+      "sha256": "d3b4ab38d9d54a45b82daa347e8890c979f082651ed3000ae41ac3612e227f23"
+    },
+    {
+      "path": "data/processed/encoder/embeddings_seed2.npz",
+      "sha256": "7f9e0bb9b33dd9112c9f808f685b90159eaf550d154172732847e67f658f1e5a"
+    },
+    {
+      "path": "data/processed/bat_t100.npz",
+      "sha256": "dd2e01a8d091d67b810ad259dcf17620e7c30d29cbf00e2781e2fd81cabd0dde"
+    },
+    {
+      "path": "data/processed/bat_t100_meta.csv",
+      "sha256": "8f87306af5981b780bc6b78de4ad75aeb2438a676c223aa985a9c0754176f8fd"
+    },
+    {
+      "path": "anchors/anchors.csv",
+      "sha256": "45eab0333392b98afae1783bf94df73bef629f0931845b22353ae892bbfa5192"
+    }
+  ],
+  "parameters": {
+    "representations": [
+      "encoder_seed0",
+      "encoder_seed1",
+      "encoder_seed2",
+      "fourier",
+      "fourier_euclid",
+      "fourier_pca50",
+      "t90_hardness",
+      "t90_hardness_counts"
+    ],
+    "n_null": 1000,
+    "null_seed": 0,
+    "k_match": 50,
+    "k_null": 20,
+    "alpha": 0.05
+  },
+  "notes": [
+    "rep_index follows parameters.representations; null_kind 0 = brightness_t90 (primary), 1 = brightness_decile, 2 = brightness_t90_hardness (D17(d))."
+  ],
+  "software": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.1"
+  },
+  "outputs": {
+    "pdf": "results/ranking_eval_d16.pdf",
+    "png": "results/ranking_eval_d16.png",
+    "json": "results/ranking_eval_d16.json",
+    "csv": "results/ranking_eval_d16_data.csv"
+  }
+}

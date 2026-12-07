@@ -1,0 +1,7 @@
+representation,baseline,difference,ci95_low,ci95_high,n_boot
+encoder_seed0,t90_hardness,0.0000,-0.2235,0.2235,2000
+encoder_seed0,t90_hardness_counts,0.1529,-0.1294,0.4941,2000
+encoder_seed1,t90_hardness,0.1176,-0.1647,0.3765,2000
+encoder_seed1,t90_hardness_counts,0.2706,0.0471,0.5647,2000
+encoder_seed2,t90_hardness,-0.0118,-0.3647,0.2824,2000
+encoder_seed2,t90_hardness_counts,0.1412,-0.1059,0.4474,2000

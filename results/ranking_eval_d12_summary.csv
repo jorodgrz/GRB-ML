@@ -1,0 +1,9 @@
+representation,mean_held_out_consensus_pct,mean_collapsar_pct,frac_pairs_consensus_ranks_higher
+encoder_seed0,19.2168,54.2456,0.8118
+encoder_seed1,12.7774,56.5115,0.9294
+encoder_seed2,17.2734,44.8407,0.8000
+fourier,20.8267,63.1421,0.8588
+fourier_euclid,15.9246,53.6988,0.8588
+fourier_pca50,20.2321,54.0229,0.8471
+t90_hardness,26.3669,59.1836,0.8118
+t90_hardness_counts,30.0073,47.3557,0.6588

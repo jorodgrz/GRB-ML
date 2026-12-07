@@ -65,13 +65,22 @@ their clusters after fluence normalization.
   collapsars (Ristic et al. 2026).
 
 ## Status
-Nothing has been run on the known bursts yet.
+- **Main test: done (2026-12-07), not detected.** F1 gives AUC 0.494 against a null mean of 0.580,
+  one-sided p = 0.817 (`results/report_d18.json`, figure `results/d18_result`). The 15-150 keV
+  version (D22) isn't detected either (AUC 0.588, p = 0.541).
+- **One secondary stands out:** the tail fraction F2 (share of counts after the first spike) is
+  higher for the merger burst in 79 of the 85 merger-supernova pairs (AUC 0.929), p = 0.004,
+  0.012 after correcting for three secondary tests. It's secondary and can't be promoted, and it's what you'd
+  expect from the spike-plus-extended-emission shape of four of the five (see Caveats).
+- **Learned representations (secondary): nothing beyond brightness and duration.** The merger
+  bursts rank high in every representation (0.80-0.93 of pairs), but so do bursts matched in
+  brightness and T90: no representation passes that null (encoder seeds p = 0.548, 0.063,
+  0.205; Fourier features p = 0.135). That includes the Fourier features on which Dimple et al.
+  (2023) reported a separation. The encoder doesn't beat T90 plus hardness
+  (`results/ranking_eval_d16.csv`, `results/ranking_eval_d17_bootstrap.csv`).
 - **Data:** 1,758 BAT triggers, 1,550 with a catalog T100, 1,497 after quality cuts (training
   set), 1,384 with T90 > 2 s (ranking set). Done.
-- **Main test:** code written and tested on synthetic data (`src/test_d18.py`); not run on real
-  light curves yet.
-- **Encoder:** seeds 0 and 1 done; seed 2 paused at epoch 10 of 150 (checkpoint saved, continue
-  with `--resume`).
+- **Encoder:** all three seeds trained (seed 2 finished 2026-12-07).
 - **Fermi/GBM extension (for 230307A):** not started.
 
 ## Setup
@@ -107,6 +116,7 @@ for s in 0 1 2; do .venv/bin/python src/encoder.py --seed $s --device mps; done 
 .venv/bin/python src/evaluate_d18.py --sensitivity  # power of the main test (synthetic)
 .venv/bin/python src/sensitivity_d18_one_anchor.py  # power if one merger anchor lacks the signal (synthetic)
 .venv/bin/python src/evaluate_d18.py --run    # main test D18-D20, D22 secondary; results/evaluation_d18.csv
+.venv/bin/python src/report_d18.py           # intervals, null balance, figure results/d18_result
 .venv/bin/python src/rank_evaluate.py         # secondary tests D11-D17, results/ranking_*
 .venv/bin/python src/fig_latent_tsne.py       # results/latent_tsne
 ```

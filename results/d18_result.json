@@ -1,0 +1,158 @@
+{
+  "figure": "d18_result",
+  "caption": "Result of the pre-registered primary test (D18) and its secondary tail fraction. (a) Spike-to-tail hardness contrast F1 (log10 of 50-350 keV over 15-50 keV counts, spike minus tail) of the 5 consensus merger anchors and 17 supernova anchors; points spread horizontally at random for visibility; bursts without a detected tail have F1 = 0 (0 merger, 2 supernova anchors). (b) AUC of merger against supernova anchors (observed 0.494, line) and its null distribution: each merger anchor replaced by one of its 20 nearest bursts in brightness and T90 (D19), 1000 draws (histogram); one-sided p = 0.817, not detected at 0.05. Shading: 16th-84th percentile of the AUC over 10000 bootstrap resamples of the anchors. (c, d) Same for the tail fraction F2 (secondary, two-sided p = 0.004, Holm-corrected over three secondary features p = 0.012). Five merger anchors.",
+  "created_utc": "2026-12-07T08:49:51+00:00",
+  "script": "src/report_d18.py",
+  "code_sha256": {
+    "src/baseline_jespersen.py": "73536da4ffe455cee9e50ce2972b660f2d20790241219365171973a5dcfeab2b",
+    "src/evaluate_d18.py": "358e82b7ce634549fec7cadced09d069ce067f87b373791a48410ed8cff76b4c",
+    "src/plotstyle.py": "7868ce4a36f747d3e2c9a9b641c4cccbb58958885bef03da5d2bf75df503e8fb",
+    "src/rank_evaluate.py": "3b342bc2260526f100862012395d272144b85fe96d3fdbc247043dd421f92318",
+    "src/report_d18.py": "9bde9f8a7d87f496207662839202223d7969a10b422ae9f5d4210dd560b05bb9"
+  },
+  "inputs": [
+    {
+      "path": "data/processed/features_d18.csv",
+      "sha256": "b81e392fa4e52801f96e2b55211784aba1e3b54b34c40a2e1f02989d788c19ad"
+    },
+    {
+      "path": "results/evaluation_d18.csv",
+      "sha256": "6dabcb0ee90bc51a02e498d653cf0fe913ef9104b37a364e012a2b635cd997f5"
+    },
+    {
+      "path": "anchors/anchors.csv",
+      "sha256": "45eab0333392b98afae1783bf94df73bef629f0931845b22353ae892bbfa5192"
+    }
+  ],
+  "parameters": {
+    "report": {
+      "n_merger": 5,
+      "n_supernova": 17,
+      "n_boot": 10000,
+      "boot_seed": 7,
+      "features": {
+        "F1": {
+          "auc": 0.4941,
+          "p_value": 0.8172,
+          "p_holm_secondary": null,
+          "null_mean": 0.5795,
+          "null_p95": 0.7412,
+          "auc_boot_p16_p84": [
+            0.3529,
+            0.6353
+          ],
+          "auc_boot_p2.5_p97.5": [
+            0.2235,
+            0.7765
+          ],
+          "median_merger": 0.2912,
+          "median_supernova": 0.1428
+        },
+        "F1_150": {
+          "auc": 0.5882,
+          "p_value": 0.5405,
+          "p_holm_secondary": 0.5405,
+          "null_mean": 0.5961,
+          "null_p95": 0.7882,
+          "auc_boot_p16_p84": [
+            0.4235,
+            0.7529
+          ],
+          "auc_boot_p2.5_p97.5": [
+            0.2588,
+            0.8941
+          ],
+          "median_merger": 0.2489,
+          "median_supernova": 0.1439
+        },
+        "F2": {
+          "auc": 0.9294,
+          "p_value": 0.004,
+          "p_holm_secondary": 0.012,
+          "null_mean": 0.4933,
+          "null_p95": 0.7059,
+          "auc_boot_p16_p84": [
+            0.8824,
+            0.9765
+          ],
+          "auc_boot_p2.5_p97.5": [
+            0.7882,
+            1.0
+          ],
+          "median_merger": 0.8744,
+          "median_supernova": 0.3916
+        }
+      },
+      "no_tail": {
+        "merger": 0,
+        "supernova": 2,
+        "ranking_set": 182,
+        "ranking_set_n": 1384
+      },
+      "balance_primary_null": [
+        {
+          "anchor": "050724",
+          "median_signed_d_log10_norm_counts": 0.031,
+          "median_abs_d_log10_norm_counts": 0.05,
+          "median_signed_d_log10_t90": 0.008,
+          "median_abs_d_log10_t90": 0.032,
+          "median_signed_d_log10_hardness": 0.156,
+          "median_abs_d_log10_hardness": 0.183
+        },
+        {
+          "anchor": "060614",
+          "median_signed_d_log10_norm_counts": -0.017,
+          "median_abs_d_log10_norm_counts": 0.047,
+          "median_signed_d_log10_t90": -0.003,
+          "median_abs_d_log10_t90": 0.127,
+          "median_signed_d_log10_hardness": 0.271,
+          "median_abs_d_log10_hardness": 0.271
+        },
+        {
+          "anchor": "191019A",
+          "median_signed_d_log10_norm_counts": 0.023,
+          "median_abs_d_log10_norm_counts": 0.055,
+          "median_signed_d_log10_t90": -0.002,
+          "median_abs_d_log10_t90": 0.076,
+          "median_signed_d_log10_hardness": 0.355,
+          "median_abs_d_log10_hardness": 0.355
+        },
+        {
+          "anchor": "211211A",
+          "median_signed_d_log10_norm_counts": -0.599,
+          "median_abs_d_log10_norm_counts": 0.599,
+          "median_signed_d_log10_t90": 0.149,
+          "median_abs_d_log10_t90": 0.164,
+          "median_signed_d_log10_hardness": 0.051,
+          "median_abs_d_log10_hardness": 0.09
+        },
+        {
+          "anchor": "211227A",
+          "median_signed_d_log10_norm_counts": -0.024,
+          "median_abs_d_log10_norm_counts": 0.031,
+          "median_signed_d_log10_t90": -0.022,
+          "median_abs_d_log10_t90": 0.07,
+          "median_signed_d_log10_hardness": 0.031,
+          "median_abs_d_log10_hardness": 0.065
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Bootstrap intervals are descriptive; the test is the matched null (D18, D19)."
+  ],
+  "software": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.1"
+  },
+  "outputs": {
+    "pdf": "results/d18_result.pdf",
+    "png": "results/d18_result.png",
+    "json": "results/d18_result.json",
+    "csv": "results/d18_result_data.csv"
+  }
+}

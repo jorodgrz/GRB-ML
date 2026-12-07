@@ -508,10 +508,11 @@ def fig_d16(t16, nulls):
     handles = [plt.Line2D([], [], marker=ROLE_STYLE["merger_long"][1], ms=8, ls="none",
                           mfc=ROLE_STYLE["merger_long"][0], mec="k", mew=0.5, label="Observed"),
                plt.Line2D([], [], color="k", lw=2.4, label="Null, brightness and $T_{90}$ matched (primary)"),
-               plt.Line2D([], [], color="0.55", lw=2.4, label="Null, brightness decile"),
-               plt.Line2D([], [], color=OKABE_ITO["blue"], lw=2.4,
-                          label="Null, brightness, $T_{90}$, hardness (D17)")]
-    fig.legend(handles=handles, loc="outside upper center", fontsize=7, ncol=4)
+               plt.Line2D([], [], color="0.55", lw=2.4, label="Null, brightness decile")]
+    if any(kind == "brightness_t90_hardness" for _, kind in nulls):  # D21: not run for representations
+        handles.append(plt.Line2D([], [], color=OKABE_ITO["blue"], lw=2.4,
+                                  label="Null, brightness, $T_{90}$, hardness (D17)"))
+    fig.legend(handles=handles, loc="outside upper center", fontsize=7, ncol=len(handles))
     return fig, {k: np.asarray(v, float) for k, v in data.items()}
 
 

@@ -134,7 +134,7 @@ def d15_report(flags_csv=PROC / "precursor_flags.csv"):
     d.to_csv(ROOT / "results" / "precursor_d15.csv", index=False, float_format="%.4g")
     frac = fl.loc[sorted(rank), "precursor"].mean()
     print(f"D15: {len(d)} Li & Mao bursts in the ranking set; flagged {d.flagged.sum()} "
-          f"(recall {d.flagged.mean():.3f}); misses: {d.miss_reason.value_counts().to_dict()}")
+          f"(recall {d.flagged.mean():.3f}); misses: {d.miss_reason[d.miss_reason != ''].value_counts().to_dict()}")
     print(f"D15: flag fraction in the ranking set {frac:.3f} ({int(fl.loc[sorted(rank), 'precursor'].sum())}"
           f"/{len(rank)}); published: Li & Mao 2022 0.138, Burlon et al. 2008 15/105 = 0.143")
     return d
