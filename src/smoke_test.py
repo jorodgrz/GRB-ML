@@ -113,8 +113,9 @@ def plot(paths):
         for x in (t90_start, t90_stop):
             ax.axvline(x, color=OKABE_ITO["vermillion"], ls="--", lw=0.8)
         ax.axhline(0, color="0.4", lw=0.5, ls=":")
-        ax.text(0.985, 0.88, f"{bands[i][0]:.0f}–{bands[i][1]:.0f} keV",
-                transform=ax.transAxes, ha="right", va="top")
+        ax.text(0.97, 0.88, f"{bands[i][0]:.0f}–{bands[i][1]:.0f} keV",
+                transform=ax.transAxes, ha="right", va="top",
+                bbox=dict(fc="white", ec="none", pad=1.0))
     axes[0].plot([], [], color=OKABE_ITO["vermillion"], ls="--", lw=0.8,
                  label=f"$T_{{90}}$ interval ({t90:.2f} s)")
     axes[0].legend(loc="lower left", bbox_to_anchor=(0.0, 1.01), ncol=3, borderaxespad=0)
@@ -124,7 +125,7 @@ def plot(paths):
     axes[-1].set_xlim(*xlim)
     axes[-1].set_xlabel("Time since BAT trigger (s)")
     fig.supylabel("Mask-weighted rate (count s$^{-1}$)", fontsize=9)
-    fig.subplots_adjust(hspace=0)
+    fig.get_layout_engine().set(h_pad=0.0, hspace=0.0)  # stacked panels, shared x axis
 
     caption = (
         f"Swift/BAT light curve of GRB 211211A (obsID {OBSID}) from the BAT pipeline product "

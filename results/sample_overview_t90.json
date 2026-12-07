@@ -1,9 +1,9 @@
 {
   "figure": "sample_overview_t90",
-  "caption": "Distribution of BAT GRB Catalog T90 for the 1550 preprocessed Swift/BAT bursts (bursts with a catalog T100 window and both pipeline files). Gray: bursts with no quality flag. Hatched: bursts with at least one quality flag (missing or absent bins, window outside the light curve, trigger-time difference > 1 s, nonpositive total counts, or fewer than 3 bins). Vertical lines mark the evaluation anchors with BAT data (GRB 060218 excluded, decision D6), by role: 100316D (collapsar_sn, 522 s); 101219B (collapsar_sn, 41.9 s); 081007 (collapsar_sn, 9.73 s); 050525A (collapsar_sn, 8.84 s); 201015A (collapsar_sn, 9.78 s); 091127 (collapsar_sn, 6.96 s); 130831A (collapsar_sn, 30.2 s); 120714B (collapsar_sn, 157 s); 180728A (collapsar_sn, 8.68 s); 150818A (collapsar_sn, 143 s); 120422A (collapsar_sn, 60.4 s); 190829A (collapsar_sn, 56.9 s); 171205A (collapsar_sn, 190 s); 161219B (collapsar_sn, 6.93 s); 130427A (collapsar_sn, 244 s); 240825A (collapsar_sn, 416 s); 130215A (collapsar_sn, 66.2 s); 191019A (merger_long, 64.3 s); 050724 (merger_long, 98.7 s); 211227A (merger_long, 83.5 s); 211211A (merger_long, 50.7 s); 060614 (merger_long, 109 s); 160821B (merger_short_kn, 0.48 s); 130603B (merger_short_kn, 0.176 s). Dotted gray line: T90 = 2 s.",
-  "created_utc": "2026-11-01T19:57:57+00:00",
+  "caption": "Distribution of BAT GRB Catalog T90 for the 1550 preprocessed Swift/BAT bursts (bursts with a catalog T100 window and both pipeline files), in bins of 0.1 dex. Gray: bursts with no quality flag. Hatched: bursts with at least one quality flag (missing or absent bins, window outside the light curve, trigger-time difference > 1 s, nonpositive total counts, or fewer than 3 bins). Top: T90 of the evaluation anchors with BAT data, one row per role (GRB 060218 excluded, decision D6): 050525A (GRB with supernova, 8.84 s); 081007 (GRB with supernova, 9.73 s); 091127 (GRB with supernova, 6.96 s); 100316D (GRB with supernova, 522 s); 101219B (GRB with supernova, 41.9 s); 120422A (GRB with supernova, 60.4 s); 120714B (GRB with supernova, 157 s); 130215A (GRB with supernova, 66.2 s); 130427A (GRB with supernova, 244 s); 130831A (GRB with supernova, 30.2 s); 150818A (GRB with supernova, 143 s); 161219B (GRB with supernova, 6.93 s); 171205A (GRB with supernova, 190 s); 180728A (GRB with supernova, 8.68 s); 190829A (GRB with supernova, 56.9 s); 201015A (GRB with supernova, 9.78 s); 240825A (GRB with supernova, 416 s); 050724 (Long GRB, merger origin (consensus), 98.7 s); 060614 (Long GRB, merger origin (consensus), 109 s); 191019A (Long GRB, merger origin (consensus), 64.3 s); 211211A (Long GRB, merger origin (consensus), 50.7 s); 211227A (Long GRB, merger origin (consensus), 83.5 s); 130603B (Short GRB with kilonova, 0.176 s); 160821B (Short GRB with kilonova, 0.48 s). Dotted gray line: T90 = 2 s.",
+  "created_utc": "2026-12-07T06:37:06+00:00",
   "script": "src/fig_sample_overview.py",
-  "git_commit": "7986c6a37241ab9d4fe28777ad70c3f1690bceef",
+  "git_commit": "5fb82457fc8aa5aaf5c1582f21ce4f380d140ced+uncommitted-changes",
   "inputs": [
     {
       "path": "data/processed/bat_t100_meta.csv",
@@ -11,7 +11,7 @@
     },
     {
       "path": "anchors/anchors.csv",
-      "sha256": "56ad8a9fd4a36c42b9f4bbe24bcdb0f89cf4edfbe4ebf24673dd9c3015b1c4d4"
+      "sha256": "28501284d7a47fff5896390feafe5a200d5de3e5a93cb28b431bf4183ad07952"
     }
   ],
   "parameters": {

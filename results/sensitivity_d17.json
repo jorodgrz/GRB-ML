@@ -1,0 +1,56 @@
+{
+  "figure": "sensitivity_d17",
+  "caption": "Sensitivity of the primary test (decision D17(a)). Synthetic 16-dimensional representations in which the five consensus merger anchors and 50 randomly chosen ranking-set bursts share a shift delta in one dimension (delta = 0 to 4 in steps of 0.5); real catalog T90, total counts, ranking set (1384 bursts) and anchors; mean cosine similarity. Points: mean D12(a) statistic over 50 replicates (horizontal bars: 16th-84th percentiles) against the fraction of replicates with primary-null p < 0.05 (vertical bars: binomial standard error). Dashed blue line: power 0.8; dotted gray line: 0.05. No real representation is used.",
+  "created_utc": "2026-12-07T07:18:28+00:00",
+  "script": "src/sensitivity_d17.py",
+  "git_commit": "5fb82457fc8aa5aaf5c1582f21ce4f380d140ced+uncommitted-changes",
+  "inputs": [
+    {
+      "path": "data/processed/bat_t100_meta.csv",
+      "sha256": "8f87306af5981b780bc6b78de4ad75aeb2438a676c223aa985a9c0754176f8fd"
+    },
+    {
+      "path": "anchors/anchors.csv",
+      "sha256": "28501284d7a47fff5896390feafe5a200d5de3e5a93cb28b431bf4183ad07952"
+    }
+  ],
+  "parameters": {
+    "deltas": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0
+    ],
+    "n_rep": 50,
+    "n_class": 50,
+    "dim": 16,
+    "seed": 2026,
+    "n_null": 1000,
+    "k_null": 20,
+    "alpha": 0.05,
+    "power_target": 0.8,
+    "smallest_mean_auc_at_power_target": 0.9070588235294116
+  },
+  "notes": [
+    "Synthetic signal independent of brightness and T90; a signal correlated with them is not covered (see the matching-imbalance limitation)."
+  ],
+  "software": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.1"
+  },
+  "outputs": {
+    "pdf": "results/sensitivity_d17.pdf",
+    "png": "results/sensitivity_d17.png",
+    "json": "results/sensitivity_d17.json",
+    "csv": "results/sensitivity_d17_data.csv"
+  }
+}

@@ -46,6 +46,8 @@ TABLE_FIELDS = ["grb_time", "grb_trigger", "bat_ra", "bat_dec", "bat_err_radius"
                 "bat_photon_index", "bat_err_photon_index", "redshift"]
 BATCAT_DURATIONS_URL = ("https://swift.gsfc.nasa.gov/results/batgrbcat/summary_cflux/"
                         "summary_general_info/summary_burst_durations.txt")
+BATCAT_FLUENCE_URL = ("https://swift.gsfc.nasa.gov/results/batgrbcat/summary_cflux/"
+                      "summary_T100/summary_pow_energy_fluence.txt")  # D17(c)
 HEASARC_OBS = "https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs"
 PRODUCTS = {"lc": "bevms.lc.gz", "gti": "bevbu.gti.gz"}
 USER_AGENT = "grb-hidden-mergers/0.1 (research download script)"
@@ -103,6 +105,20 @@ def fetch_batcat_durations():
         tmp = out.with_suffix(".part")
         tmp.write_bytes(http_get(BATCAT_DURATIONS_URL))
         tmp.rename(out)
+    return out
+
+
+def fetch_batcat_fluence():
+    """Return the path of a BAT GRB Catalog T100 power-law fluence snapshot (D17(c)); an
+    existing snapshot is kept (cache)."""
+    CATALOGS.mkdir(parents=True, exist_ok=True)
+    have = sorted(CATALOGS.glob("batgrbcat_summary_T100_pow_energy_fluence_*.txt"))
+    if have:
+        return have[-1]
+    out = CATALOGS / f"batgrbcat_summary_T100_pow_energy_fluence_{dt.date.today():%Y%m%d}.txt"
+    tmp = out.with_suffix(".part")
+    tmp.write_bytes(http_get(BATCAT_FLUENCE_URL))
+    tmp.rename(out)
     return out
 
 
@@ -212,6 +228,7 @@ def main():
     bat, n_other = parse_table(table)
     print(f"table: {table.relative_to(ROOT)}  with BAT trigger: {len(bat)}  no BAT trigger: {n_other}")
     batcat = fetch_batcat_durations()
+    fetch_batcat_fluence()
     extra = batcat_extra(batcat, {e["trigger"] for e in bat})
     print(f"BAT catalog durations: {batcat.relative_to(ROOT)}  extra trigger IDs: {len(extra)}")
     bat = bat + extra

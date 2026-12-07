@@ -1,4 +1,4 @@
-"""Preprocess Swift/BAT pipeline light curves (decisions D1, D3, D4, D5, D6; see Decisions in README.md).
+"""Preprocess Swift/BAT pipeline light curves (decisions D1, D3, D4, D5, D6).
 
 For every burst in data/raw/swift_bat/manifest.csv with both files present:
 1. Read sw<obsid>bevms.lc.gz (D1: 64 ms, 4 bands, mask-weighted, background-subtracted,

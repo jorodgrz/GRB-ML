@@ -1,0 +1,25 @@
+{
+  "script": "src/sensitivity_d18_one_anchor.py",
+  "n_rep": 200,
+  "n_null": 500,
+  "k_null": 20,
+  "alpha": 0.05,
+  "seed": 2026,
+  "n_class": 50,
+  "scenarios": {
+    "all_five": "odd anchor shift = 1 x delta",
+    "no_signal": "odd anchor shift = 0 x delta",
+    "reversed": "odd anchor shift = -1 x delta"
+  },
+  "max_power": {
+    "all_five": 1.0,
+    "no_signal": 0.96,
+    "reversed": 0.805
+  },
+  "delta_at_power_0p8": {
+    "all_five": 1.25,
+    "no_signal": 1.5,
+    "reversed": 3.0
+  },
+  "note": "Synthetic feature only; no real feature value is used. 'all_five' repeats the D18 sensitivity set-up with this script's random stream."
+}

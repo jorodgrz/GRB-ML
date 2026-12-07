@@ -1,0 +1,150 @@
+{
+  "figure": "f1_redshift",
+  "caption": "Change of the D18 hardness contrast F1 with redshift alone, relative to z = 0.228 (median of the five consensus merger anchors), for Band-function photon spectra with assumed rest-frame parameters (alpha, beta, Ep in keV): hard spike and soft tail (-0.7, -2.5, 800; -1.5, -2.5, 60), mild softening (-1.0, -2.3, 300; -1.1, -2.3, 150), no evolution (both -1.0, -2.3, 300). HR = photons in 50-350 keV over 15-50 keV; no detector response, no time dilation of the light curve. Ticks at the bottom: redshifts of the 5 consensus merger anchors and the 17 supernova anchors in the evaluation, each checked against its source paper.",
+  "created_utc": "2026-12-07T08:20:23+00:00",
+  "script": "src/check_f1_redshift.py",
+  "code_sha256": {
+    "src/check_f1_redshift.py": "6ff8a2bf6c5df16be98b3e86921677c84e6e137e9295b73d59ccd0ad4aa05f30",
+    "src/plotstyle.py": "7868ce4a36f747d3e2c9a9b641c4cccbb58958885bef03da5d2bf75df503e8fb"
+  },
+  "inputs": [
+    {
+      "path": "papers/html/Levan2026_2607.26133.html",
+      "sha256": "b49c2653709ed54c92a92a11dfe16e2263839893fa8e47939395f11bc1dff00c"
+    },
+    {
+      "path": "papers/html/Berger2011_1106.3073.html",
+      "sha256": "c8ec6fd5ca14db58f5bc19aaf55ae56bfa69a7feececb5fc4b581a56b3fa97ce"
+    },
+    {
+      "path": "papers/html/DellaValle2006b_astro-ph_0604109.html",
+      "sha256": "6f1964a4eca659e4ea8c4072497ee1b9af7f54e6a19855e1981e92cbf5aee21e"
+    },
+    {
+      "path": "papers/html/Jin2013_1306.4585.html",
+      "sha256": "ecf2393489016b55daf67b0591a135efb7717737dabb4059ea088c385d7b7830"
+    },
+    {
+      "path": "papers/html/Sparre2011_1105.0422.html",
+      "sha256": "1fc01adc94c82ba67c003da48f2164fc6bfc8623761f728eba2dd90fa74594ad"
+    },
+    {
+      "path": "papers/html/Cano2014_1405.3114.html",
+      "sha256": "54872514f7c7243730dc2cb0290aa1e8b2849128e75c483e6bb8c3e36b112ca9"
+    },
+    {
+      "path": "papers/html/Schneider2026_2609.35697.html",
+      "sha256": "f510d3f54602739aa07f0aa0aaea43abfe6a8507ff8b43bbfd687e5abd0a3d96"
+    }
+  ],
+  "parameters": {
+    "cases": {
+      "hard spike, soft tail": {
+        "spike": [
+          -0.7,
+          -2.5,
+          800.0
+        ],
+        "tail": [
+          -1.5,
+          -2.5,
+          60.0
+        ]
+      },
+      "mild softening": {
+        "spike": [
+          -1.0,
+          -2.3,
+          300.0
+        ],
+        "tail": [
+          -1.1,
+          -2.3,
+          150.0
+        ]
+      },
+      "no evolution": {
+        "spike": [
+          -1.0,
+          -2.3,
+          300.0
+        ],
+        "tail": [
+          -1.0,
+          -2.3,
+          300.0
+        ]
+      }
+    },
+    "z_ref": 0.228,
+    "median_z_supernova_anchors": 0.398,
+    "n_supernova_anchors_below_z_ref": 5,
+    "n_supernova_anchors_beyond_max_merger_z": 12,
+    "summary": {
+      "hard spike, soft tail": {
+        "F1_at_z_ref": 0.7682,
+        "dF1_at_median_SN_z": 0.0157,
+        "dF1_at_z_2": 0.0565,
+        "dF1_range_merger_anchors": [
+          -0.0164,
+          0.0029
+        ],
+        "dF1_range_supernova_anchors": [
+          -0.0211,
+          0.0348
+        ],
+        "max_abs_dF1_on_grid": 0.0613,
+        "z_of_max_dF1_on_grid": 1.5036,
+        "increasing_up_to_max_anchor_z": true
+      },
+      "mild softening": {
+        "F1_at_z_ref": 0.1806,
+        "dF1_at_median_SN_z": 0.0072,
+        "dF1_at_z_2": 0.0363,
+        "dF1_range_merger_anchors": [
+          -0.0078,
+          0.0013
+        ],
+        "dF1_range_supernova_anchors": [
+          -0.0101,
+          0.0161
+        ],
+        "max_abs_dF1_on_grid": 0.0365,
+        "z_of_max_dF1_on_grid": 2.2069,
+        "increasing_up_to_max_anchor_z": true
+      },
+      "no evolution": {
+        "F1_at_z_ref": 0.0,
+        "dF1_at_median_SN_z": 0.0,
+        "dF1_at_z_2": 0.0,
+        "dF1_range_merger_anchors": [
+          0.0,
+          0.0
+        ],
+        "dF1_range_supernova_anchors": [
+          0.0,
+          0.0
+        ],
+        "max_abs_dF1_on_grid": 0.0,
+        "z_of_max_dF1_on_grid": 0.03,
+        "increasing_up_to_max_anchor_z": true
+      }
+    }
+  },
+  "notes": [
+    "Spectral parameters are illustrative assumptions, not fits.",
+    "Photon-space hardness: the BAT response is not applied."
+  ],
+  "software": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "outputs": {
+    "pdf": "results/f1_redshift.pdf",
+    "png": "results/f1_redshift.png",
+    "json": "results/f1_redshift.json",
+    "csv": "results/f1_redshift_data.csv"
+  }
+}

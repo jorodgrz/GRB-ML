@@ -41,7 +41,7 @@ import pandas as pd
 from sklearn.manifold import TSNE
 from sklearn.neighbors import NearestNeighbors
 
-from plotstyle import DOUBLE_COLUMN_IN, OKABE_ITO, apply_style, plt, save_figure
+from plotstyle import DOUBLE_COLUMN_IN, J20_STYLE, apply_style, panel_label, plt, save_figure
 
 ROOT = Path(__file__).resolve().parents[1]
 PROC = ROOT / "data" / "processed"
@@ -145,21 +145,17 @@ def main():
     sc = axes[0].scatter(Z[:, 0], Z[:, 1], c=np.log10(t90), s=3, cmap="viridis", lw=0)
     cb = fig.colorbar(sc, ax=axes[0], pad=0.01)
     cb.set_label(r"$\log_{10}(T_{90}/\mathrm{s})$")
-    styles = {"L": (OKABE_ITO["sky_blue"], "o", 3), "S": (OKABE_ITO["vermillion"], "^", 7),
-              "Discarded": ("0.5", "x", 6), "": ("0.75", ".", 3)}
-    names = {"L": "type-L", "S": "type-S", "Discarded": "discarded by J20",
-             "": "not in J20"}
     for lab in ("", "Discarded", "L", "S"):
         sel = labels == lab
-        c, mk, sz = styles[lab]
-        axes[1].scatter(Z[sel, 0], Z[sel, 1], s=sz, c=c, marker=mk, lw=0.4 if mk == "x" else 0,
-                        label=f"{names[lab]} ({sel.sum()})")
-    axes[1].legend(loc="lower left", fontsize=6, markerscale=1.5, handletextpad=0.2)
+        c, mk, sz, name = J20_STYLE[lab]
+        axes[1].scatter(Z[sel, 0], Z[sel, 1], s=sz, c=c, marker=mk, lw=0.6 if mk == "x" else 0,
+                        label=f"{name} ({sel.sum()})")
+    fig.legend(*axes[1].get_legend_handles_labels(), loc="outside lower center", ncol=4,
+               fontsize=7, markerscale=1.5, handletextpad=0.2)
     for ax, letter in zip(axes, "ab"):
         ax.set_xticks([]); ax.set_yticks([])
         ax.minorticks_off()
-        ax.text(0.02, 0.97, f"({letter})", transform=ax.transAxes, va="top")
-    fig.subplots_adjust(wspace=0.08)
+        panel_label(ax, f"({letter})")
 
     caption = (
         f"t-SNE map (seed {s0}) of the {len(meta)} Swift/BAT bursts after quality cuts, "
@@ -167,7 +163,7 @@ def main():
         "normalized by total counts, zero-padded, concatenated, and Fourier amplitudes "
         f"({X.shape[1]} features). Perplexity 30. Axes have no physical meaning. (a) Color: "
         "BAT GRB Catalog T90. (b) Jespersen et al. (2020) Table 1 classification "
-        "(J20; marker shape and color). Neighbor agreement with J20 labels (k = 15): "
+        "(J20; type S: triangles, type L: circles). Neighbor agreement with J20 labels (k = 15): "
         + "; ".join(f"seed {s}: S {map_agree[s]['S']:.2f}, L {map_agree[s]['L']:.2f}" for s in args.seeds)
         + f". In the full Fourier feature space: S {feat_agree['S']:.2f}, L {feat_agree['L']:.2f}."
     )

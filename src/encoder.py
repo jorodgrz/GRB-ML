@@ -1,5 +1,5 @@
 """Contrastive (SimCLR) 1D convolutional encoder for Swift/BAT light curves.
-Decisions D9 (augmentations) and D10 (encoder); see Decisions in README.md.
+Decisions D9 (augmentations) and D10 (encoder).
 
 No labels are used. Anchors are not read by this script.
 
@@ -8,7 +8,9 @@ Outputs (data/processed/encoder/, not in git):
   embeddings_seed<S>.npz      representation h (64-d) for every training burst, with GRB names
   trainlog_seed<S>.csv        loss per epoch
 
-Usage: .venv/bin/python src/encoder.py --seed 0 [--epochs 150]
+  ckpt_seed<S>.pt             checkpoint every 10 epochs (for --resume after a crash)
+
+Usage: .venv/bin/python src/encoder.py --seed 0 [--epochs 150] [--device mps] [--resume]
 """
 import argparse
 import csv
@@ -21,6 +23,12 @@ import pandas as pd
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+
+# Engineering, not science (does not change h; see collate): padded lengths in training are
+# rounded up to a multiple of PAD_MULTIPLE bins so the Apple GPU (MPS) compiles a few dozen graph
+# shapes instead of one per batch. Without it, memory grew to 55 GB by epoch 110 (2026-12-06).
+PAD_MULTIPLE = 512
+CKPT_EVERY = 10  # epochs between checkpoints (resume with --resume)
 
 ROOT = Path(__file__).resolve().parents[1]
 PROC = ROOT / "data" / "processed"
@@ -66,9 +74,10 @@ def augment(y, sigma, norm, rng, cfg=CONFIG):
     return view
 
 
-def collate(seqs):
-    """List of [T_i, 4] -> padded tensor [B, 4, T_max] and mask [B, T_max]."""
-    T = max(len(s) for s in seqs)
+def collate(seqs, pad_multiple=1):
+    """List of [T_i, 4] -> padded tensor [B, 4, T] and mask [B, T], T = T_max rounded up to a
+    multiple of pad_multiple. Extra padding does not change the output (masked model)."""
+    T = -(-max(len(s) for s in seqs) // pad_multiple) * pad_multiple
     x = np.zeros((len(seqs), 4, T), np.float32)
     m = np.zeros((len(seqs), T), np.float32)
     for i, s in enumerate(seqs):
@@ -154,7 +163,7 @@ def encode_grouped(enc, seqs, group=32, device="cpu"):
     out = [None] * len(seqs)
     for g in range(0, len(seqs), group):
         idx = order[g:g + group]
-        x, m = collate([seqs[i] for i in idx])
+        x, m = collate([seqs[i] for i in idx], pad_multiple=PAD_MULTIPLE)
         h = enc(x.to(device), m.to(device))
         for k, i in enumerate(idx):
             out[i] = h[k]
@@ -190,6 +199,8 @@ def main():
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--epochs", type=int, default=CONFIG["epochs"])
     ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--resume", action="store_true",
+                    help="continue from data/processed/encoder/ckpt_seed<S>.pt")
     ap.add_argument("--device", choices=["cpu", "mps"], default="cpu",
                     help="mps = Apple GPU via Metal (not bit-reproducible across runs)")
     args = ap.parse_args()
@@ -208,8 +219,17 @@ def main():
           f"{cfg['epochs']} epochs, device {args.device}")
 
     OUT.mkdir(parents=True, exist_ok=True)
-    log = []
-    for epoch in range(cfg["epochs"]):
+    ckpt = OUT / f"ckpt_seed{args.seed}.pt"
+    log, start = [], 0
+    if args.resume and ckpt.exists():
+        st = torch.load(ckpt, weights_only=False)
+        assert st["config"] == cfg and st["seed"] == args.seed, "checkpoint from another run"
+        enc.load_state_dict(st["encoder"]); proj.load_state_dict(st["projection"])
+        opt.load_state_dict(st["optimizer"]); rng.bit_generator.state = st["rng"]
+        torch.set_rng_state(st["torch_rng"])
+        log, start = st["log"], st["epoch"] + 1
+        print(f"resumed from {ckpt.name} after epoch {st['epoch']}", flush=True)
+    for epoch in range(start, cfg["epochs"]):
         enc.train(); proj.train()
         order = rng.permutation(n)
         losses, t0 = [], time.time()
@@ -229,6 +249,13 @@ def main():
         if epoch % 10 == 0 or epoch == cfg["epochs"] - 1:
             print(f"  epoch {epoch:3d} loss {log[-1]['loss']:.4f} ({log[-1]['seconds']:.0f} s)",
                   flush=True)
+        if dev.type == "mps":
+            torch.mps.empty_cache()
+        if (epoch + 1) % CKPT_EVERY == 0 and epoch < cfg["epochs"] - 1:
+            torch.save({"encoder": enc.state_dict(), "projection": proj.state_dict(),
+                        "optimizer": opt.state_dict(), "rng": rng.bit_generator.state,
+                        "torch_rng": torch.get_rng_state(), "log": log, "epoch": epoch,
+                        "config": cfg, "seed": args.seed}, ckpt)
 
     H = embed(enc, counts, norms)
     torch.save({"encoder": enc.cpu().float().state_dict(), "projection": proj.cpu().state_dict(),

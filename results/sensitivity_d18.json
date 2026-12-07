@@ -1,0 +1,58 @@
+{
+  "figure": "sensitivity_d18",
+  "caption": "Sensitivity of the primary test (decision D18). A synthetic feature, standard normal for every burst, is shifted by delta for the five consensus merger anchors and 50 randomly chosen ranking-set bursts (delta = 0 to 3 in steps of 0.25). Real catalog T90, total counts, ranking set (1384 bursts) and anchors; null matched in brightness and T90 (20 nearest, decision D19; 500 draws per replicate). Points: mean AUC over 200 replicates (horizontal bars: 16th-84th percentiles) against the fraction with p < 0.05 (vertical bars: binomial standard error). Dashed blue line: power 0.8; dotted gray line: 0.05. No real feature value is used.",
+  "created_utc": "2026-12-07T07:16:28+00:00",
+  "script": "src/evaluate_d18.py",
+  "git_commit": "5fb82457fc8aa5aaf5c1582f21ce4f380d140ced+uncommitted-changes",
+  "inputs": [
+    {
+      "path": "data/processed/bat_t100_meta.csv",
+      "sha256": "8f87306af5981b780bc6b78de4ad75aeb2438a676c223aa985a9c0754176f8fd"
+    },
+    {
+      "path": "anchors/anchors.csv",
+      "sha256": "28501284d7a47fff5896390feafe5a200d5de3e5a93cb28b431bf4183ad07952"
+    }
+  ],
+  "parameters": {
+    "deltas": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      1.75,
+      2.0,
+      2.25,
+      2.5,
+      2.75,
+      3.0
+    ],
+    "n_rep": 200,
+    "n_class": 50,
+    "seed": 2026,
+    "n_null": 500,
+    "k_null": 20,
+    "alpha": 0.05,
+    "smallest_mean_auc_at_power_0p8": 0.8061764705882354
+  },
+  "notes": [
+    "Synthetic signal independent of brightness and T90."
+  ],
+  "software": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.1"
+  },
+  "outputs": {
+    "pdf": "results/sensitivity_d18.pdf",
+    "png": "results/sensitivity_d18.png",
+    "json": "results/sensitivity_d18.json",
+    "csv": "results/sensitivity_d18_data.csv"
+  }
+}

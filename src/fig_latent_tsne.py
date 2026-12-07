@@ -25,17 +25,12 @@ import pandas as pd
 from sklearn.manifold import TSNE
 
 from baseline_jespersen import ANCHORS, JESPERSEN, TSNE_KW, jespersen_labels, knn_agreement, load_sample
-from plotstyle import DOUBLE_COLUMN_IN, OKABE_ITO, apply_style, plt, save_figure
+from plotstyle import (DOUBLE_COLUMN_IN, J20_STYLE, ROLE_STYLE, apply_style, panel_label,
+                       place_labels, plt, save_figure)
 
 ROOT = Path(__file__).resolve().parents[1]
 ENC = ROOT / "data" / "processed" / "encoder"
-ANCHOR_STYLE = {  # role: (color, marker, legend text)
-    "merger_long": (OKABE_ITO["vermillion"], "*", "merger_long anchor"),
-    "merger_long_disputed": (OKABE_ITO["yellow"], "P", "merger_long_disputed anchor"),
-    "merger_short_kn": (OKABE_ITO["orange"], "^", "merger_short_kn anchor"),
-    "merger_short_kn_candidate": (OKABE_ITO["blue"], "v", "merger_short_kn_candidate anchor"),
-    "collapsar_sn": (OKABE_ITO["bluish_green"], "s", "collapsar_sn anchor"),
-}
+ANCHOR_STYLE = ROLE_STYLE  # one encoding for all figures (src/plotstyle.py)
 
 
 def main():
@@ -77,10 +72,6 @@ def main():
     apply_style()
     nrow = len(args.encoder_seeds)
     fig, axes = plt.subplots(nrow, 2, figsize=(DOUBLE_COLUMN_IN, 3.2 * nrow + 0.6), squeeze=False)
-    lab_style = {"L": (OKABE_ITO["sky_blue"], "o", 3), "S": (OKABE_ITO["reddish_purple"], "o", 5),
-                 "Discarded": ("0.55", "x", 6), "": ("0.8", ".", 3)}
-    lab_name = {"L": "J20 type-L", "S": "J20 type-S", "Discarded": "discarded by J20",
-                "": "not in J20"}
     letters = iter("abcdefgh")
     for r, e in enumerate(args.encoder_seeds):
         Z = maps[(e, s0)]
@@ -91,26 +82,26 @@ def main():
         ax = axes[r, 1]
         for lab in ("", "Discarded", "L", "S"):
             sel = labels == lab
-            c, mk, sz = lab_style[lab]
-            ax.scatter(Z[sel, 0], Z[sel, 1], s=sz, c=c, marker=mk, lw=0.4 if mk == "x" else 0,
-                       label=f"{lab_name[lab]} ({sel.sum()})")
+            c, mk, sz, name = J20_STYLE[lab]
+            ax.scatter(Z[sel, 0], Z[sel, 1], s=sz, c=c, marker=mk, lw=0.6 if mk == "x" else 0,
+                       label=f"{name} ({sel.sum()})")
         for ax in axes[r]:
             for role, (c, mk, txt) in ANCHOR_STYLE.items():
                 sub = anchors[anchors.role == role]
                 pts = np.array([Z[idx[g]] for g in sub.grb])
-                ax.scatter(pts[:, 0], pts[:, 1], s=45 if mk == "*" else 22, marker=mk,
+                ax.scatter(pts[:, 0], pts[:, 1], s=45 if mk == "*" else 20, marker=mk,
                            facecolor=c, edgecolor="k", lw=0.5, zorder=5,
                            label=f"{txt} ({len(sub)})")
-                for g, p in zip(sub.grb, pts):
-                    ax.annotate(str(number[g]), p, xytext=(3, 2), textcoords="offset points",
-                                fontsize=5.5, zorder=6)
             ax.set_xticks([]); ax.set_yticks([]); ax.minorticks_off()
-            ax.text(0.02, 0.97, f"({next(letters)}) encoder seed {e}", transform=ax.transAxes,
-                    va="top", fontsize=7)
+            panel_label(ax, f"({next(letters)}) Encoder seed {e}")
+    fig.canvas.draw()
+    for ax in axes.ravel():  # anchor numbers, placed after the axis limits are final
+        Z = maps[(args.encoder_seeds[list(axes.ravel()).index(ax) // 2], s0)]
+        pts = np.array([Z[idx[g]] for g in anchors.grb])
+        place_labels(ax, pts, [number[g] for g in anchors.grb], fontsize=6.0)
     handles, labs = axes[0, 1].get_legend_handles_labels()
-    fig.legend(handles, labs, loc="lower center", ncol=3, fontsize=6, markerscale=1.2,
-               handletextpad=0.2, columnspacing=1.0, frameon=False, bbox_to_anchor=(0.5, 0.0))
-    fig.subplots_adjust(wspace=0.08, hspace=0.06, bottom=0.11)
+    fig.legend(handles, labs, loc="outside lower center", ncol=3, fontsize=7, markerscale=1.2,
+               handletextpad=0.2, columnspacing=1.0, frameon=False)
 
     agree_txt = "; ".join(
         f"encoder seed {e}: 64-d S {feat_agree[e]['S']:.2f}, L {feat_agree[e]['L']:.2f}, maps S "
@@ -123,8 +114,9 @@ def main():
         "encoder. Representations are l2-normalized before t-SNE (perplexity 30, same settings "
         "as the Jespersen et al. 2020 baseline). Axes have no physical meaning; ranking uses "
         "the 64-d representation, not these maps. Left: color is BAT GRB Catalog T90. Right: "
-        "Jespersen et al. (2020) Table 1 classification. Large markers: anchors (anchors/anchors.csv; "
-        "no anchor was used in training; anchor roles from decision D12), numbered: "
+        "Jespersen et al. (2020) Table 1 classification (J20; type S: triangles, type L: circles). Large markers: anchors (anchors/anchors.csv; roles from decision D12). "
+        "The encoder was trained without labels on all bursts, anchors included (D8); anchor "
+        "labels were not used in training. Anchor numbers: "
         + ", ".join(f"{number[g]} = {g}" for g in anchors.grb) + ". Neighbor agreement with J20 labels (k = 15) for t-SNE seeds "
         f"{'/'.join(map(str, args.tsne_seeds))}: {agree_txt}. Encoder seed 2 not shown: its "
         "training was stopped before completion."
