@@ -101,18 +101,18 @@ def main():
     ax.plot(summ.mean_auc, summ.power, color="0.4", lw=0.6, zorder=0)
     ax.axhline(POWER_TARGET, color=OKABE_ITO["blue"], lw=0.6, ls=(0, (3, 2)))
     ax.axhline(re_.ALPHA, color="0.6", lw=0.5, ls=(0, (1, 1)))
-    ax.set_xlabel("D12(a) statistic (AUC), mean over replicates")
+    ax.set_xlabel("AUC, mean over replicates")
     ax.set_ylabel(f"Power ($p$ < {re_.ALPHA:g})")
     ax.set_ylim(-0.03, 1.03)
     caption = (
-        "Sensitivity of the primary test (decision D17(a)). Synthetic 16-dimensional "
+        "Sensitivity of the representation test (decision D17(a); secondary since D18). Synthetic 16-dimensional "
         f"representations in which the five consensus merger anchors and {N_CLASS} randomly chosen "
         "ranking-set bursts share a shift delta in one dimension (delta = "
         f"{DELTAS[0]:g} to {DELTAS[-1]:g} in steps of {DELTAS[1] - DELTAS[0]:g}); real catalog T90, "
         f"total counts, ranking set ({int(rank_mask.sum())} bursts) and anchors; mean cosine similarity. "
-        f"Points: mean D12(a) statistic over {N_REP} replicates (horizontal bars: 16th-84th "
-        "percentiles) against the fraction of replicates with primary-null p < "
-        f"{re_.ALPHA:g} (vertical bars: binomial standard error). Dashed blue line: power "
+        f"Points: mean AUC (Mann-Whitney, decision D12(a)) over {N_REP} replicates (horizontal bars: 16th-84th "
+        "percentiles) against the fraction of replicates with p < "
+        f"{re_.ALPHA:g} against the brightness-and-T90 null of D16 (vertical bars: binomial standard error). Dashed blue line: power "
         f"{POWER_TARGET:g}; dotted gray line: {re_.ALPHA:g}. No real representation is used."
     )
     save_figure(fig, "power_representation_test", caption,

@@ -1,14 +1,14 @@
 {
   "figure": "main_test_result",
   "caption": "Result of the pre-registered primary test (D18) and its secondary tail fraction. (a) Spike-to-tail hardness contrast F1 (log10 of 50-350 keV over 15-50 keV counts, spike minus tail) of the 5 consensus merger anchors and 17 supernova anchors; points spread horizontally at random for visibility; bursts without a detected tail have F1 = 0 (0 merger, 2 supernova anchors). (b) AUC of merger against supernova anchors (observed 0.494, line) and its null distribution: each merger anchor replaced by one of its 20 nearest bursts in brightness and T90 (D19), 1000 draws (histogram); one-sided p = 0.817, not detected at 0.05. Shading: 16th-84th percentile of the AUC over 10000 bootstrap resamples of the anchors. (c, d) Same for the tail fraction F2 (secondary, two-sided p = 0.004, Holm-corrected over three secondary features p = 0.012). Five merger anchors.",
-  "created_utc": "2026-12-07T11:37:04+00:00",
+  "created_utc": "2026-12-07T11:54:10+00:00",
   "script": "src/report_features.py",
   "code_sha256": {
     "src/baseline_jespersen.py": "e578ecdfe8ae6f5c1c0f4195d6a4b86f0a18c7ad1de0937c26da80502e16ea3c",
-    "src/evaluate_features.py": "07e66135f7ea91df014d09ecd4673ae9159dafb29e19ce201b6e2aed5cd10b67",
+    "src/evaluate_features.py": "9f53f70f45a7c49b9bc1488003b16a70d0cbb8b05386e646cc1d17039e7c434c",
     "src/plotstyle.py": "79ac49735399158d7a4f1779bbea99780a581d63dd4501b49eb7cdc08fee6e71",
-    "src/rank_evaluate.py": "3157257f783ca42ff56e62940bdd81819909205baf9ffd306787015728209c16",
-    "src/report_features.py": "02d6c1d8d6a4067758c7f69935ebca55d01b8972214266708d85320018f4284a"
+    "src/rank_evaluate.py": "9a6f3705e56ad583d7e540f0be7d5f61c0b8dd692b8e7cbd686b44c2022071d2",
+    "src/report_features.py": "467b5478985b6e3c48273848a70c6bf33015c66c5213a9276656751a07b49d5f"
   },
   "inputs": [
     {
@@ -17,7 +17,7 @@
     },
     {
       "path": "results/tables/feature_tests.csv",
-      "sha256": "6dabcb0ee90bc51a02e498d653cf0fe913ef9104b37a364e012a2b635cd997f5"
+      "sha256": "dbf31bd8c08e49ca8a77b12da76309a6181d839033be2c03d5d8978a83ef37cc"
     },
     {
       "path": "anchors/anchors.csv",
@@ -32,55 +32,55 @@
       "boot_seed": 7,
       "features": {
         "F1": {
-          "auc": 0.4941,
-          "p_value": 0.8172,
+          "auc": 0.494118,
+          "p_value": 0.817183,
           "p_holm_secondary": null,
-          "null_mean": 0.5795,
-          "null_p95": 0.7412,
+          "null_mean": 0.579518,
+          "null_p95": 0.741176,
           "auc_boot_p16_p84": [
-            0.3529,
-            0.6353
+            0.352941,
+            0.635294
           ],
           "auc_boot_p2.5_p97.5": [
-            0.2235,
-            0.7765
+            0.223529,
+            0.776471
           ],
-          "median_merger": 0.2912,
-          "median_supernova": 0.1428
+          "median_merger": 0.29115,
+          "median_supernova": 0.142814
         },
         "F1_150": {
-          "auc": 0.5882,
-          "p_value": 0.5405,
-          "p_holm_secondary": 0.5405,
-          "null_mean": 0.5961,
-          "null_p95": 0.7882,
+          "auc": 0.588235,
+          "p_value": 0.54046,
+          "p_holm_secondary": 0.54046,
+          "null_mean": 0.596071,
+          "null_p95": 0.788235,
           "auc_boot_p16_p84": [
-            0.4235,
-            0.7529
+            0.423529,
+            0.752941
           ],
           "auc_boot_p2.5_p97.5": [
-            0.2588,
-            0.8941
+            0.258824,
+            0.894118
           ],
-          "median_merger": 0.2489,
-          "median_supernova": 0.1439
+          "median_merger": 0.248851,
+          "median_supernova": 0.143884
         },
         "F2": {
-          "auc": 0.9294,
-          "p_value": 0.004,
-          "p_holm_secondary": 0.012,
-          "null_mean": 0.4933,
-          "null_p95": 0.7059,
+          "auc": 0.929412,
+          "p_value": 0.003996,
+          "p_holm_secondary": 0.011988,
+          "null_mean": 0.493259,
+          "null_p95": 0.705882,
           "auc_boot_p16_p84": [
-            0.8824,
-            0.9765
+            0.882353,
+            0.976471
           ],
           "auc_boot_p2.5_p97.5": [
-            0.7882,
+            0.788235,
             1.0
           ],
-          "median_merger": 0.8744,
-          "median_supernova": 0.3916
+          "median_merger": 0.874357,
+          "median_supernova": 0.391617
         }
       },
       "no_tail": {

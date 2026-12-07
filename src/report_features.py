@@ -50,13 +50,13 @@ def main():
         nulls[name] = null
         boot = np.array([auc(f[rng.choice(A, len(A))], f[rng.choice(C, len(C))], d) for _ in range(N_BOOT)])
         out["features"][name] = {
-            "auc": round(float(obs), 4), "p_value": float(row.p_value),
+            "auc": round(float(obs), 6), "p_value": float(row.p_value),
             "p_holm_secondary": None if pd.isna(row.p_holm_secondary) else float(row.p_holm_secondary),
-            "null_mean": round(float(null.mean()), 4), "null_p95": round(float(np.percentile(null, 95)), 4),
-            "auc_boot_p16_p84": [round(float(x), 4) for x in np.percentile(boot, [16, 84])],
-            "auc_boot_p2.5_p97.5": [round(float(x), 4) for x in np.percentile(boot, [2.5, 97.5])],
-            "median_merger": round(float(np.median(f[A])), 4),
-            "median_supernova": round(float(np.median(f[C])), 4)}
+            "null_mean": round(float(null.mean()), 6), "null_p95": round(float(np.percentile(null, 95)), 6),
+            "auc_boot_p16_p84": [round(float(x), 6) for x in np.percentile(boot, [16, 84])],
+            "auc_boot_p2.5_p97.5": [round(float(x), 6) for x in np.percentile(boot, [2.5, 97.5])],
+            "median_merger": round(float(np.median(f[A])), 6),
+            "median_supernova": round(float(np.median(f[C])), 6)}
     nt = feat.no_tail.to_numpy()
     rank = np.flatnonzero(ctx["rank_mask"])
     out["no_tail"] = {"merger": int(nt[A].sum()), "supernova": int(nt[C].sum()),

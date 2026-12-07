@@ -209,7 +209,7 @@ def run(ctx):
     t.loc[sec, "p_holm_secondary"] = holm(t.loc[sec, "p_value"])
     prim = t[(t.feature == "F1") & (t.positives == "consensus") & (t.null == "brightness_t90")].iloc[0]
     t["primary"] = ((t.feature == "F1") & (t.positives == "consensus") & (t.null == "brightness_t90"))
-    t.to_csv(TABLES / "feature_tests.csv", index=False, float_format="%.4f")
+    t.to_csv(TABLES / "feature_tests.csv", index=False, float_format="%.6f")
     print(t.round(4).to_string(index=False))
     print(f"\nD18 primary: AUC {prim.auc:.3f}, p {prim.p_value:.4f} "
           f"({'detected' if prim.p_value < re_.ALPHA else 'not detected'} at alpha {re_.ALPHA}; "
@@ -231,13 +231,13 @@ def run_disputed_check(ctx):
     out = {"decision": "D23(a)", "feature": "F2", "positives": [str(ctx["grbs"][i]) for i in D],
            "n_positive": len(D), "n_supernova": len(ctx["C"]), "null": "brightness_t90",
            "k_null": re_.K_NULL, "n_null": len(null), "direction": "greater", "alpha": re_.ALPHA,
-           "auc": round(float(obs), 4), "null_mean": round(float(null.mean()), 4),
-           "null_p95": round(float(np.percentile(null, 95)), 4), "p_value": float(p),
+           "auc": round(float(obs), 6), "null_mean": round(float(null.mean()), 6),
+           "null_p95": round(float(np.percentile(null, 95)), 6), "p_value": float(p),
            "outcome": "confirmed" if p < re_.ALPHA else "not confirmed",
            # descriptive only (added after the run, test unchanged)
-           "median_F2_disputed": round(float(np.median(f[D])), 4),
-           "median_F2_supernova": round(float(np.median(f[list(ctx["C"])])), 4),
-           "median_F2_consensus": round(float(np.median(f[list(ctx["A"])])), 4),
+           "median_F2_disputed": round(float(np.median(f[D])), 6),
+           "median_F2_supernova": round(float(np.median(f[list(ctx["C"])])), 6),
+           "median_F2_consensus": round(float(np.median(f[list(ctx["A"])])), 6),
            "no_tail_disputed": int(feat["no_tail"].to_numpy()[D].sum())}
     (TABLES / "disputed_check.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))

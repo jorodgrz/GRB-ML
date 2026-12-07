@@ -100,7 +100,7 @@ def main():
     ax.legend(loc="upper left", fontsize=7)
     caption = (
         "Brightness proxy check (decision D17(c)). Horizontal: total mask-weighted counts in the "
-        "BAT GRB Catalog T100 window, summed over the four bands (norm_counts, decision D4). "
+        "BAT GRB Catalog T100 window, summed over the four bands (decision D4). "
         "Vertical: BAT GRB Catalog energy fluence over T100, 15-150 keV, power-law fit (Lien et "
         f"al. 2016), matched by trigger ID. Gray: the {ok.sum()} ranking-set bursts with a catalog "
         f"fluence. Spearman rho = {rho:.3f}; dashed line: least-squares fit (slope {slope:.2f}), "

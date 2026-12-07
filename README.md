@@ -34,11 +34,11 @@ Decision IDs (D1-D23) in the code comments say where each choice was fixed.
 | Test | AUC | p | Verdict |
 |---|---|---|---|
 | **Main: hardness contrast F1** | 0.494 | 0.817 | not detected |
-| F1, 15-150 keV only | 0.588 | 0.541* | not detected |
+| F1, 15-150 keV only | 0.588 | 0.540* | not detected |
 | Tail fraction F2 | 0.929 | 0.012* | passes (secondary) |
 | F2 on 6 disputed merger bursts | 0.578 | 0.324 | not confirmed |
 | Spectral lag F3 (4 mergers, 7 supernova bursts measured) | 0.500 | 0.298* | not detected |
-| Encoder, seeds 0 / 1 / 2 | 0.812 / 0.929 / 0.800 | 0.549 / 0.063 / 0.205 | not detected |
+| Encoder, seeds 0 / 1 / 2 | 0.812 / 0.929 / 0.800 | 0.548 / 0.063 / 0.205 | not detected |
 | Fourier features (Dimple et al. 2023) | 0.859 | 0.135 | not detected |
 
 \* Holm-corrected over the three secondary features. Two-sided for F2, one-sided otherwise.
@@ -126,7 +126,12 @@ $P src/check_f1_redshift.py            # redshift effect on F1
 $P src/fig_sample_overview.py          # T90 figure
 $P src/baseline_jespersen.py           # Fourier features and their map
 $P src/fig_latent_tsne.py              # encoder map
+$P src/check_results.py               # recompute every reported number independently
 ```
+Three scripts read arXiv HTML copies of papers that are not in the repo (save them as
+`papers/html/<name>.html`, names in each script): `extract_limao2022.py`,
+`check_split_kaneko2015.py` and `check_f1_redshift.py`.
+
 Quick check: `$P src/smoke_test.py --skip-gbm` should print
 `T90 = 50.75 s, [2.964, 53.716] s since trigger`.
 
@@ -135,6 +140,7 @@ Quick check: `$P src/smoke_test.py --skip-gbm` should print
 src/                  all code; every number above comes from a script here
 anchors/anchors.csv   the 48 known bursts, their roles and how each was checked
 results/figures/      figures and their provenance
-results/tables/       every table and result file
+results/tables/       every table and result file, including the earlier leave-one-out checks
+                      (loo_*), null matching balance and the top-20/top-50 lists
 data/                 downloads and derived arrays (not in git, made on first run)
 ```

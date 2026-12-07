@@ -1,13 +1,13 @@
 {
   "figure": "power_main_test",
   "caption": "Sensitivity of the primary test (decision D18). A synthetic feature, standard normal for every burst, is shifted by delta for the five consensus merger anchors and 50 randomly chosen ranking-set bursts (delta = 0 to 3 in steps of 0.25). Real catalog T90, total counts, ranking set (1384 bursts) and anchors; null matched in brightness and T90 (20 nearest, decision D19; 500 draws per replicate). Points: mean AUC over 200 replicates (horizontal bars: 16th-84th percentiles) against the fraction with p < 0.05 (vertical bars: binomial standard error). Dashed blue line: power 0.8; dotted gray line: 0.05. No real feature value is used.",
-  "created_utc": "2026-12-07T11:33:47+00:00",
+  "created_utc": "2026-12-07T12:00:47+00:00",
   "script": "src/evaluate_features.py",
   "code_sha256": {
     "src/baseline_jespersen.py": "e578ecdfe8ae6f5c1c0f4195d6a4b86f0a18c7ad1de0937c26da80502e16ea3c",
-    "src/evaluate_features.py": "07e66135f7ea91df014d09ecd4673ae9159dafb29e19ce201b6e2aed5cd10b67",
+    "src/evaluate_features.py": "9f53f70f45a7c49b9bc1488003b16a70d0cbb8b05386e646cc1d17039e7c434c",
     "src/plotstyle.py": "79ac49735399158d7a4f1779bbea99780a581d63dd4501b49eb7cdc08fee6e71",
-    "src/rank_evaluate.py": "3157257f783ca42ff56e62940bdd81819909205baf9ffd306787015728209c16"
+    "src/rank_evaluate.py": "9a6f3705e56ad583d7e540f0be7d5f61c0b8dd692b8e7cbd686b44c2022071d2"
   },
   "inputs": [
     {

@@ -505,7 +505,7 @@ def fig_representation_nulls(nulls_table, nulls):
     ax.set_ylim(0, 1.12)
     ax.set_yticks(np.arange(0, 1.01, 0.2))
     ax.axhline(0.5, color="0.6", lw=0.5, ls=(0, (2, 2)))
-    ax.set_ylabel("Merger-collapsar pairs with\nthe merger ranked higher")
+    ax.set_ylabel("Merger-supernova pairs with\nthe merger ranked higher")
     handles = [plt.Line2D([], [], marker=ROLE_STYLE["merger_long"][1], ms=8, ls="none",
                           mfc=ROLE_STYLE["merger_long"][0], mec="k", mew=0.5, label="Observed"),
                plt.Line2D([], [], color="k", lw=2.4, label="Null, brightness and $T_{90}$ matched (primary)"),
@@ -585,7 +585,7 @@ def main():
     per_loo = pd.DataFrame(rows_loo)
     summ_loo = summarize_consensus_loo(rows_loo)
     per_loo.to_csv(TABLES / "loo_consensus.csv", index=False, float_format="%.2f")
-    summ_loo.to_csv(TABLES / "loo_consensus_summary.csv", index=False, float_format="%.4f")
+    summ_loo.to_csv(TABLES / "loo_consensus_summary.csv", index=False, float_format="%.6f")
     print("\nD12 (consensus of Yang et al. 2026 and Levan et al. 2026)")
     print(per_loo.round(1).to_string(index=False))
     print()
@@ -604,15 +604,15 @@ def main():
                       log_hard=log_hard, extras=extra_nulls)
         del S
     t90m_table = pd.DataFrame(rows_t90m).merge(pd.DataFrame(flags), on="representation", how="left")
-    t90m_table.to_csv(TABLES / "loo_t90_matched.csv", index=False, float_format="%.4f")
+    t90m_table.to_csv(TABLES / "loo_t90_matched.csv", index=False, float_format="%.6f")
     print("\nD13 (duration-matched, nearest-anchor score, random-anchor null, candidate flags)")
     print(t90m_table.round(3).to_string(index=False))
 
     # D16: brightness-matched nulls, reading rule, anchor brightness.
     nulls_table = pd.DataFrame(rows_nulls)
-    nulls_table.to_csv(TABLES / "representation_nulls.csv", index=False, float_format="%.4f")
+    nulls_table.to_csv(TABLES / "representation_nulls.csv", index=False, float_format="%.6f")
     verdict_table = representation_verdict(nulls_table)
-    verdict_table.to_csv(TABLES / "representation_verdicts.csv", index=False, float_format="%.4f")
+    verdict_table.to_csv(TABLES / "representation_verdicts.csv", index=False, float_format="%.6f")
     ab = anchor_brightness(grbs, rank_mask, log_counts, t90)
     ab.to_csv(TABLES / "anchor_brightness.csv", index=False, float_format="%.4g")
     print("\nD16 (brightness-matched nulls; primary test: null_brightness_t90, one-sided "
@@ -622,16 +622,16 @@ def main():
     # D17(b) bootstrap of encoder minus T90 baselines; D17(c) matching balance.
     enc_reps = [r for r in reps if r.startswith("encoder_seed")]
     boot = pd.DataFrame(anchor_bootstrap(extra_nulls["hc"], enc_reps, T90_BASELINES))
-    boot.to_csv(TABLES / "encoder_vs_baselines.csv", index=False, float_format="%.4f")
+    boot.to_csv(TABLES / "encoder_vs_baselines.csv", index=False, float_format="%.6f")
     bal = pd.DataFrame(extra_nulls["balance"])
     bal[bal.representation == bal.representation.iloc[0]].drop(columns="representation").to_csv(
-        TABLES / "null_matching_balance.csv", index=False, float_format="%.4f")
+        TABLES / "null_matching_balance.csv", index=False, float_format="%.6f")
     print("\nD17(b) encoder minus T90 baselines, 95 % bootstrap intervals over anchors")
     print(boot.round(3).to_string(index=False))
     nulls_fig, nulls_fig_data = fig_representation_nulls(nulls_table, null_draws_by_rep)
     save_figure(
         nulls_fig, "representation_null_test",
-        "Representation test (decision D16; secondary since D18). For each representation, the statistic of decision D12(a): "
+        "Representation test (decision D16; secondary since D18). For each representation, the Mann-Whitney AUC (decision D12(a)): "
         "the fraction of (held-out consensus merger anchor, supernova anchor) pairs in which the "
         "merger anchor ranks higher, over the leave-one-out queries of the five consensus merger "
         f"anchors and the {len(SUPERNOVA)} supernova anchors (stars). Black bars: null "
@@ -660,7 +660,7 @@ def main():
         prec = pf.loc[grbs, "precursor"].astype(bool).to_numpy()
         prec_table = pd.DataFrame([precursor_enrichment(name, H, fn, grbs, rank_mask, log_counts, prec)
                             for name, (H, fn) in reps.items()])
-        prec_table.to_csv(TABLES / "top50_precursor_enrichment.csv", index=False, float_format="%.4f")
+        prec_table.to_csv(TABLES / "top50_precursor_enrichment.csv", index=False, float_format="%.6f")
         an = pd.read_csv(ANCHORS_CSV, dtype=str)
         af = an[an.grb.isin(grbs)][["grb", "role"]].assign(
             precursor=lambda d: d.grb.map(pf.precursor.astype(bool)))
@@ -694,8 +694,8 @@ def main():
     fig.legend(loc="outside upper center", ncol=4, fontsize=7)
 
     caption = (
-        "Leave-one-anchor-out test (decision D11). For each representation, each merger_long "
-        "anchor with BAT data is held out in turn and the other two form the query; bursts in "
+        "Leave-one-anchor-out test (decision D11). For each representation, each long merger "
+        "anchor with BAT data (060614, 211211A, 211227A) is held out in turn and the other two form the query; bursts in "
         f"the ranking set ({rank_mask.sum()} bursts with BAT GRB Catalog T90 > 2 s, query "
         "anchors removed) are ranked by mean cosine similarity to the query (negative "
         "Euclidean distance for the T90 and hardness baselines). Open vermillion markers (shape by "

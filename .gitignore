@@ -46,3 +46,6 @@ papers/
 
 # letter draft: kept locally until submission (user decision 2026-12-07)
 paper/
+
+# quote checker for the local paper notes (needs papers/, user decision 2026-12-07)
+src/check_quotes.py
