@@ -126,7 +126,9 @@ $P src/check_f1_redshift.py            # redshift effect on F1
 $P src/fig_sample_overview.py          # T90 figure
 $P src/baseline_jespersen.py           # Fourier features and their map
 $P src/fig_latent_tsne.py              # encoder map
-$P src/check_results.py               # recompute every reported number independently
+$P src/check_results.py                # recompute every reported number independently
+$P src/check_features.py               # re-extract the main-test features with independent code
+$P src/check_raw_data.py               # rebuild every light curve from the raw BAT files
 ```
 Three scripts read arXiv HTML copies of papers that are not in the repo (save them as
 `papers/html/<name>.html`, names in each script): `extract_limao2022.py`,
